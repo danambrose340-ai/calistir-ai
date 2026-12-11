@@ -21,7 +21,7 @@ fun MicroLabel(text: String, modifier: Modifier = Modifier, state: ControlState 
         style = TextStyle(
             fontFamily = tokens.fontDisplay,
             fontSize = tokens.metrics.type.micro.sp,
-            letterSpacing = 0.14f.em(),
+            letterSpacing = tokens.metrics.trackingMicro.em(),
             fontWeight = FontWeight.Medium,
         ),
         color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,

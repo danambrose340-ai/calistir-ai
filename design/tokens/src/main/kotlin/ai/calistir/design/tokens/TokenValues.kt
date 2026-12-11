@@ -81,6 +81,12 @@ data class TokenMetrics(
     val hairline: androidx.compose.ui.unit.Dp,
     val rule: androidx.compose.ui.unit.Dp,
     val heavy: androidx.compose.ui.unit.Dp,
+    val trackingDisplay: Float,
+    val trackingBody: Float,
+    val trackingLabel: Float,
+    val trackingMicro: Float,
+    val leadingTight: Float,
+    val leadingBody: Float,
 )
 
 /** The single metric set. Themes differ in colour and flags, not geometry. */
@@ -108,5 +114,11 @@ object TokenMetricsDefaults {
         hairline = androidx.compose.ui.unit.Dp(1f),
         rule = androidx.compose.ui.unit.Dp(2f),
         heavy = androidx.compose.ui.unit.Dp(3f),
+        trackingDisplay = -0.015f,
+        trackingBody = 0f,
+        trackingLabel = 0.10f,
+        trackingMicro = 0.06f,
+        leadingTight = 1.15f,
+        leadingBody = 1.5f,
     )
 }

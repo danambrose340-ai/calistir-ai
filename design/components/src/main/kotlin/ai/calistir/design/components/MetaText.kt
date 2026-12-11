@@ -20,7 +20,7 @@ fun MetaText(text: String, modifier: Modifier = Modifier, state: ControlState = 
         style = TextStyle(
             fontFamily = tokens.fontBody,
             fontSize = tokens.metrics.type.meta.sp,
-            lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
+            lineHeight = (tokens.metrics.type.meta * tokens.metrics.leadingTight).sp,
         ),
         color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
         maxLines = 2,

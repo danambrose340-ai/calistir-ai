@@ -67,6 +67,19 @@ fun TypeSpecimenSheet(theme: Theme) {
                 ),
                 color = tokens.colors.text,
             )
+            // Display 40 SemiBold
+            Text(
+                text = "DISPLAY 40 SEMIBOLD",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontDisplay,
+                    fontSize = tokens.metrics.type.display.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = tokens.metrics.trackingDisplay.em(),
+                ),
+                color = tokens.colors.action,
+            )
             // Key 22
             Text(
                 text = "KEY 22",
@@ -88,7 +101,20 @@ fun TypeSpecimenSheet(theme: Theme) {
                 style = TextStyle(
                     fontFamily = tokens.fontBody,
                     fontSize = tokens.metrics.type.body.sp,
-                    lineHeight = (tokens.metrics.type.body * 1.5f).sp,
+                    lineHeight = (tokens.metrics.type.body * tokens.metrics.leadingBody).sp,
+                ),
+                color = tokens.colors.text,
+            )
+            // Body 16 SemiBold
+            Text(
+                text = "Body 16 SemiBold — The quick brown fox jumps over the lazy dog.",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.body.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = (tokens.metrics.type.body * tokens.metrics.leadingBody).sp,
                 ),
                 color = tokens.colors.text,
             )
@@ -100,7 +126,20 @@ fun TypeSpecimenSheet(theme: Theme) {
                 style = TextStyle(
                     fontFamily = tokens.fontBody,
                     fontSize = tokens.metrics.type.meta.sp,
-                    lineHeight = (tokens.metrics.type.meta * 1.5f).sp,
+                    lineHeight = (tokens.metrics.type.meta * tokens.metrics.leadingTight).sp,
+                ),
+                color = tokens.colors.textDim,
+            )
+            // Meta 14 SemiBold
+            Text(
+                text = "Meta 14 SemiBold — Secondary metadata line for supporting info.",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.meta.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = (tokens.metrics.type.meta * tokens.metrics.leadingTight).sp,
                 ),
                 color = tokens.colors.textDim,
             )
@@ -113,9 +152,22 @@ fun TypeSpecimenSheet(theme: Theme) {
                     fontFamily = tokens.fontDisplay,
                     fontSize = tokens.metrics.type.micro.sp,
                     fontWeight = FontWeight.Medium,
-                    letterSpacing = 0.14f.em(),
+                    letterSpacing = tokens.metrics.trackingMicro.em(),
                 ),
                 color = tokens.colors.textMuted,
+            )
+            // Micro 11 SemiBold + tracking ladder
+            Text(
+                text = "MICRO 11 SEMIBOLD — TRACKING LADDER",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontDisplay,
+                    fontSize = tokens.metrics.type.micro.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = tokens.metrics.trackingMicro.em(),
+                ),
+                color = tokens.colors.action,
             )
             // Tabular figures row in display family
             Text(
@@ -130,6 +182,20 @@ fun TypeSpecimenSheet(theme: Theme) {
                     letterSpacing = 0.02f.em(),
                 ),
                 color = tokens.colors.action,
+            )
+            // Tabular figures SemiBold + trackingDisplay
+            Text(
+                text = "0123456789",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontDisplay,
+                    fontSize = tokens.metrics.type.display.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFeatureSettings = "tnum",
+                    letterSpacing = tokens.metrics.trackingDisplay.em(),
+                ),
+                color = tokens.colors.motion,
             )
         }
     }

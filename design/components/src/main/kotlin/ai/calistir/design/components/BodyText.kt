@@ -20,7 +20,7 @@ fun BodyText(text: String, modifier: Modifier = Modifier, state: ControlState = 
         style = TextStyle(
             fontFamily = tokens.fontBody,
             fontSize = tokens.metrics.type.body.sp,
-            lineHeight = (tokens.metrics.type.body * BODY_LINE).sp,
+            lineHeight = (tokens.metrics.type.body * tokens.metrics.leadingBody).sp,
         ),
         color = if (state.isEnabled()) tokens.colors.text else tokens.colors.textMuted,
         maxLines = 3,

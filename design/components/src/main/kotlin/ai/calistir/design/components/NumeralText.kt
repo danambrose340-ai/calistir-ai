@@ -28,6 +28,8 @@ fun NumeralText(
     val tokens = LocalCalistirTokens.current
     val size = if (display) tokens.metrics.type.display else tokens.metrics.type.meta
     val ink = color ?: if (state.isEnabled()) tokens.colors.text else tokens.colors.textMuted
+    val weight = if (display) FontWeight.SemiBold else FontWeight.Medium
+    val tracking = if (display) tokens.metrics.trackingDisplay else 0.02f
     Text(
         text = value,
         modifier = modifier,
@@ -36,8 +38,8 @@ fun NumeralText(
             fontSize = size.sp,
             lineHeight = size.sp,
             fontFeatureSettings = "tnum",
-            fontWeight = FontWeight.Medium,
-            letterSpacing = 0.02f.em(),
+            fontWeight = weight,
+            letterSpacing = tracking.em(),
         ),
         color = ink,
         textAlign = textAlign,
