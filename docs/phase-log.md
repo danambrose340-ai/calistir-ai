@@ -100,3 +100,13 @@ collision-to-deck, revenue rollup, schema seed.
 
 Verified: 20 storage tests, 9 parser tests.
 Deferred: deck UI wiring and day-start UI (phase 8/6).
+
+## Phase 6A — WIRE renderer
+
+Landed: MapLibre renderer under the MapRenderer contract, overlay View
+(corridor/buffer/rings/hatch/candidates/brackets/chips), style document
+encoding the road ramp and label law, projection + lifecycle plumbing,
+attribution through the host, frame-budget harness, geometry/collision tests.
+
+Verified: 14 map tests, style law assertions.
+Deferred: real city extract (first onboarding), renderer swap in UI (6B).
