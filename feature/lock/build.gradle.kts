@@ -13,6 +13,9 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.kotlin.test.junit)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:crypto"))
@@ -21,6 +24,9 @@ dependencies {
     implementation(project(":design:themes"))
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.play.integrity)
+    implementation(project(":relay:contract"))
+    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.kotlinx.coroutines.test)
