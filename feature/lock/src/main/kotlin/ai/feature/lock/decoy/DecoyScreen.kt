@@ -5,7 +5,7 @@ import ai.calistir.design.components.ControlState
 import ai.calistir.design.components.DisplayValue
 import ai.calistir.design.components.KeySpec
 import ai.calistir.design.components.KeypadGrid
-import ai.calistir.design.components.MetaText
+import ai.calistir.design.components.NumeralText
 import ai.calistir.design.components.MicroLabel
 import ai.calistir.design.components.ScanlineLayer
 import ai.calistir.design.components.bloom
@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -51,7 +53,7 @@ fun DecoyScreen(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxHeight()
                 .widthIn(max = tokens.metrics.space48 * MAX_WIDTH_UNITS)
                 .padding(horizontal = tokens.metrics.gutter, vertical = tokens.metrics.space8),
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
@@ -61,7 +63,7 @@ fun DecoyScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
                     DisplayValue(
                         value = state.display,
-                        caption = state.error ?: "DEG / MEM ${state.memory ?: "—"}",
+                        caption = state.error ?: "DEG",
                         modifier = (if (state.error != null) {
                             Modifier.bloom(tokens.colors.alarm)
                         } else {
@@ -77,9 +79,10 @@ fun DecoyScreen(
             ) {
                 MemoryRow(state, onKey)
             }
-            History(state, Modifier.weight(HISTORY_WEIGHT))
+            History(state, Modifier.weight(1f))
             MicroLabel("HOLD % TO SWITCH", state = ControlState.Disabled)
-            Keypad(Modifier.weight(KEYPAD_WEIGHT), onKey, onUnlock)
+            Keypad(Modifier.fillMaxWidth(), onKey, onUnlock)
+            androidx.compose.foundation.layout.Spacer(Modifier.height(tokens.metrics.space12))
         }
     }
 }
@@ -112,9 +115,9 @@ private fun History(state: DecoyState, modifier: Modifier) {
     val tokens = LocalCalistirTokens.current
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4, Alignment.Bottom),
     ) {
-        state.history.take(HISTORY_SHOWN).forEach { line -> MetaText(line) }
+        state.history.take(HISTORY_SHOWN).forEach { line -> NumeralText(line, color = tokens.colors.textDim) }
     }
 }
 
@@ -129,8 +132,6 @@ private fun Keypad(modifier: Modifier, onKey: (DecoyKey) -> Unit, onUnlock: () -
 
 private const val HISTORY_SHOWN = 3
 private const val MAX_WIDTH_UNITS = 9
-private const val HISTORY_WEIGHT = 0.18f
-private const val KEYPAD_WEIGHT = 0.72f
 
 private fun keyRows(onKey: (DecoyKey) -> Unit, onUnlock: () -> Unit): List<List<KeySpec>> {
     fun key(label: String, key: DecoyKey, hint: String, accent: Boolean = false, wide: Boolean = false) =

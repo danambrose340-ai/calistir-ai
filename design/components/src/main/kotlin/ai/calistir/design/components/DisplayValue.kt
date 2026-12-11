@@ -29,10 +29,10 @@ fun DisplayValue(
             .clip(RoundedCornerShape(tokens.metrics.radius))
             .background(tokens.colors.surface)
             .border(tokens.metrics.bracketWidth, tokens.colors.bracket, RoundedCornerShape(tokens.metrics.radius))
-            .padding(tokens.metrics.gutter),
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+            .padding(horizontal = tokens.metrics.gutter, vertical = tokens.metrics.space12),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4),
     ) {
-        NumeralText(value, display = true, state = state, modifier = Modifier.fillMaxWidth())
+        NumeralText(value, display = true, state = state, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.End)
         MicroLabel(caption, state = state)
     }
 }

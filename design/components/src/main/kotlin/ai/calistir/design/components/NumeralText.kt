@@ -23,6 +23,7 @@ fun NumeralText(
     state: ControlState = ControlState.Idle,
     display: Boolean = false,
     color: Color? = null,
+    textAlign: androidx.compose.ui.text.style.TextAlign = androidx.compose.ui.text.style.TextAlign.Start,
 ) {
     val tokens = LocalCalistirTokens.current
     val size = if (display) tokens.metrics.type.display else tokens.metrics.type.meta
@@ -33,11 +34,13 @@ fun NumeralText(
         style = TextStyle(
             fontFamily = tokens.fontDisplay,
             fontSize = size.sp,
+            lineHeight = size.sp,
             fontFeatureSettings = "tnum",
             fontWeight = FontWeight.Medium,
             letterSpacing = 0.02f.em(),
         ),
         color = ink,
+        textAlign = textAlign,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )

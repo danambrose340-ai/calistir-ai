@@ -26,7 +26,7 @@ class ComponentInventoryTest {
         val previewOnly = setOf(
             "BloomPreviews", "BracketsPreviews", "CountdownPreviews", "PreviewFrame",
             "PreviewScaffold", "ScanlinesPreviews", "ShadowPreviews", "Modifiers", "ControlModifiers",
-            "ControlFrame", "ControlState", "DpExt", "ComponentGallery", "ScanlineLayer",
+            "ControlFrame", "ControlState", "DpExt", "ScanlineLayer", "TypeSpecimenPreviews", "ComponentGallery",
         )
         val real = sources - previewOnly
         assertTrue(real.containsAll(expected), "missing: ${expected - real}")
