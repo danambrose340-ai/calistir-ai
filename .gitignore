@@ -27,3 +27,6 @@ release/
 
 # tool runtime state
 .omc/
+
+scripts/__pycache__/
+.prompts/*.log
