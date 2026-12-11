@@ -124,6 +124,11 @@ val secretScan = pythonTask("secretScan", "secret_scan.py")
 val materialLint = pythonTask("materialLint", "material_lint.py")
 val radiusLint = pythonTask("radiusLint", "radius_lint.py")
 val textOverflowLint = pythonTask("textOverflowLint", "text_overflow_lint.py")
+val bitmapContrast = pythonTask("bitmapContrast", "bitmap_contrast.py")
+val layoutMetrics = pythonTask("layoutMetrics", "layout_metrics.py")
+// Screenshots are written by the unit tests; never sample them mid-capture.
+bitmapContrast.configure { dependsOn(testAll) }
+layoutMetrics.configure { dependsOn(testAll) }
 
 val rustTest by tasks.registering(Exec::class) {
     group = "verification"
@@ -145,6 +150,8 @@ tasks.register("quality") {
         "detektAll",
         detokenLint,
         contrastLint,
+        bitmapContrast,
+        layoutMetrics,
         secretScan,
         testAll,
         assembleAll,

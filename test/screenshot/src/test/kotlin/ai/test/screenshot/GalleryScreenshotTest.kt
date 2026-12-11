@@ -17,7 +17,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** All 34 components, all four states, six themes, 320 and 480 dp. */
+/** All 35 components, all four states, six themes, 320 and 480 dp. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class GalleryScreenshotTest {

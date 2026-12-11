@@ -12,6 +12,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -33,8 +36,19 @@ fun OfflineBanner(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(tokens.colors.surface)
+            .background(tokens.colors.sunken)
+            .drawBehind {
+                val hair = tokens.metrics.hairline.toPx()
+                val y = size.height - hair / 2f
+                drawLine(
+                    color = if (state.isEnabled()) tokens.colors.bracket else tokens.colors.textMuted,
+                    start = Offset(0f, y),
+                    end = Offset(size.width, y),
+                    strokeWidth = hair,
+                )
+            }
             .padding(horizontal = tokens.metrics.gutter, vertical = tokens.metrics.space8)
+            .testTag(OFFLINE_BANNER_TAG)
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space12),
         verticalAlignment = Alignment.CenterVertically,
@@ -55,6 +69,8 @@ fun OfflineBanner(
         if (retry != null) GhostAction(stringResource(R.string.action_retry), state = state, onClick = retry)
     }
 }
+
+internal const val OFFLINE_BANNER_TAG = "offline-banner"
 
 @Preview(name = "offline-banner-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
 @Composable fun OfflineBannerWire() = OfflineBannerPreview(Theme.Wire)

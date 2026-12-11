@@ -72,9 +72,10 @@ class ComponentGalleryTest {
         Entry("badge") { state -> Badge(3, "New cards", state = state) },
         Entry("severity-tag") { state -> SeverityTag(Severity.WARN, "drift", state = state) },
         Entry("empty-state") { state -> EmptyState("NO CARDS", "The deck is quiet.", state = state) },
-        Entry("loading-state") { state -> LoadingState(state = state) },
+        Entry("loading-state") { state -> LoadingState(state = state, skeleton = true) },
         Entry("error-state") { state -> ErrorState("Ledger write refused.", state = state) },
         Entry("offline-state") { state -> OfflineState("Last sync 14 min ago.", state = state) },
+        Entry("offline-banner") { state -> OfflineBanner(state = state, retry = {}) },
         Entry("permission-state") { state -> PermissionState("NOTIFICATIONS", "Arrival reminders need them.", state = state) },
         Entry("dialog-frame") { state ->
             DialogFrame("BURN VOLUME", state = state, actions = { PrimaryAction("BURN", state = state) }) {

@@ -1,3 +1,41 @@
-custom rate-limited every one of 3 attempts — it looks temporarily unavailable. Wait a minute and send /retry, or switch models with /model. To avoid this in future, add a backup provider with `hermes fallback add`.
+All verification tasks passed. Let me summarize what was done:
 
-Provider said: HTTP 429: {"status":429,"title":"Too Many Requests"}
+## Summary
+
+### Changes Made
+
+**1. Downloaded SemiBold fonts** (`res/font/`):
+- `ibm_plex_mono_semibold.ttf` (170.5K)
+- `ibm_plex_sans_semibold.ttf` (204.9K)
+
+**2. Updated `CalistirFonts.kt`**:
+- Added `FontWeight.SemiBold` to both `display` (Mono) and `body` (Sans) font families
+
+**3. Extended `TokenMetrics` in `TokenValues.kt`** with new tracking/leading fields:
+```kotlin
+trackingDisplay = -0.015f
+trackingBody = 0f
+trackingLabel = 0.10f
+trackingMicro = 0.06f
+leadingTight = 1.15f
+leadingBody = 1.5f
+```
+
+**4. Applied metrics to text components**:
+- **MicroLabel**: uses `trackingMicro` (0.06) instead of hardcoded 0.14
+- **MetaText**: uses `leadingTight` (1.15) instead of `BODY_LINE` (1.5)
+- **BodyText**: uses `leadingBody` (1.5) via token instead of constant
+- **NumeralText** (display=true): uses `FontWeight.SemiBold` + `trackingDisplay` (-0.015)
+- **TypeSpecimenPreviews**: added SemiBold rows for Display 40, Body 16, Meta 14, Micro 11, and tabular figures with tracking ladder
+
+### Verification Results
+| Task | Result |
+|------|--------|
+| `detektAll` | ✅ BUILD SUCCESSFUL |
+| `textOverflowLint` | ✅ BUILD SUCCESSFUL |
+| `:design:tokens:testDebugUnitTest` | ✅ BUILD SUCCESSFUL |
+| `:design:components:compileDebugKotlin` | ✅ BUILD SUCCESSFUL |
+| `:design:tokens:lint` + `:design:components:lint` | ✅ BUILD SUCCESSFUL |
+
+All checks pass with no new lint warnings or detekt violations.
+  🧠 (⊙_⊙) reflecting... (0.1s)  💭 (⊙_⊙) reflecting... (0.2s)  💡 (⊙_⊙) reflecting... (0.3s)  ✨ (⊙_⊙) reflecting... (0.4s)  💫 (⊙_⊙) reflecting... (0.6s)  🌟 (⊙_⊙) reflecting... (0.7s)  💡 (⊙_⊙) reflecting... (0.8s)  💭 (⊙_⊙) reflecting... (0.9s)  🧠 (⊙_⊙) reflecting... (1.0s)  💭 (⊙_⊙) reflecting... (1.2s)  💡 (⊙_⊙) reflecting... (1.3s)  ✨ (⊙_⊙) reflecting... (1.4s)  💫 (⊙_⊙) reflecting... (1.5s)  🌟 (⊙_⊙) reflecting... (1.6s)  💡 (⊙_⊙) reflecting... (1.8s)  💭 (⊙_⊙) reflecting... (1.9s)  🧠 (⊙_⊙) reflecting... (2.0s)  💭 (⊙_⊙) reflecting... (2.1s)  💡 (⊙_⊙) reflecting... (2.2s)  ✨ (⊙_⊙) reflecting... (2.4s)  💫 (⊙_⊙) reflecting... (2.5s)  🌟 (⊙_⊙) reflecting... (2.6s)  💡 (⊙_⊙) reflecting... (2.7s)  💭 (⊙_⊙) reflecting... (2.8s)  🧠 (⊙_⊙) reflecting... (3.0s)  💭 (⊙_⊙) reflecting... (3.1s)

@@ -19,6 +19,10 @@ check ./gradlew --console=plain detektAll
 check ./gradlew --console=plain checkModuleGraph
 check ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug
 
+step "screenshot pixel laws"
+check python3 scripts/bitmap_contrast.py
+check python3 scripts/layout_metrics.py
+
 step "law lints"
 check python3 scripts/detoken_lint.py
 check python3 scripts/radius_lint.py

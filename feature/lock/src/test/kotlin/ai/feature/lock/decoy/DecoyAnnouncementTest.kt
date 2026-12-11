@@ -53,11 +53,13 @@ class DecoyAnnouncementTest {
     }
 
     @Test
-    fun `the next key clears the announcement`() {
-        sixTimesSeven()
-        vm.onKey(DecoyKey.EQUALS)
-        vm.onKey(DecoyKey.ONE)
-        assertNull(vm.state.value.announcement)
+    fun `every other key clears the announcement`() {
+        DecoyKey.entries.filter { it != DecoyKey.EQUALS }.forEach { key ->
+            sixTimesSeven()
+            vm.onKey(DecoyKey.EQUALS)
+            vm.onKey(key)
+            assertNull(vm.state.value.announcement, "announcement survived $key")
+        }
     }
 
     @Test

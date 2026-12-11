@@ -9,11 +9,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import ai.calistir.design.themes.LocalCalistirTokens
 
 /**
- * All 34 components, every state, one scrollable page. Screenshot sources live
+ * All 35 components, every state, one scrollable page. Screenshot sources live
  * in :test:screenshot; this composable is the single gallery definition.
  */
 @Composable
@@ -67,11 +66,13 @@ fun ComponentGallery(modifier: Modifier = Modifier, live: (() -> Unit)? = {}) {
             SegmentedCountdown("02:41")
             ScanlineLayer { Panel { BodyText("SCANLINE") } }
             KeypadGrid(listOf(listOf(KeySpec("1"), KeySpec("2"), KeySpec("3"))), onKey = {})
-            EmptyState("NO THREADS", "Nothing waiting.")
-            LoadingState()
-            ErrorState("DECRYPT FAILED", retry = live)
-            OfflineState("NO TILES", retry = live)
-            PermissionState("OVERLAY", "Needed to float the pill.", request = live)
+            val stateCell = Modifier.height(tokens.metrics.space48 * 6)
+            EmptyState("NO THREADS", "Nothing waiting.", stateCell)
+            LoadingState(stateCell, skeleton = true)
+            ErrorState("DECRYPT FAILED", stateCell, retry = live)
+            OfflineState("NO TILES", stateCell, retry = live)
+            OfflineBanner(retry = live)
+            PermissionState("OVERLAY", "Needed to float the pill.", stateCell, request = live)
         }
     }
 }
