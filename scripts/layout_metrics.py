@@ -22,8 +22,11 @@ TOKENS = ROOT / "design/tokens/tokens"
 SHOTS = ROOT / "test/screenshot/src/test/screenshots/gallery"
 BAND = 0.10
 H_TOLERANCE = 12
+FULL_BLEED = 0.8
 V_TOLERANCE = 0.10
-DIFF = 10
+# HIGH-CONTRAST puts surface (#0A0A0A) exactly 10/255 above bg (#000000),
+# so the foreground threshold has to stay below that.
+DIFF = 4
 RETRIES = 5
 
 
@@ -99,7 +102,9 @@ def main() -> int:
         x0, x1 = int(cols.min()), int(cols.max())
         y0, y1 = int(rows.min()) + band, int(rows.max()) + band
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        dx, dy = cx - width / 2, cy - height / 2
+        bbox_width = x1 - x0 + 1
+        dx = 0.0 if bbox_width >= width * FULL_BLEED else cx - width / 2
+        dy = cy - height / 2
         dead = 100 * (1 - ((x1 - x0 + 1) * (y1 - y0 + 1)) / (width * height))
         checked += 1
         print(
