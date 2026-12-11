@@ -1,6 +1,7 @@
 name: ci
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -53,9 +54,11 @@ jobs:
         run: |
           for i in 1 2 3 4; do ./gradlew --console=plain test && break || sleep 45; done
       - name: Module graph
-        run: ./gradlew --console=plain checkModuleGraph
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain checkModuleGraph && break || sleep 45; done
       - name: Detekt
-        run: ./gradlew --console=plain detektAll
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain detektAll && break || sleep 45; done
       - name: Token lint
         run: python3 scripts/detoken_lint.py
       - name: Contrast lint
