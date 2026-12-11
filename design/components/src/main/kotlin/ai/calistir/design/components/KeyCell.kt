@@ -55,7 +55,7 @@ fun KeyCell(
         modifier = modifier
             .then(gesture)
             .semantics { contentDescription = hint ?: label }
-            .padding(vertical = tokens.metrics.space4),
+            .padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
