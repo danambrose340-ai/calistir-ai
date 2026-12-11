@@ -31,10 +31,16 @@ bars, `BaseScreen`, `UiState`, 56 typed routes with stubs and deep links,
 decoy calculator with a real precedence evaluator and ViewModel, gallery and
 decoy snapshots, material and shadow lints.
 
-Verified: `<fill from scripts/acceptance/phase-1.sh output>`.
+Verified: `scripts/acceptance/phase-1.sh` ACCEPTANCE PASS (23 checks incl.
+five planted-violation negatives), `scripts/acceptance/phase-0.sh` still PASS,
+`verifyRoborazziDebug` green over 306 gallery + 48 decoy baselines, full
+module test sweep green, detekt and module graph clean.
 
-Deferred: real screens beyond decoy (phases 2+), image/video assets, TalkBack
-device pass, Roborazzi baselines for future screens.
+Deferred: TalkBack device pass (no device attached; semantics labels and
+traversal order are in place, unproven on hardware), remaining 55 screens,
+predictive-back device verification. Escalated: `Theme.all` returns null when
+read cross-module on Kotlin 2.3.0 — `design:tokens` uses a local order constant
+instead; `core:model` untouched.
 
 ## Phase 1 — crypto, storage, plaintext surface
 
