@@ -30,7 +30,7 @@ the build on any other edge. This table mirrors it for humans (ADR-006).
 | `relay:contract` | core |
 | `billing` | core, `relay:contract` |
 | `test:fixtures` | core |
-| `test:screenshot` | design, `core:model`, `app`, `feature:lock` |
+| `test:screenshot` | design, `core:model`, `app`, all features |
 | `app` | everything |
 
 ## Layers

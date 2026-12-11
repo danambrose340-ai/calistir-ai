@@ -44,7 +44,7 @@ class RouteInventoryTest {
                 androidx.navigation.compose.NavHost(
                     navController = nav,
                     startDestination = Route.LockCalculator,
-                ) { routeTable(Theme.Wire) {} }
+                ) { routeTable(nav, Theme.Wire) {} }
             }
         }
         compose.waitForIdle()

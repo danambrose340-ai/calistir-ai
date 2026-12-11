@@ -14,15 +14,16 @@ class ComponentInventoryTest {
         "IconAction", "KeyCell", "KeypadGrid", "KeyValueRow", "ListRow", "LoadingState",
         "MetaText", "MicroLabel", "NumeralText", "OfflineState", "Panel", "PermissionState",
         "PrimaryAction", "SecondaryAction", "SectionRule", "SegmentedControl",
-        "SegmentedCountdown", "SeverityTag", "SheetFrame", "SliderRow", "ToggleRow",
+        "SegmentedCountdown", "SeverityTag", "SheetFrame", "SliderRow", "ToggleRow", "MapField", "MeterBar",
+        "MapField", "MeterBar",
     )
 
     private val sources = File("src/main/kotlin/ai/calistir/design/components").listFiles()
         .orEmpty().map { it.name.removeSuffix(".kt") }.toSet()
 
     @Test
-    fun `exactly thirty-four components exist`() {
-        assertEquals(34, expected.size)
+    fun `exactly thirty-six components exist`() {
+        assertEquals(36, expected.size)
         val previewOnly = setOf(
             "BloomPreviews", "BracketsPreviews", "CountdownPreviews", "PreviewFrame",
             "PreviewScaffold", "ScanlinesPreviews", "ShadowPreviews", "Modifiers", "ControlModifiers",

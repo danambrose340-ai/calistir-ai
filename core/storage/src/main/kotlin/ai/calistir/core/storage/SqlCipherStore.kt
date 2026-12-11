@@ -38,6 +38,13 @@ class SqlCipherStore(
     override fun string(sql: String, args: Array<Any?>): String? =
         db.rawQuery(sql, args).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
 
+    override fun <T> query(sql: String, args: Array<Any?>, map: (android.database.Cursor) -> T): List<T> =
+        db.rawQuery(sql, args).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) add(map(cursor))
+            }
+        }
+
     override fun burn() {
         VaultPragmas.burn.forEach(db::execSQL)
         db.close()

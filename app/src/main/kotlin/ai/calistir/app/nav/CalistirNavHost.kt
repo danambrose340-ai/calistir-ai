@@ -10,8 +10,8 @@ import androidx.navigation.compose.rememberNavController
 @Composable
 fun CalistirNavHost(currentTheme: Theme, onSelectTheme: (Theme) -> Unit) {
     val nav = rememberNavController()
-    val table: androidx.navigation.NavGraphBuilder.() -> Unit = remember(currentTheme, onSelectTheme) {
-        { routeTable(currentTheme, onSelectTheme) }
+    val table: androidx.navigation.NavGraphBuilder.() -> Unit = remember(nav, currentTheme, onSelectTheme) {
+        { routeTable(nav, currentTheme, onSelectTheme) }
     }
     NavHost(navController = nav, startDestination = Route.LockCalculator, builder = table)
 }

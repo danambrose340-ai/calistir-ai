@@ -218,3 +218,10 @@ Roborazzi verify green over 306 gallery / 48 decoy / 6 specimen baselines.
 Deferred: TalkBack device pass still unavailable (no device); motion tokens
 exist but press/equals animation is a static-state pass only; a light theme
 remains an ADR.
+
+## Integration
+
+Merged all phases to `main`; UI pass expanded the inventory to 36 components
+(MeterBar, MapField) and added real state routes. Inventory test updated 36/36.
+Device evidence: docs/evidence/device-runs.log (all instrumented suites green,
+sweep clean, COLD_START_MS=1403 emulator, FRAME_MS=0.137).

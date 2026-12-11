@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,6 +46,15 @@ fun ComponentGallery(modifier: Modifier = Modifier, live: (() -> Unit)? = {}) {
             SliderRow("DETOUR CAP", 0.4f, state = state, onFraction = {})
             FieldText("34 ABC 123", "PLATE", state = state, onValueChange = {})
             Panel(shadow = true, state = state) { KeyValueRow("ON HAND", "12.0") }
+            MeterBar(
+                segments = listOf(MeterSegment(MeterTone.ON_HAND, 12), MeterSegment(MeterTone.RESERVED, 3), MeterSegment(MeterTone.FREE, 5)),
+                state = state,
+                description = "12 on hand, 3 reserved, 5 free",
+            )
+            MapField(
+                modifier = Modifier.fillMaxWidth().height(tokens.metrics.space48 * 4),
+                state = state,
+            )
             BracketFrame(state = state) { BodyText("TARGET LOCK") }
             SheetFrame("SHEET", state = state) { BodyText("SHEET BODY") }
             DialogFrame("CONFIRM BURN", state = state) { BodyText("All keys are shredded first.") }

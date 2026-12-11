@@ -10,7 +10,7 @@
 | N-04 | 2 px radius only | radius_lint, RadiusLintTest |
 | N-05 | Hard 4 px offset shadows only | Modifiers.hardShadow |
 | N-06 | No Modifier.shadow / Material elevation | detoken lint + review |
-| N-07 | 34 components exactly | ComponentInventoryTest |
+| N-07 | 36 components exactly | ComponentInventoryTest |
 | N-08 | Every component has four states | gallery + per-state screenshots |
 | N-09 | Six theme previews per component | ComponentInventoryTest |
 | N-10 | Motion 120–180 ms mechanical | MotionMetrics |
