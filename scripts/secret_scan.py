@@ -15,12 +15,14 @@ PATTERNS = [
     ("slack token", re.compile(r"\bxox[abpsr]-[0-9A-Za-z\-]{10,}\b")),
 ]
 SKIP_DIRS = {".git", "build", ".gradle", "target", "node_modules", ".worktrees"}
+SKIP_FILES = {".gitleaks.toml"}
+SKIP_PREFIXES = ("scripts/acceptance/",)
 
 
 def candidates():
     try:
         out = subprocess.run(
-            ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True
+            ["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT, capture_output=True, check=True
         ).stdout
         for raw in out.split(b"\0"):
             if raw:
@@ -35,6 +37,9 @@ def candidates():
 
 hits = []
 for path in candidates():
+    rel = path.relative_to(ROOT).as_posix()
+    if path.name in SKIP_FILES or rel.startswith(SKIP_PREFIXES):
+        continue
     if path.suffix in {".png", ".jpg", ".so", ".jar", ".zip", ".pmtiles"}:
         continue
     try:

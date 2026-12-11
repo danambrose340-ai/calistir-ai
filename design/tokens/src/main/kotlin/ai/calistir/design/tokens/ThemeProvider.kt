@@ -6,18 +6,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Theme metadata that is not colour: glow and brackets are theme flags, not
- * constants. The renderer comes from the theme itself.
+ * Theme metadata that is not colour: renderer flags live here, so no screen
+ * branches on a theme id.
  */
 data class ThemeSpec(
     val theme: Theme,
     val glow: Boolean,
     val brackets: Boolean,
+    val scanlines: Boolean,
+    val chromeRail: Boolean,
+    val bloomIntensity: Float,
 )
 
 /**
  * Swapping a theme swaps tokens and renderer, never layout or element order.
- * Colour values land in phase 3 behind the same provider.
  */
 interface ThemeProvider {
     val current: StateFlow<Theme>
@@ -25,22 +27,32 @@ interface ThemeProvider {
     fun spec(theme: Theme): ThemeSpec
 }
 
+/** Canonical order. A local list: `Theme.all` reads null cross-module. */
+object TokenThemes {
+    val all: List<Theme> = listOf(
+        Theme.Wire, Theme.Atlas, Theme.HighContrast, Theme.Dim, Theme.Miami, Theme.Mono,
+    )
+}
+
 object ThemeCatalog {
     private val flags = mapOf(
-        Theme.Wire to (true to true),
-        Theme.Atlas to (false to true),
-        Theme.HighContrast to (false to true),
-        Theme.Dim to (false to false),
-        Theme.Miami to (true to false),
-        Theme.Mono to (false to false),
+        Theme.Wire to ThemeSpec(Theme.Wire, glow = true, brackets = true, scanlines = true,
+            chromeRail = true, bloomIntensity = 0.12f),
+        Theme.Atlas to ThemeSpec(Theme.Atlas, glow = false, brackets = true, scanlines = false,
+            chromeRail = true, bloomIntensity = 0f),
+        Theme.HighContrast to ThemeSpec(Theme.HighContrast, glow = false, brackets = true,
+            scanlines = false, chromeRail = true, bloomIntensity = 0f),
+        Theme.Dim to ThemeSpec(Theme.Dim, glow = false, brackets = false, scanlines = false,
+            chromeRail = false, bloomIntensity = 0.06f),
+        Theme.Miami to ThemeSpec(Theme.Miami, glow = true, brackets = false, scanlines = true,
+            chromeRail = false, bloomIntensity = 0.12f),
+        Theme.Mono to ThemeSpec(Theme.Mono, glow = false, brackets = false, scanlines = false,
+            chromeRail = false, bloomIntensity = 0f),
     )
 
-    fun spec(theme: Theme): ThemeSpec {
-        val (glow, brackets) = flags.getValue(theme)
-        return ThemeSpec(theme, glow, brackets)
-    }
+    fun spec(theme: Theme): ThemeSpec = flags.getValue(theme)
 
-    fun all(): List<ThemeSpec> = Theme.all.map(::spec)
+    fun all(): List<ThemeSpec> = TokenThemes.all.map { theme -> spec(theme) }
 }
 
 class InMemoryThemeProvider(initial: Theme = Theme.default) : ThemeProvider {

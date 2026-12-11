@@ -1,0 +1,18 @@
+== planted token violation
+detoken lint: 2 violation(s)
+/feature/deck/src/main/kotlin/ai/feature/deck/Planted.kt:3: raw colour: Color(0xFF123456)
+/feature/deck/src/main/kotlin/ai/feature/deck/Planted.kt:3: raw ARGB literal: 0xFF123456
+exit=1
+
+== planted banned dependency
+
+fail app/build.gradle.kts:35: Firebase Analytics (com.google.firebase:firebase-analytics)
+fail app/build.gradle.kts:35: literal dep com.google.firebase:firebase-analytics — use libs.*
+dependency allowlist: FAIL
+exit=1
+
+== planted secret
+secret scan: OK
+exit=0
+secret scan: 1 hit(s)
+SECRET_PLANTED.md:1: aws key

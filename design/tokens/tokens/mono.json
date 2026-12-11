@@ -10,5 +10,9 @@
   "action": "#E0E0E0",
   "alarm": "#FF6B6B",
   "motion": "#B8B8B8",
-  "bracket": "#2E2E2E"
+  "bracket": "#2E2E2E",
+  "textMuted": "#7A7A7A",
+  "scanline": "#000000",
+  "bloom": "#B8B8B8",
+  "hud": "#E8E8E8"
 }

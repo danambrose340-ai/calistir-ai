@@ -17,6 +17,7 @@ dependencies {
     implementation(project(":design:tokens"))
     implementation(project(":design:themes"))
     implementation(project(":design:components"))
+    implementation(project(":feature:lock"))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
