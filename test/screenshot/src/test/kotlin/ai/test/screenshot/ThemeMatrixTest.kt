@@ -85,8 +85,10 @@ class ThemeMatrixTest {
                         ),
                     )
                     Panel {
-                        BodyText("Two tenths at the floor, counters at 120.")
-                        NumeralText("02:41", color = tokens.colors.alarm)
+                        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
+                            BodyText("Two tenths at the floor, counters at 120.")
+                            NumeralText("02:41", color = tokens.colors.alarm)
+                        }
                     }
                     MapField(
                         modifier = Modifier.fillMaxWidth().height(tokens.metrics.space48 * 4),

@@ -1,0 +1,30 @@
+=== phase 0
+PHASE 0 PASS
+=== phase 1
+PHASE 1 PASS
+=== phase 2
+PHASE 2 PASS
+=== phase 3
+PHASE 3 PASS
+=== phase 4
+PHASE 4 FAILED (log /tmp/acceptance-4.log)
+	... 10 more
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:connectedDebugAndroidTest'.
+> There were failing tests. See the report at: file:///home/calistiryoufuck/CALISTIR%20AI%20APK/app/build/reports/androidTests/connected/debug/index.html
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 13s
+489 actionable tasks: 11 executed, 478 up-to-date
+FAIL  ./gradlew --console=plain :app:connectedDebugAndroidTest
+
+ACCEPTANCE FAIL

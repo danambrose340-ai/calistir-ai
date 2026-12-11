@@ -65,7 +65,8 @@ fun BaseScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(CONTENT_WEIGHT)
-                    .then(framed),
+                    .then(framed)
+                    .padding(top = tokens.metrics.space8, start = tokens.metrics.space4),
             ) {
                 Column(content = content)
             }
