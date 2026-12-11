@@ -53,6 +53,7 @@ data class TypeMetrics(
     val body: Int,
     val meta: Int,
     val micro: Int,
+    val key: Int,
 )
 
 /** Every layout constant the system exposes. 8 dp grid, 2 px radius. */
@@ -89,7 +90,7 @@ object TokenMetricsDefaults {
         radius = androidx.compose.ui.unit.Dp(2f),
         touchMin = androidx.compose.ui.unit.Dp(48f),
         gutter = androidx.compose.ui.unit.Dp(16f),
-        type = TypeMetrics(display = 40, body = 16, meta = 14, micro = 11),
+        type = TypeMetrics(display = 40, body = 16, meta = 14, micro = 11, key = 22),
         shadowNear = ShadowOffset(androidx.compose.ui.unit.Dp(2f), androidx.compose.ui.unit.Dp(2f)),
         shadowFar = ShadowOffset(androidx.compose.ui.unit.Dp(4f), androidx.compose.ui.unit.Dp(4f)),
         motion = MotionMetrics(press = 120, state = 160, transition = 180, tick = 1000, boot = 400, unlockHold = 1200L),
