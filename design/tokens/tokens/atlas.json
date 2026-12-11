@@ -1,0 +1,14 @@
+{
+  "name": "ATLAS",
+  "radiusPx": 2,
+  "shadowOffsetPx": 4,
+  "bodySp": 16,
+  "bg": "#0C0E0F",
+  "surface": "#16191B",
+  "text": "#F2F3F3",
+  "textDim": "#A3A9AC",
+  "action": "#E8A33D",
+  "alarm": "#E5484D",
+  "motion": "#4CC9F0",
+  "bracket": "#2B3033"
+}

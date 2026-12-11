@@ -1,0 +1,9 @@
+CALISTIR AI — proprietary licence
+
+Copyright (c) 2026. All rights reserved.
+
+The source is provided for the licensee's use of CALISTIR AI. Redistribution,
+sublicensing and sale require written permission. Third-party components keep
+their own licences (see NOTICE.md): map data is OSM/ODbL, MapLibre is BSD,
+Protomaps tooling is BSD, SQLCipher Community is BSD-style, Rust crates are
+MIT/Apache-2.0.

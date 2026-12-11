@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew:*)",
+      "Bash(./scripts/acceptance/*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git worktree:*)",
+      "Bash(adb:*)", "Bash(emulator:*)"
+    ],
+    "deny": [
+      "Read(**/*.keystore)", "Read(**/local.properties)",
+      "Read(**/google-services.json)", "Bash(rm -rf:*)"
+    ]
+  }
+}

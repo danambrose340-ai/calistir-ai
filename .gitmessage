@@ -1,0 +1,6 @@
+# area: imperative summary   (area = module without colon, e.g. core-crypto)
+#
+# What changed and why. What was verified and how (command + result).
+# Checklist IDs ticked, e.g. "U-02: planted token violation fails CI (run 123)".
+#
+# Scope not reduced? plaintext invariant intact? ADR if law changed.

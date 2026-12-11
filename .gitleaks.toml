@@ -1,0 +1,9 @@
+title = "CALISTIR AI"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "documented placeholder credentials"
+paths = ['''docs/.*''', '''scripts/acceptance/.*''']
+regexTarget = "match"
+regexes = ['''AKIAABCDEFGHIJKLMNOP''', '''sk_live_xxx''']

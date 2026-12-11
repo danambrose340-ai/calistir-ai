@@ -1,0 +1,14 @@
+{
+  "name": "WIRE",
+  "radiusPx": 2,
+  "shadowOffsetPx": 4,
+  "bodySp": 16,
+  "bg": "#07090A",
+  "surface": "#101516",
+  "text": "#EDF1F2",
+  "textDim": "#9AA5A8",
+  "action": "#FFB020",
+  "alarm": "#FF3B30",
+  "motion": "#00E5FF",
+  "bracket": "#2A3235"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "calistir-crypto-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+argon2.workspace = true
+chacha20poly1305.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+
+[lib]
+crate-type = ["rlib"]

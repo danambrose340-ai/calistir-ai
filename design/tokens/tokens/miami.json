@@ -1,0 +1,14 @@
+{
+  "name": "MIAMI",
+  "radiusPx": 2,
+  "shadowOffsetPx": 4,
+  "bodySp": 16,
+  "bg": "#0B0F1A",
+  "surface": "#141C2B",
+  "text": "#F6F1FF",
+  "textDim": "#A9A6BD",
+  "action": "#FF9E4F",
+  "alarm": "#FF4060",
+  "motion": "#3BF0B0",
+  "bracket": "#2A3350"
+}

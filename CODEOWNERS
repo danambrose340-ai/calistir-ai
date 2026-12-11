@@ -1,0 +1,13 @@
+# Default owner
+* @danambrose340-ai
+
+# Hard boundaries by phase ownership
+/settings.gradle*            @arch-owner
+/build.gradle*               @arch-owner
+/gradle/                     @arch-owner
+/.github/                    @ci-owner
+/docs/                       @doc-owner
+/core/model/                 @contract-owner
+/core/crypto/                @security-owner
+/core/storage/               @security-owner
+/design/                     @design-owner

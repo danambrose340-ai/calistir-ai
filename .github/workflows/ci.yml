@@ -1,0 +1,124 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: "21"
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3g"
+
+jobs:
+  build-test:
+    name: build + unit + lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - name: Build
+        run: ./gradlew --console=plain assembleDebug
+      - name: Unit tests
+        run: ./gradlew --console=plain test
+      - name: Module graph
+        run: ./gradlew --console=plain checkModuleGraph
+      - name: Detekt
+        run: ./gradlew --console=plain detektAll
+      - name: Token lint
+        run: python3 scripts/detoken_lint.py
+      - name: Contrast lint
+        run: python3 scripts/contrast_lint.py
+      - name: Radius lint
+        run: python3 scripts/radius_lint.py
+      - name: Dependency allowlist
+        run: python3 scripts/dependency_allowlist.py
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/**"
+          retention-days: 7
+
+  screenshot:
+    name: screenshot per theme
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify six-theme matrix
+        run: ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: test/screenshot/src/test/screenshots
+          retention-days: 14
+
+  rust:
+    name: rust core
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Clippy
+        working-directory: core/crypto/rust
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Tests
+        working-directory: core/crypto/rust
+        run: cargo test --quiet
+
+  secret-scan:
+    name: secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz" | tar -xz gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+      - name: gitleaks
+        run: gitleaks detect --no-banner --redact
+      - name: repo secret scan
+        run: python3 scripts/secret_scan.py
+
+  required:
+    name: required
+    runs-on: ubuntu-24.04
+    needs: [build-test, screenshot, rust, secret-scan]
+    if: always()
+    steps:
+      - name: All jobs green
+        run: |
+          test "${{ needs.build-test.result }}" = success
+          test "${{ needs.screenshot.result }}" = success
+          test "${{ needs.rust.result }}" = success
+          test "${{ needs.secret-scan.result }}" = success

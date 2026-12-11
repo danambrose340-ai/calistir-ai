@@ -1,0 +1,14 @@
+{
+  "name": "HIGH-CONTRAST",
+  "radiusPx": 2,
+  "shadowOffsetPx": 4,
+  "bodySp": 16,
+  "bg": "#000000",
+  "surface": "#0A0A0A",
+  "text": "#FFFFFF",
+  "textDim": "#C8C8C8",
+  "action": "#FFC400",
+  "alarm": "#FF5252",
+  "motion": "#00FFFF",
+  "bracket": "#FFFFFF"
+}

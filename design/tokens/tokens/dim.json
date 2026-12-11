@@ -1,0 +1,14 @@
+{
+  "name": "DIM",
+  "radiusPx": 2,
+  "shadowOffsetPx": 4,
+  "bodySp": 16,
+  "bg": "#101112",
+  "surface": "#17191A",
+  "text": "#D5D8D9",
+  "textDim": "#939899",
+  "action": "#DFA04A",
+  "alarm": "#DC5A55",
+  "motion": "#59C7D6",
+  "bracket": "#2A2E30"
+}
