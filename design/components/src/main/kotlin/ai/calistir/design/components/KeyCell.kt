@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,11 +27,19 @@ fun KeyCell(
     hint: String? = null,
     accent: Boolean = false,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
+    val gesture = if (onLongClick == null) {
+        Modifier.controlFrame(tokens, state, onClick)
+    } else {
+        Modifier
+            .controlFrame(tokens, state)
+            .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick)
+    }
     Column(
         modifier = modifier
-            .controlFrame(tokens, state, onClick)
+            .then(gesture)
             .semantics { contentDescription = hint ?: label },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -58,4 +70,20 @@ fun KeyCell(
 @Composable
 private fun KeyPreview(theme: Theme) {
     ComponentPreview(theme) { state -> KeyCell("7", hint = "seven", accent = true, state = state) }
+}
+
+/** Press-or-hold gesture. Hold threshold comes from tokens, not the platform. */
+private fun Modifier.longPressGesture(
+    holdMillis: Long,
+    state: ControlState,
+    onClick: (() -> Unit)?,
+    onLongClick: () -> Unit,
+): Modifier = pointerInput(state, holdMillis) {
+    if (!state.isEnabled()) return@pointerInput
+    awaitEachGesture {
+        val down = awaitFirstDown()
+        val up = waitForUpOrCancellation()
+        val held = up != null && up.uptimeMillis - down.uptimeMillis >= holdMillis
+        if (held) onLongClick() else onClick?.invoke()
+    }
 }

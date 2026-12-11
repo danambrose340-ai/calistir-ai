@@ -3,7 +3,17 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val cryptoHost = project(":core:crypto").layout.buildDirectory.dir("rust/host")
+tasks.withType<Test>().configureEach {
+    dependsOn(":core:crypto:copyHostLib")
+    systemProperty("calistir.crypto.hostLibDir", cryptoHost.get().asFile.absolutePath)
+}
+
 dependencies {
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.kotlin.test.junit)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:crypto"))
@@ -36,12 +46,20 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.junit)
+    testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.androidx.navigation.testing)
+    debugImplementation(libs.compose.ui.test.manifest)
 }

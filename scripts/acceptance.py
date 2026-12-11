@@ -15,7 +15,7 @@ CHECKS = {
         ("./gradlew checkModuleGraph", "module graph clean"),
         ("./gradlew detokenLint contrastLint secretScan", "design and secret lint"),
         ("./gradlew detektAll", "detekt clean"),
-        ("./gradlew :test:screenshot:verifyPaparazziDebug", "theme snapshots"),
+        ("./gradlew :test:screenshot:verifyRoborazziDebug", "theme snapshots"),
         ("cargo clippy --all-targets -- -D warnings", "rust clippy", "core/crypto/rust"),
     ],
 }

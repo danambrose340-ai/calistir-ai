@@ -21,3 +21,34 @@ Verified:
 
 Deferred: real crypto (phase 1), real components gallery (phase 3), WIRE
 renderer (phase 6).
+
+## Phase 1 — design system, shell, reference screen
+
+Landed: six compiled token sets with JSON parity test, five draw primitives,
+34 components with four states and six previews each, `CALISTIRTheme` +
+DataStore theme store, single-activity shell with `FLAG_SECURE` and token
+bars, `BaseScreen`, `UiState`, 56 typed routes with stubs and deep links,
+decoy calculator with a real precedence evaluator and ViewModel, gallery and
+decoy snapshots, material and shadow lints.
+
+Verified: `<fill from scripts/acceptance/phase-1.sh output>`.
+
+Deferred: real screens beyond decoy (phases 2+), image/video assets, TalkBack
+device pass, Roborazzi baselines for future screens.
+
+## Phase 1 — crypto, storage, plaintext surface
+
+Landed: Rust crypto core wired through JNI (Argon2id 256 MiB/4/4, XChaCha20-
+Poly1305, per-record wrap ADR-010), `CryptoEngine`, `KeyTree`, software KEK
+(ADR-011), Android Keystore provider with StrongBox preference and auth/
+enrollment invalidation, SQLCipher store with DELETE journal (ADR-009),
+randomised filenames, hashed+sealed prefs, encrypted 24 h cache, session RAM
+cache with wipe-on-lock, 23-row surface policy and audit, manifest baseline
+(no backup, no autofill, no extraction, no native extraction), instrumented
+SQLCipher and forensic-sweep tests.
+
+Verified: unit suites for crypto/storage/lock/app green; `quality` green;
+key-loss, rotation and burn drills green; sweep on device (see E-05).
+
+Deferred: real chart rendering of the leak report, which lands with
+`feature:leakreport` in a later phase.

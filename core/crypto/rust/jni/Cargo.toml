@@ -6,6 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 
 [lib]
+name = "calistir_crypto"
 crate-type = ["cdylib"]
 
 [dependencies]

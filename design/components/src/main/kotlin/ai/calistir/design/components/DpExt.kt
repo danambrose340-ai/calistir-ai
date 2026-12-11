@@ -6,7 +6,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /** Grid token as Dp. */
-internal val Int.dp: Dp get() = this.toFloat().dp
+val Int.dp: Dp get() = this.toFloat().dp
 
 /** Type token as sp. */
-internal val Int.sp: TextUnit get() = this.toFloat().sp
+val Int.sp: TextUnit get() = this.toFloat().sp
