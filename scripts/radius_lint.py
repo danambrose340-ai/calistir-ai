@@ -21,7 +21,7 @@ for path in list(ROOT.glob("app/**/*.kt")) + list(ROOT.glob("feature/**/*.kt")) 
             if bad:
                 violations.append(f"{path.relative_to(ROOT)}:{lineno}: radius {args} (allowed: 2.dp)")
 
-SHADOW = re.compile(r"Modifier\.shadow\(|\bshadow\(")
+SHADOW = re.compile(r"\.shadow\(")
 for base in ("app", "feature", "design/components"):
     for path in ROOT.glob(base + "/**/*.kt"):
         if "build/" in path.as_posix() or "Previews.kt" in path.name:
@@ -29,7 +29,7 @@ for base in ("app", "feature", "design/components"):
         for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.strip().startswith("//"):
                 continue
-            if "Modifier.shadow(" in line:
+            if SHADOW.search(line):
                 violations.append(f"{path.relative_to(ROOT)}:{lineno}: Modifier.shadow (use hardShadow)")
 
 if violations:
