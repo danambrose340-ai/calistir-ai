@@ -110,3 +110,10 @@ attribution through the host, frame-budget harness, geometry/collision tests.
 
 Verified: 14 map tests, style law assertions.
 Deferred: real city extract (first onboarding), renderer swap in UI (6B).
+
+## Phase 6B — ATLAS renderer
+
+Landed: Google renderer behind the contract, muted style, attribution plate,
+key/notice documentation, factory swap test both directions.
+
+Verified: factory + state replay tests.
