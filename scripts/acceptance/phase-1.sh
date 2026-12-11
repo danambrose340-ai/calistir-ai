@@ -29,8 +29,8 @@ check python3 scripts/secret_scan.py
 check python3 scripts/dependency_allowlist.py
 
 step "inventory complete"
-ROUTES=$(grep -c "@Serializable data" app/src/main/kotlin/ai/calistir/app/nav/Routes.kt)
-[ "$ROUTES" -ge 51 ] && echo "PASS  51 route types / 56 entries ($ROUTES)" || { echo "FAIL  routes: $ROUTES"; FAIL=1; }
+ROUTES=$(grep -c 'data object\|data class' app/src/main/kotlin/ai/calistir/app/nav/Routes.kt)
+[ "$ROUTES" -ge 56 ] && echo "PASS  56 route entries ($ROUTES)" || { echo "FAIL  routes: $ROUTES"; FAIL=1; }
 
 step "snapshots committed"
 GALLERY=$(find test/screenshot/src/test/screenshots/gallery -name '*.png' 2>/dev/null | wc -l)

@@ -31,13 +31,8 @@ internal object NativeCrypto {
         } catch (missing: UnsatisfiedLinkError) {
             val dir = System.getProperty("calistir.crypto.hostLibDir")
                 ?: throw IllegalStateException("native crypto unavailable", missing)
-            // Copy to a unique file: a shared .so path cannot be loaded twice
-            // in one JVM when Gradle reuses a worker across classloaders.
-            val source = java.io.File(dir, System.mapLibraryName("calistir_crypto"))
-            val copy = java.io.File.createTempFile("calistir_crypto", ".so")
-            copy.deleteOnExit()
-            java.nio.file.Files.copy(source.toPath(), copy.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-            System.load(copy.absolutePath)
+            val name = System.mapLibraryName("calistir_crypto")
+            System.load(java.io.File(dir, name).absolutePath)
         }
         val version = RustCrypto.version()
         check(version == VERSION) { "native crypto version $version, expected $VERSION" }
