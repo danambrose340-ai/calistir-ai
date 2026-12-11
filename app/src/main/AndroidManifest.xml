@@ -42,6 +42,10 @@
             android:foregroundServiceType="location" />
 
         <service
+            android:name="ai.calistir.feature.corridor.overlay.OverlayService"
+            android:exported="false" />
+
+        <service
             android:name=".service.DataSyncService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
