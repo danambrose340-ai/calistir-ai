@@ -1,0 +1,395 @@
+atlas          body 17.40  dim  8.13  action  8.97  alarm  4.94
+dim            body 13.19  dim  6.47  action  8.34  alarm  5.07
+high-contrast  body 21.00  dim 12.55  action 13.15  alarm  6.58
+miami          body 17.26  dim  8.09  action  9.34  alarm  5.61
+mono           body 16.06  dim  8.09  action 14.91  alarm  7.09
+wire           body 17.54  dim  7.91  action 10.91  alarm  5.62
+contrast lint: OK
+PASS  python3 scripts/contrast_lint.py
+/home/calistiryoufuck/CALISTIR AI APK/docs/evidence/contrast-matrix.md
+PASS  python3 scripts/contrast_matrix.py
+radius lint: OK
+PASS  python3 scripts/radius_lint.py
+detoken lint: OK
+PASS  python3 scripts/detoken_lint.py
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :design:components:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:tokens:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:themes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:components:preBuild UP-TO-DATE
+> Task :design:tokens:preBuild UP-TO-DATE
+> Task :design:themes:preBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:components:preDebugBuild UP-TO-DATE
+> Task :design:themes:preDebugBuild UP-TO-DATE
+> Task :design:tokens:preDebugBuild UP-TO-DATE
+> Task :design:components:generateDebugResValues UP-TO-DATE
+> Task :design:themes:generateDebugResValues UP-TO-DATE
+> Task :design:tokens:generateDebugResValues UP-TO-DATE
+> Task :design:components:generateDebugResources UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :design:tokens:generateDebugResources UP-TO-DATE
+> Task :design:themes:generateDebugResources UP-TO-DATE
+> Task :design:components:packageDebugResources UP-TO-DATE
+> Task :design:themes:packageDebugResources UP-TO-DATE
+> Task :design:tokens:packageDebugResources UP-TO-DATE
+> Task :design:components:processDebugNavigationResources UP-TO-DATE
+> Task :design:tokens:processDebugNavigationResources UP-TO-DATE
+> Task :design:themes:processDebugNavigationResources UP-TO-DATE
+> Task :design:components:parseDebugLocalResources UP-TO-DATE
+> Task :design:tokens:parseDebugLocalResources UP-TO-DATE
+> Task :design:themes:parseDebugLocalResources UP-TO-DATE
+> Task :design:components:generateDebugRFile UP-TO-DATE
+> Task :design:tokens:generateDebugRFile UP-TO-DATE
+> Task :design:themes:generateDebugRFile UP-TO-DATE
+> Task :design:tokens:javaPreCompileDebug UP-TO-DATE
+> Task :design:themes:javaPreCompileDebug UP-TO-DATE
+> Task :design:components:javaPreCompileDebug UP-TO-DATE
+> Task :design:components:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:tokens:writeDebugAarMetadata UP-TO-DATE
+> Task :design:themes:writeDebugAarMetadata UP-TO-DATE
+> Task :design:components:writeDebugAarMetadata UP-TO-DATE
+> Task :design:themes:extractDeepLinksDebug UP-TO-DATE
+> Task :design:tokens:extractDeepLinksDebug UP-TO-DATE
+> Task :design:tokens:processDebugManifest UP-TO-DATE
+> Task :design:themes:processDebugManifest UP-TO-DATE
+> Task :design:tokens:compileDebugLibraryResources UP-TO-DATE
+> Task :design:themes:compileDebugLibraryResources UP-TO-DATE
+> Task :design:tokens:mergeDebugShaders UP-TO-DATE
+> Task :design:themes:mergeDebugShaders UP-TO-DATE
+> Task :design:tokens:compileDebugShaders NO-SOURCE
+> Task :design:themes:compileDebugShaders NO-SOURCE
+> Task :design:tokens:generateDebugAssets UP-TO-DATE
+> Task :design:themes:generateDebugAssets UP-TO-DATE
+> Task :design:themes:mergeDebugAssets UP-TO-DATE
+> Task :design:tokens:mergeDebugAssets UP-TO-DATE
+> Task :core:common:compileKotlin UP-TO-DATE
+> Task :core:common:compileJava NO-SOURCE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:common:jar UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :design:components:checkDebugUnitTestAarMetadata UP-TO-DATE
+> Task :design:components:compileDebugLibraryResources UP-TO-DATE
+> Task :design:components:generateDebugUnitTestResValues UP-TO-DATE
+> Task :design:components:mapDebugUnitTestSourceSetPaths UP-TO-DATE
+> Task :design:components:generateDebugUnitTestResources UP-TO-DATE
+> Task :design:components:mergeDebugUnitTestResources UP-TO-DATE
+> Task :design:components:extractDeepLinksDebug UP-TO-DATE
+> Task :design:components:processDebugManifest UP-TO-DATE
+> Task :design:tokens:compileDebugKotlin UP-TO-DATE
+> Task :design:tokens:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:tokens:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :design:tokens:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:tokens:processDebugJavaRes UP-TO-DATE
+> Task :design:components:processDebugUnitTestManifest UP-TO-DATE
+> Task :design:components:processDebugUnitTestResources UP-TO-DATE
+> Task :design:components:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :design:components:generateDebugUnitTestAssets UP-TO-DATE
+> Task :design:components:mergeDebugShaders UP-TO-DATE
+> Task :design:components:compileDebugShaders NO-SOURCE
+> Task :design:components:generateDebugAssets UP-TO-DATE
+> Task :design:components:mergeDebugAssets UP-TO-DATE
+> Task :design:themes:compileDebugKotlin UP-TO-DATE
+> Task :design:themes:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:themes:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :design:themes:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:components:mergeDebugUnitTestAssets UP-TO-DATE
+> Task :design:themes:processDebugJavaRes UP-TO-DATE
+> Task :design:components:compileDebugKotlin UP-TO-DATE
+> Task :design:components:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:components:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:components:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :design:components:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :design:components:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :design:components:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :design:components:generateDebugUnitTestConfig UP-TO-DATE
+> Task :design:components:processDebugJavaRes UP-TO-DATE
+> Task :design:components:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :design:components:testDebugUnitTest UP-TO-DATE
+
+BUILD SUCCESSFUL in 1s
+73 actionable tasks: 73 up-to-date
+PASS  ./gradlew --console=plain :design:components:testDebugUnitTest
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :core:crypto:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:components:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :test:screenshot:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:storage:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:themes:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:lock:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:storage:preBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :test:screenshot:preBuild UP-TO-DATE
+> Task :design:tokens:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:themes:preBuild UP-TO-DATE
+> Task :design:tokens:preBuild UP-TO-DATE
+> Task :relay:contract:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :design:tokens:preDebugBuild UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :test:screenshot:preDebugBuild UP-TO-DATE
+> Task :test:screenshot:generateDebugResValues UP-TO-DATE
+> Task :design:tokens:generateDebugResValues UP-TO-DATE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:storage:preDebugBuild UP-TO-DATE
+> Task :test:screenshot:generateDebugResources UP-TO-DATE
+> Task :design:tokens:generateDebugResources UP-TO-DATE
+> Task :design:themes:preDebugBuild UP-TO-DATE
+> Task :design:components:preBuild UP-TO-DATE
+> Task :relay:contract:processResources NO-SOURCE
+> Task :design:components:preDebugBuild UP-TO-DATE
+> Task :design:themes:generateDebugResValues UP-TO-DATE
+> Task :feature:lock:preBuild UP-TO-DATE
+> Task :core:storage:generateDebugResValues UP-TO-DATE
+> Task :design:components:generateDebugResValues UP-TO-DATE
+> Task :test:screenshot:packageDebugResources UP-TO-DATE
+> Task :feature:lock:preDebugBuild UP-TO-DATE
+> Task :core:storage:generateDebugResources UP-TO-DATE
+> Task :design:themes:generateDebugResources UP-TO-DATE
+> Task :design:tokens:packageDebugResources UP-TO-DATE
+> Task :design:components:generateDebugResources UP-TO-DATE
+> Task :feature:lock:generateDebugResValues UP-TO-DATE
+> Task :test:screenshot:processDebugNavigationResources UP-TO-DATE
+> Task :feature:lock:generateDebugResources UP-TO-DATE
+> Task :design:tokens:processDebugNavigationResources UP-TO-DATE
+> Task :design:components:packageDebugResources UP-TO-DATE
+> Task :design:themes:packageDebugResources UP-TO-DATE
+> Task :core:storage:packageDebugResources UP-TO-DATE
+> Task :design:components:processDebugNavigationResources UP-TO-DATE
+> Task :design:themes:processDebugNavigationResources UP-TO-DATE
+> Task :core:storage:processDebugNavigationResources UP-TO-DATE
+> Task :feature:lock:packageDebugResources UP-TO-DATE
+> Task :test:screenshot:parseDebugLocalResources UP-TO-DATE
+> Task :design:components:parseDebugLocalResources UP-TO-DATE
+> Task :feature:lock:processDebugNavigationResources UP-TO-DATE
+> Task :design:tokens:parseDebugLocalResources UP-TO-DATE
+> Task :test:screenshot:generateDebugRFile UP-TO-DATE
+> Task :design:components:generateDebugRFile UP-TO-DATE
+> Task :design:tokens:generateDebugRFile UP-TO-DATE
+> Task :core:storage:parseDebugLocalResources UP-TO-DATE
+> Task :test:screenshot:javaPreCompileDebug UP-TO-DATE
+> Task :design:themes:parseDebugLocalResources UP-TO-DATE
+> Task :design:components:javaPreCompileDebug UP-TO-DATE
+> Task :test:screenshot:preDebugUnitTestBuild UP-TO-DATE
+> Task :design:components:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:lock:parseDebugLocalResources UP-TO-DATE
+> Task :core:storage:generateDebugRFile UP-TO-DATE
+> Task :design:tokens:javaPreCompileDebug UP-TO-DATE
+> Task :core:storage:javaPreCompileDebug UP-TO-DATE
+> Task :design:components:writeDebugAarMetadata UP-TO-DATE
+> Task :test:screenshot:writeDebugAarMetadata UP-TO-DATE
+> Task :design:tokens:compileDebugLibraryResources UP-TO-DATE
+> Task :design:themes:generateDebugRFile UP-TO-DATE
+> Task :feature:lock:generateDebugRFile UP-TO-DATE
+> Task :design:tokens:writeDebugAarMetadata UP-TO-DATE
+> Task :core:storage:compileDebugLibraryResources UP-TO-DATE
+> Task :test:screenshot:compileDebugLibraryResources UP-TO-DATE
+> Task :core:storage:writeDebugAarMetadata UP-TO-DATE
+> Task :design:tokens:extractDeepLinksDebug UP-TO-DATE
+> Task :test:screenshot:generateDebugUnitTestResValues UP-TO-DATE
+> Task :core:storage:extractDeepLinksDebug UP-TO-DATE
+> Task :design:themes:javaPreCompileDebug UP-TO-DATE
+> Task :feature:lock:javaPreCompileDebug UP-TO-DATE
+> Task :design:components:extractDeepLinksDebug UP-TO-DATE
+> Task :core:storage:processDebugManifest UP-TO-DATE
+> Task :design:tokens:processDebugManifest UP-TO-DATE
+> Task :feature:lock:compileDebugLibraryResources UP-TO-DATE
+> Task :design:themes:compileDebugLibraryResources UP-TO-DATE
+> Task :test:screenshot:generateDebugUnitTestResources UP-TO-DATE
+> Task :core:storage:mergeDebugShaders UP-TO-DATE
+> Task :feature:lock:writeDebugAarMetadata UP-TO-DATE
+> Task :design:themes:writeDebugAarMetadata UP-TO-DATE
+> Task :test:screenshot:extractDeepLinksDebug UP-TO-DATE
+> Task :design:tokens:mergeDebugShaders UP-TO-DATE
+> Task :design:components:processDebugManifest UP-TO-DATE
+> Task :feature:lock:extractDeepLinksDebug UP-TO-DATE
+> Task :core:storage:compileDebugShaders NO-SOURCE
+> Task :design:tokens:compileDebugShaders NO-SOURCE
+> Task :design:components:mergeDebugShaders UP-TO-DATE
+> Task :core:storage:generateDebugAssets UP-TO-DATE
+> Task :feature:lock:processDebugManifest UP-TO-DATE
+> Task :test:screenshot:processDebugManifest UP-TO-DATE
+> Task :design:themes:extractDeepLinksDebug UP-TO-DATE
+> Task :design:components:compileDebugShaders NO-SOURCE
+> Task :core:storage:mergeDebugAssets UP-TO-DATE
+> Task :design:components:generateDebugAssets UP-TO-DATE
+> Task :feature:lock:mergeDebugShaders UP-TO-DATE
+> Task :design:tokens:generateDebugAssets UP-TO-DATE
+> Task :test:screenshot:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :design:themes:processDebugManifest UP-TO-DATE
+> Task :test:screenshot:generateDebugUnitTestAssets UP-TO-DATE
+> Task :feature:lock:compileDebugShaders NO-SOURCE
+> Task :feature:lock:generateDebugAssets UP-TO-DATE
+> Task :design:tokens:mergeDebugAssets UP-TO-DATE
+> Task :design:themes:mergeDebugShaders UP-TO-DATE
+> Task :test:screenshot:mergeDebugShaders UP-TO-DATE
+> Task :feature:lock:mergeDebugAssets UP-TO-DATE
+> Task :design:components:mergeDebugAssets UP-TO-DATE
+> Task :design:themes:compileDebugShaders NO-SOURCE
+> Task :test:screenshot:compileDebugShaders NO-SOURCE
+> Task :design:themes:generateDebugAssets UP-TO-DATE
+> Task :test:screenshot:generateDebugAssets UP-TO-DATE
+> Task :design:themes:mergeDebugAssets UP-TO-DATE
+> Task :test:screenshot:mergeDebugAssets UP-TO-DATE
+> Task :core:common:compileKotlin UP-TO-DATE
+> Task :core:common:compileJava NO-SOURCE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:common:jar UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :relay:contract:compileKotlin UP-TO-DATE
+> Task :relay:contract:compileJava NO-SOURCE
+> Task :relay:contract:classes UP-TO-DATE
+> Task :relay:contract:jar UP-TO-DATE
+> Task :design:tokens:compileDebugKotlin UP-TO-DATE
+> Task :design:tokens:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:tokens:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :design:tokens:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:tokens:processDebugJavaRes UP-TO-DATE
+> Task :design:themes:compileDebugKotlin UP-TO-DATE
+> Task :design:themes:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:themes:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :design:themes:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:themes:processDebugJavaRes UP-TO-DATE
+> Task :design:components:compileDebugKotlin UP-TO-DATE
+> Task :design:components:compileDebugJavaWithJavac NO-SOURCE
+> Task :design:components:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :design:components:processDebugJavaRes UP-TO-DATE
+> Task :design:components:bundleLibCompileToJarDebug UP-TO-DATE
+
+> Task :core:crypto:buildRust
+    Building arm64-v8a (aarch64-linux-android)
+    Finished `release` profile [optimized] target(s) in 0.03s
+    Building x86_64 (x86_64-linux-android)
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Copying libraries to /home/calistiryoufuck/CALISTIR AI APK/core/crypto/src/main/jniLibs
+
+> Task :core:crypto:preBuild
+> Task :core:crypto:preDebugBuild
+> Task :core:crypto:generateDebugResValues UP-TO-DATE
+> Task :core:crypto:generateDebugResources UP-TO-DATE
+> Task :core:crypto:packageDebugResources UP-TO-DATE
+> Task :core:crypto:processDebugNavigationResources UP-TO-DATE
+> Task :core:crypto:parseDebugLocalResources UP-TO-DATE
+> Task :core:crypto:generateDebugRFile UP-TO-DATE
+> Task :core:crypto:compileDebugKotlin UP-TO-DATE
+> Task :core:crypto:javaPreCompileDebug UP-TO-DATE
+> Task :core:crypto:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:crypto:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:crypto:processDebugJavaRes UP-TO-DATE
+> Task :core:crypto:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:crypto:compileDebugLibraryResources UP-TO-DATE
+> Task :core:crypto:writeDebugAarMetadata UP-TO-DATE
+> Task :core:crypto:extractDeepLinksDebug UP-TO-DATE
+> Task :core:crypto:processDebugManifest UP-TO-DATE
+> Task :core:crypto:mergeDebugShaders UP-TO-DATE
+> Task :core:crypto:compileDebugShaders NO-SOURCE
+> Task :core:crypto:generateDebugAssets UP-TO-DATE
+> Task :core:crypto:mergeDebugAssets UP-TO-DATE
+> Task :test:screenshot:mapDebugUnitTestSourceSetPaths UP-TO-DATE
+> Task :core:storage:compileDebugKotlin UP-TO-DATE
+> Task :core:storage:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:storage:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:storage:processDebugJavaRes UP-TO-DATE
+> Task :core:storage:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :test:screenshot:checkDebugUnitTestAarMetadata UP-TO-DATE
+> Task :test:screenshot:mergeDebugUnitTestResources UP-TO-DATE
+> Task :test:screenshot:processDebugUnitTestManifest UP-TO-DATE
+> Task :test:screenshot:processDebugUnitTestResources UP-TO-DATE
+> Task :feature:lock:compileDebugKotlin UP-TO-DATE
+> Task :feature:lock:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:lock:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:lock:processDebugJavaRes UP-TO-DATE
+> Task :feature:lock:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :test:screenshot:mergeDebugUnitTestAssets UP-TO-DATE
+> Task :test:screenshot:compileDebugKotlin NO-SOURCE
+> Task :test:screenshot:compileDebugJavaWithJavac NO-SOURCE
+> Task :test:screenshot:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :test:screenshot:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :test:screenshot:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :test:screenshot:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :test:screenshot:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :test:screenshot:generateDebugUnitTestConfig UP-TO-DATE
+> Task :test:screenshot:processDebugJavaRes NO-SOURCE
+> Task :test:screenshot:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :test:screenshot:testDebugUnitTest
+> Task :test:screenshot:finalizeTestRoborazziDebug
+> Task :test:screenshot:verifyRoborazziDebug
+
+BUILD SUCCESSFUL in 19s
+143 actionable tasks: 3 executed, 140 up-to-date
+PASS  ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+
+> Task :checkModuleGraph
+module graph OK (31 modules checked)
+
+> Task :billing:detekt NO-SOURCE
+> Task :app:detekt UP-TO-DATE
+> Task :design:tokens:detekt UP-TO-DATE
+> Task :core:storage:detekt UP-TO-DATE
+> Task :core:crypto:detekt UP-TO-DATE
+> Task :engine:mode:detekt UP-TO-DATE
+> Task :adapter:whatsapp:detekt UP-TO-DATE
+> Task :engine:place:detekt UP-TO-DATE
+> Task :design:components:detekt UP-TO-DATE
+> Task :engine:arrival:detekt UP-TO-DATE
+> Task :core:model:detekt UP-TO-DATE
+> Task :adapter:telegram:detekt UP-TO-DATE
+> Task :core:common:detekt UP-TO-DATE
+> Task :adapter:messenger:detekt UP-TO-DATE
+> Task :adapter:signal:detekt UP-TO-DATE
+> Task :adapter:sms:detekt UP-TO-DATE
+> Task :engine:route:detekt UP-TO-DATE
+> Task :feature:corridor:detekt UP-TO-DATE
+> Task :feature:arrival:detekt UP-TO-DATE
+> Task :design:themes:detekt UP-TO-DATE
+> Task :engine:reply:detekt UP-TO-DATE
+> Task :relay:contract:detekt UP-TO-DATE
+> Task :feature:settings:detekt UP-TO-DATE
+> Task :test:screenshot:detekt UP-TO-DATE
+> Task :feature:map:detekt UP-TO-DATE
+> Task :feature:deck:detekt UP-TO-DATE
+> Task :feature:leakreport:detekt UP-TO-DATE
+> Task :feature:lock:detekt UP-TO-DATE
+> Task :feature:ledger:detekt UP-TO-DATE
+> Task :feature:onboarding:detekt UP-TO-DATE
+> Task :test:fixtures:detekt UP-TO-DATE
+> Task :detektAll UP-TO-DATE
+
+BUILD SUCCESSFUL in 1s
+35 actionable tasks: 1 executed, 34 up-to-date
+PASS  ./gradlew --console=plain checkModuleGraph detektAll
+== planted token violation
+PASS  (failed as planted) python3 scripts/detoken_lint.py
+== planted radius violation
+PASS  (failed as planted) python3 scripts/radius_lint.py
+== planted contrast violation
+PASS  (failed as planted) python3 scripts/contrast_lint.py
+
+ACCEPTANCE PASS

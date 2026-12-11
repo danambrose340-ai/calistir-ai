@@ -69,3 +69,12 @@ escalation test.
 
 Verified: LockMachineTest (13 cases), PinCredentialStoreTest, security tests.
 Instrumented escalation run pending emulator boot.
+
+## Phase 3 — design system
+
+Landed: 34 components with four states and six previews each, typed token
+sets for all six themes, gallery composable, 322 screenshot goldens (component
+matrix + six-theme gallery at 320/480), contrast matrix, inventory + a11y tests.
+
+Verified: inventory 34/34, previews 6/6, a11y targets green, gallery verified.
+Deferred: theme picker wiring (phase 4).
