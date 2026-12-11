@@ -57,7 +57,7 @@ val allowedEdges: Map<String, Set<String>> = buildMap {
     put(":relay:contract", core)
     put(":billing", core + setOf(":relay:contract"))
     put(":test:fixtures", core)
-    put(":test:screenshot", design + setOf(":core:model", ":feature:lock"))
+    put(":test:screenshot", design + setOf(":core:model", ":app", ":feature:lock"))
     put(":app", core + design + engines + storage + crypto + features + adapters +
         setOf(":relay:contract", ":billing"))
 }
