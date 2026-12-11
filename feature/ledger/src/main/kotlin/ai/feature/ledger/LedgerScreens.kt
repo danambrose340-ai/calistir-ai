@@ -476,3 +476,4 @@ private fun <T> ScreenState(
 }
 
 private const val MAX_WIDTH_UNITS = 9
+private const val FIELD_UNITS = 1.75f
