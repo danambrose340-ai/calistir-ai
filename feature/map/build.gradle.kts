@@ -11,6 +11,13 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":engine:route"))
     implementation(project(":design:components"))
+    implementation(libs.maplibre)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.kotlin.test.junit)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }
