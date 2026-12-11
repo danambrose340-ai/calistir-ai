@@ -13,6 +13,7 @@ roborazzi {
 }
 
 dependencies {
+    implementation(project(":app"))
     implementation(project(":core:model"))
     implementation(project(":design:tokens"))
     implementation(project(":design:themes"))
