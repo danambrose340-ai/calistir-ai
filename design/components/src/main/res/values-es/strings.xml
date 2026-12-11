@@ -22,4 +22,10 @@
     <string name="state_permission_title">NOTIFICACIONES</string>
     <string name="state_permission_reason">Los avisos de llegada los necesitan.</string>
     <string name="action_allow">PERMITIR</string>
+    <string name="stub_kind_empty">vacío</string>
+    <string name="stub_kind_loading">cargando</string>
+    <string name="stub_kind_error">error</string>
+    <string name="stub_kind_content">contenido</string>
+    <string name="stub_action">ESQUELETO / %1$s</string>
+    <string name="stub_body">Esta ruta es un esqueleto.</string>
 </resources>

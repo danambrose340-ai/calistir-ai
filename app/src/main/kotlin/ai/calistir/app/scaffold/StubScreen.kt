@@ -1,6 +1,6 @@
 package ai.calistir.app.scaffold
 
-import ai.calistir.app.R
+import ai.design.components.R
 import ai.calistir.app.state.stubState
 import ai.calistir.design.components.ControlState
 import ai.calistir.design.components.PrimaryAction

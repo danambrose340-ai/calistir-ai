@@ -2,9 +2,4 @@
 <resources>
     <string name="app_name">CALISTIR AI</string>
 
-    <string name="stub_kind_empty">vacío</string>
-    <string name="stub_kind_loading">cargando</string>
-    <string name="stub_kind_error">error</string>
-    <string name="stub_kind_content">contenido</string>
-    <string name="stub_action">BORRADOR / %1$s</string>
 </resources>
