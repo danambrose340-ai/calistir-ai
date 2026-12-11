@@ -10,7 +10,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /** Square glyph action. No Material icon set: the glyph is caller-supplied text. */
 @Composable
@@ -32,6 +34,8 @@ fun IconAction(
             text = glyph,
             style = TextStyle(fontFamily = tokens.fontDisplay, fontSize = tokens.metrics.type.body.sp),
             color = if (state.isEnabled()) tokens.colors.action else tokens.colors.textMuted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

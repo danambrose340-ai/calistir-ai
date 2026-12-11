@@ -23,7 +23,7 @@ fun KeyValueRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = tokens.metrics.grid.dp),
+            .padding(vertical = tokens.metrics.space8),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -25,7 +25,7 @@ the build on any other edge. This table mirrors it for humans (ADR-006).
 | `feature:map` | core, `engine:route`, design |
 | `feature:settings` | core, storage, crypto, `relay:contract`, design |
 | `feature:onboarding` | core, `billing`, design |
-| `feature:leakreport` | core, storage, design |
+| `feature:leakreport` | core, storage, crypto, design |
 | `adapter:*` | core only |
 | `relay:contract` | core |
 | `billing` | core, `relay:contract` |

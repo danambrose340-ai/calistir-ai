@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Borderless tertiary action. */
@@ -20,11 +21,15 @@ fun GhostAction(
     onClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
+    val ink = when (state) {
+        ControlState.Press, ControlState.Focus -> tokens.colors.text
+        ControlState.Disabled -> tokens.colors.textMuted
+        ControlState.Idle -> tokens.colors.textDim
+    }
     Box(
         modifier = modifier
-            .sizeTarget(tokens)
-            .clickableControl(state, onClick)
-            .padding(horizontal = tokens.metrics.grid.dp),
+            .controlFrame(tokens, state, onClick, tone = SurfaceTone.FLAT)
+            .padding(horizontal = tokens.metrics.space8),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -34,7 +39,9 @@ fun GhostAction(
                 fontSize = tokens.metrics.type.micro.sp,
                 letterSpacing = 0.12f.em(),
             ),
-            color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+            color = ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

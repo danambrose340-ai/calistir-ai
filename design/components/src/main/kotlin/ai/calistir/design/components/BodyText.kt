@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Body copy. The only style that follows system dynamic type. */
@@ -22,6 +23,8 @@ fun BodyText(text: String, modifier: Modifier = Modifier, state: ControlState = 
             lineHeight = (tokens.metrics.type.body * BODY_LINE).sp,
         ),
         color = if (state.isEnabled()) tokens.colors.text else tokens.colors.textMuted,
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 

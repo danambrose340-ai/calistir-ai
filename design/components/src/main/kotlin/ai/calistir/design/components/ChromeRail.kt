@@ -36,14 +36,15 @@ fun ChromeRail(
             .sizeIn(minWidth = min, minHeight = min)
             .controlFrame(tokens, state, onClick),
     ) {
-        val dash = tokens.metrics.grid.dp.toPx()
-        val gap = dash / 2f
+        val stroke = tokens.metrics.rule.toPx()
+        val dash = tokens.metrics.space8.toPx()
+        val gap = tokens.metrics.space4.toPx()
         when (variant) {
             RailVariant.TOP, RailVariant.BOTTOM -> {
                 val y = if (variant == RailVariant.TOP) 0f else size.height
                 var x = 0f
                 while (x < size.width) {
-                    drawLine(ink, Offset(x, y), Offset(x + dash, y), strokeWidth = 2f)
+                    drawLine(ink, Offset(x, y), Offset(x + dash, y), strokeWidth = stroke)
                     x += dash + gap
                 }
             }
@@ -51,12 +52,12 @@ fun ChromeRail(
                 val x = if (variant == RailVariant.LEFT) 0f else size.width
                 var y = 0f
                 while (y < size.height) {
-                    drawLine(ink, Offset(x, y), Offset(x, y + dash), strokeWidth = 2f)
+                    drawLine(ink, Offset(x, y), Offset(x, y + dash), strokeWidth = stroke)
                     y += dash + gap
                 }
             }
-            RailVariant.CORNER_TOP_LEFT -> cornerHatch(ink, dash, 1f, 1f)
-            RailVariant.CORNER_BOTTOM_RIGHT -> cornerHatch(ink, dash, -1f, -1f)
+            RailVariant.CORNER_TOP_LEFT -> cornerHatch(ink, dash, stroke, 1f, 1f)
+            RailVariant.CORNER_BOTTOM_RIGHT -> cornerHatch(ink, dash, stroke, -1f, -1f)
         }
     }
 }
@@ -64,13 +65,14 @@ fun ChromeRail(
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.cornerHatch(
     ink: Color,
     dash: Float,
+    stroke: Float,
     dx: Float,
     dy: Float,
 ) {
     val originX = if (dx > 0) 0f else size.width
     val originY = if (dy > 0) 0f else size.height
-    drawLine(ink, Offset(originX, originY), Offset(originX + dash * dx, originY), strokeWidth = 2f)
-    drawLine(ink, Offset(originX, originY), Offset(originX, originY + dash * dy), strokeWidth = 2f)
+    drawLine(ink, Offset(originX, originY), Offset(originX + dash * dx, originY), strokeWidth = stroke)
+    drawLine(ink, Offset(originX, originY), Offset(originX, originY + dash * dy), strokeWidth = stroke)
 }
 
 @Preview(name = "rail-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)

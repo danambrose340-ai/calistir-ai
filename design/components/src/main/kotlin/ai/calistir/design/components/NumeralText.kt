@@ -8,7 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /**
  * Tabular-figure numeral run. The only sanctioned numeric text: tnum always,
@@ -21,6 +23,7 @@ fun NumeralText(
     state: ControlState = ControlState.Idle,
     display: Boolean = false,
     color: Color? = null,
+    textAlign: androidx.compose.ui.text.style.TextAlign = androidx.compose.ui.text.style.TextAlign.Start,
 ) {
     val tokens = LocalCalistirTokens.current
     val size = if (display) tokens.metrics.type.display else tokens.metrics.type.meta
@@ -31,15 +34,17 @@ fun NumeralText(
         style = TextStyle(
             fontFamily = tokens.fontDisplay,
             fontSize = size.sp,
+            lineHeight = size.sp,
             fontFeatureSettings = "tnum",
             fontWeight = FontWeight.Medium,
             letterSpacing = 0.02f.em(),
         ),
         color = ink,
+        textAlign = textAlign,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
     )
 }
-
-internal fun Float.em(): androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit(this, androidx.compose.ui.unit.TextUnitType.Em)
 
 @Preview(name = "num-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
 @Composable fun NumeralWire() = NumeralPreview(Theme.Wire)

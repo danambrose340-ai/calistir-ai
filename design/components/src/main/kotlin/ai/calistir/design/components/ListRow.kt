@@ -31,7 +31,7 @@ fun ListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp / 2)) {
+        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
             BodyText(title, state = state)
             MetaText(subtitle, state = state)
         }

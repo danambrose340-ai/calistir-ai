@@ -5,6 +5,7 @@ import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -32,21 +33,34 @@ fun LoadingState(modifier: Modifier = Modifier, state: ControlState = ControlSta
         }
     }
     Column(
-        modifier = modifier.fillMaxWidth().padding(tokens.metrics.gutter),
+        modifier = modifier.fillMaxSize().padding(tokens.metrics.gutter),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
-        Canvas(Modifier.fillMaxWidth().height(tokens.metrics.bracketWidth)) {
-            val band = size.width * 0.2f
-            val x = (size.width + band) * phase - band
-            drawLine(
-                tokens.colors.action,
-                Offset(x.coerceAtLeast(0f), 0f),
-                Offset((x + band).coerceAtMost(size.width), 0f),
-                strokeWidth = 3f,
-            )
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+        ) {
+            Canvas(Modifier.fillMaxWidth().height(tokens.metrics.rule)) {
+                val band = tokens.metrics.space48.toPx()
+                val x = (size.width + band) * phase - band
+                val y = size.height / 2f
+                drawLine(
+                    tokens.colors.textMuted,
+                    Offset(0f, y),
+                    Offset(size.width, y),
+                    strokeWidth = tokens.metrics.hairline.toPx(),
+                )
+                drawLine(
+                    tokens.colors.action,
+                    Offset(x.coerceAtLeast(0f), y),
+                    Offset((x + band).coerceAtMost(size.width), y),
+                    strokeWidth = tokens.metrics.hairline.toPx(),
+                )
+            }
+            MicroLabel("WORKING", state = state)
         }
-        MicroLabel("WORKING", state = state)
     }
 }
 

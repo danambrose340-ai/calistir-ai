@@ -193,3 +193,28 @@ stripper, privacy check, 112 route snapshots, external-review and retention
 notes.
 
 Verified: 9 hardening tests, snapshots.
+
+## Phase 16 — ship
+
+Landed: tenant manual, claims matrix, burn drill, encrypted diagnostics export,
+known issues, release checklist, seed places.
+
+
+## Phase 2 — finish pass
+
+Landed: filled primary with far shadow, painted/capped badge, one-line key
+hints with uniform 48 dp rows, content-sized segmented control with hairline
+dividers, centred chips/tags/states with single error copy, hairline/rule/
+heavy border ladder replacing grid math, surface tones (flat/surface/raised/
+sunken/action), bundled IBM Plex Mono/Sans with OFL + type specimen, centred
+and labelled gallery, runtime text-bounds test, decoy recomposition (header,
+right-aligned tnum readout, single error with alarm bloom, hold footnote,
+mono history bottom-anchored, 432 dp cap).
+
+Verified: `scripts/acceptance/phase-2.sh` ACCEPTANCE PASS, phase-1 and phase-0
+gates still PASS, full test/detekt/module-graph green, seven lints green,
+Roborazzi verify green over 306 gallery / 48 decoy / 6 specimen baselines.
+
+Deferred: TalkBack device pass still unavailable (no device); motion tokens
+exist but press/equals animation is a static-state pass only; a light theme
+remains an ADR.

@@ -5,6 +5,7 @@ import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,8 +20,8 @@ fun ActionBar(
 ) {
     val tokens = LocalCalistirTokens.current
     Row(
-        modifier = modifier.sizeTarget(tokens),
-        horizontalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        modifier = modifier.height(tokens.metrics.space48),
+        horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )

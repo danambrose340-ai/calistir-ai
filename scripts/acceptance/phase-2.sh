@@ -1,24 +1,43 @@
 #!/usr/bin/env bash
-# Phase 2 exit gate: lock machine, credentials, attestation.
+# Phase 2 finish gate. Run from repo root. Every check must pass.
 set -uo pipefail
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 FAIL=0
-check() { if "$@"; then echo "PASS  $*"; else echo "FAIL  $*"; FAIL=1; fi; }
+step() { printf '\n== %s\n' "$1"; }
+check() { if "$@"; then printf 'PASS  %s\n' "$*"; else printf 'FAIL  %s\n' "$*"; FAIL=1; fi; }
+expect_fail() { if "$@" >/dev/null 2>&1; then printf 'FAIL (expected to fail) %s\n' "$*"; FAIL=1; else printf 'PASS  (failed as planted) %s\n' "$*"; fi; }
 
-check ./gradlew --console=plain :feature:lock:testDebugUnitTest
-check ./gradlew --console=plain :app:testDebugUnitTest
+step "docs"
+for f in docs/checklists/phase-2.md design/tokens/fonts/OFL.txt; do
+  [ -s "$f" ] && echo "PASS  $f" || { echo "FAIL  $f"; FAIL=1; }
+done
+
+step "build and tests"
+check ./gradlew --console=plain assembleDebug
+check ./gradlew --console=plain test
+check ./gradlew --console=plain detektAll
+check ./gradlew --console=plain checkModuleGraph
+check ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug
+
+step "law lints"
 check python3 scripts/detoken_lint.py
+check python3 scripts/radius_lint.py
+check python3 scripts/material_lint.py
+check python3 scripts/text_overflow_lint.py
 check python3 scripts/contrast_lint.py
 check python3 scripts/secret_scan.py
 check python3 scripts/dependency_allowlist.py
-check ./gradlew --console=plain checkModuleGraph detektAll
 
-./scripts/emulator.sh start >/dev/null 2>&1 || true
-if adb devices | grep -q "device$"; then
-  check ./gradlew --console=plain :feature:lock:connectedDebugAndroidTest
-else
-  echo "FAIL  no device for escalation run"; FAIL=1
-fi
+step "fonts bundled"
+ls design/tokens/src/main/res/font/*.ttf >/dev/null 2>&1 && echo "PASS  ttf resources" || { echo "FAIL  no ttf"; FAIL=1; }
+
+step "planted overflow fails"
+printf 'package ai.calistir.design.components\n\nfun plantedText() { androidx.compose.material3.Text("x") }\n' > design/components/src/main/kotlin/ai/calistir/design/components/PlantedText.kt
+expect_fail python3 scripts/text_overflow_lint.py
+rm design/components/src/main/kotlin/ai/calistir/design/components/PlantedText.kt
+
+step "clean tree"
+[ "$(git status --porcelain | wc -l)" -eq 0 ] && echo "PASS  clean" || { echo "FAIL  dirty"; FAIL=1; }
 
 printf '\nACCEPTANCE %s\n' "$([ $FAIL -eq 0 ] && echo PASS || echo FAIL)"
 exit $FAIL

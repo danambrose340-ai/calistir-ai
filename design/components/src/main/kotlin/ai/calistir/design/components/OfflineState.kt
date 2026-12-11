@@ -4,12 +4,18 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /** Fourth state: local data only until the relay returns. */
 @Composable
@@ -21,13 +27,30 @@ fun OfflineState(
 ) {
     val tokens = LocalCalistirTokens.current
     Column(
-        modifier = modifier.fillMaxWidth().padding(tokens.metrics.gutter),
+        modifier = modifier.fillMaxSize().padding(tokens.metrics.gutter),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
-        MicroLabel("OFFLINE / LOCAL ONLY", state = state)
-        MetaText(detail, state = state)
-        if (retry != null) GhostAction("RETRY SYNC", state = state, onClick = retry)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+        ) {
+            MicroLabel("OFFLINE / LOCAL ONLY", state = state)
+            Text(
+                text = detail,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.meta.sp,
+                    lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
+                ),
+                color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            if (retry != null) GhostAction("RETRY SYNC", state = state, onClick = retry)
+        }
     }
 }
 

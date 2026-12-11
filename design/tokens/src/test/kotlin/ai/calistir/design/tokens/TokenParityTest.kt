@@ -41,6 +41,9 @@ class TokenParityTest {
         key("bracket", tokens.colors.bracket)
         key("bloom", tokens.colors.bloom)
         key("hud", tokens.colors.hud)
+        key("sunken", tokens.colors.sunken)
+        key("raised", tokens.colors.raised)
+        key("overlay", tokens.colors.overlay)
     }
 
     @Test

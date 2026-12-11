@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -16,7 +17,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.sp
 
 /**
  * Labelled horizontal slider. Range, label copy and commit behaviour belong to
@@ -32,18 +39,30 @@ fun SliderRow(
     onFraction: ((Float) -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
+    val dim = if (state.isEnabled()) tokens.colors.action else tokens.colors.textMuted
     Column(
         modifier = modifier
             .fillMaxWidth()
             .controlFrame(tokens, state)
             .padding(horizontal = tokens.metrics.gutter),
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
     ) {
-        BodyText(label, state = state)
+        Text(
+            text = label,
+            modifier = Modifier.fillMaxWidth(),
+            style = TextStyle(
+                fontFamily = tokens.fontBody,
+                fontSize = tokens.metrics.type.body.sp,
+                lineHeight = (tokens.metrics.type.body * BODY_LINE).sp,
+            ),
+            color = if (state.isEnabled()) tokens.colors.text else tokens.colors.textMuted,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
         Canvas(
             Modifier
                 .fillMaxWidth()
-                .height(tokens.metrics.touchMin / 2)
+                .height(tokens.metrics.space24)
                 .semantics { progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f) }
                 .pointerInput(state) {
                     if (!state.isEnabled()) return@pointerInput
@@ -54,15 +73,27 @@ fun SliderRow(
                 },
         ) {
             val y = size.height / 2f
-            drawLine(tokens.colors.bracket, Offset(0f, y), Offset(size.width, y), strokeWidth = 2f)
-            drawLine(tokens.colors.action, Offset(0f, y), Offset(size.width * fraction, y), strokeWidth = 2f)
-            drawRect(
-                color = tokens.colors.action,
-                topLeft = Offset(size.width * fraction - size.height / 2f, 0f),
-                size = androidx.compose.ui.geometry.Size(size.height, size.height),
-            )
+            val hair = tokens.metrics.hairline.toPx()
+            val active = tokens.metrics.rule.toPx()
+            val thumb = tokens.metrics.heavy.toPx()
+            val x = (size.width * fraction).coerceIn(thumb / 2f, size.width - thumb / 2f)
+            drawLine(tokens.colors.bracket, Offset(0f, y), Offset(size.width, y), strokeWidth = hair)
+            drawLine(dim, Offset(0f, y), Offset(size.width * fraction, y), strokeWidth = active)
+            drawLine(dim, Offset(x, 0f), Offset(x, size.height), strokeWidth = thumb)
         }
-        MicroLabel(valueText, state = state)
+        Text(
+            text = valueText,
+            modifier = Modifier.fillMaxWidth(),
+            style = TextStyle(
+                fontFamily = tokens.fontDisplay,
+                fontSize = tokens.metrics.type.micro.sp,
+                letterSpacing = 0.14f.em(),
+            ),
+            color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

@@ -10,6 +10,5 @@ interface VaultStore : Closeable {
     fun execute(sql: String, args: Array<Any?> = emptyArray())
     fun long(sql: String, args: Array<Any?> = emptyArray()): Long
     fun string(sql: String, args: Array<Any?> = emptyArray()): String?
-    fun <T> query(sql: String, args: Array<Any?> = emptyArray(), map: (android.database.Cursor) -> T): List<T>
     fun burn()
 }

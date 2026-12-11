@@ -7,17 +7,22 @@ import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -71,7 +76,11 @@ class ComponentGalleryTest {
         Entry("error-state") { state -> ErrorState("Ledger write refused.", state = state) },
         Entry("offline-state") { state -> OfflineState("Last sync 14 min ago.", state = state) },
         Entry("permission-state") { state -> PermissionState("NOTIFICATIONS", "Arrival reminders need them.", state = state) },
-        Entry("dialog-frame") { state -> DialogFrame("BURN VOLUME", state = state) { BodyText("The real volume is destroyed.") } },
+        Entry("dialog-frame") { state ->
+            DialogFrame("BURN VOLUME", state = state, actions = { PrimaryAction("BURN", state = state) }) {
+                BodyText("The real volume is destroyed.")
+            }
+        },
         Entry("sheet-frame") { state -> SheetFrame("LOG OUT", state = state) { MetaText("Unsaved replies stay queued.") } },
     )
 
@@ -92,7 +101,8 @@ class ComponentGalleryTest {
             CalistirTheme(theme) {
                 val tokens = LocalCalistirTokens.current
                 Box(Modifier.fillMaxSize().background(tokens.colors.bg)) {
-                    Box(Modifier.fillMaxSize()) { entry.content(state) }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { entry.content(state) }
+                    Box(Modifier.align(Alignment.TopStart).padding(tokens.metrics.space8)) { MicroLabel(entry.name) }
                 }
             }
         }
@@ -113,10 +123,58 @@ class ComponentGalleryTest {
         }
     }
 
+    @Test
+    fun textFitsItsParent() {
+        var entry by mutableStateOf(entries.first())
+        var state by mutableStateOf(ControlState.Idle)
+        compose.setContent {
+            CalistirTheme(Theme.Wire) {
+                val tokens = LocalCalistirTokens.current
+                Box(Modifier.fillMaxSize().background(tokens.colors.bg)) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { entry.content(state) }
+                }
+            }
+        }
+        val failures = mutableListOf<String>()
+        var inspected = 0
+        entries.forEach { candidate ->
+            ControlState.entries.forEach { s ->
+                compose.runOnUiThread { entry = candidate; state = s }
+                compose.waitForIdle()
+                val nodes = compose.onAllNodes(hasText(text = "", substring = true)).fetchSemanticsNodes()
+                inspected += nodes.size
+                nodes.forEach { node ->
+                    val parent = node.parent ?: return@forEach
+                    val inner = node.boundsInRoot
+                    val outer = parent.boundsInRoot
+                    val text = node.config.getOrNull(SemanticsProperties.Text)
+                        ?.joinToString(" ") { it.text }
+                        ?: "<text>"
+                    val fits = inner.left >= outer.left - BOUNDS_SLOP &&
+                        inner.top >= outer.top - BOUNDS_SLOP &&
+                        inner.right <= outer.right + BOUNDS_SLOP &&
+                        inner.bottom <= outer.bottom + BOUNDS_SLOP
+                    if (!fits) {
+                        failures += "${candidate.name}/${s.name}: \"$text\" $inner outside parent $outer"
+                    }
+                }
+            }
+        }
+        assertTrue("no text nodes were inspected", inspected > 0)
+        assertTrue(
+            "${failures.size} text node(s) overflow their parent:\n" + failures.joinToString("\n"),
+            failures.isEmpty(),
+        )
+    }
+
     private fun capture(name: String) {
         val file = File("src/test/screenshots/gallery/$name.png")
         file.parentFile?.mkdirs()
         compose.onRoot().captureRoboImage(file.path)
+    }
+
+    private companion object {
+        const val BOUNDS_SLOP = 1f
     }
 }
 

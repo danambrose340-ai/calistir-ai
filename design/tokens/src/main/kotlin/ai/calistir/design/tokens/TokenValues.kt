@@ -27,6 +27,9 @@ data class TokenColors(
     val scanline: androidx.compose.ui.graphics.Color,
     val bloom: androidx.compose.ui.graphics.Color,
     val hud: androidx.compose.ui.graphics.Color,
+    val sunken: androidx.compose.ui.graphics.Color,
+    val raised: androidx.compose.ui.graphics.Color,
+    val overlay: androidx.compose.ui.graphics.Color,
 )
 
 /** One hard-shadow offset in dp. */
@@ -50,6 +53,7 @@ data class TypeMetrics(
     val body: Int,
     val meta: Int,
     val micro: Int,
+    val key: Int,
 )
 
 /** Every layout constant the system exposes. 8 dp grid, 2 px radius. */
@@ -68,6 +72,15 @@ data class TokenMetrics(
     val bracketLen: androidx.compose.ui.unit.Dp,
     val bracketWidth: androidx.compose.ui.unit.Dp,
     val bloomCap: Float,
+    val space4: androidx.compose.ui.unit.Dp,
+    val space8: androidx.compose.ui.unit.Dp,
+    val space12: androidx.compose.ui.unit.Dp,
+    val space24: androidx.compose.ui.unit.Dp,
+    val space32: androidx.compose.ui.unit.Dp,
+    val space48: androidx.compose.ui.unit.Dp,
+    val hairline: androidx.compose.ui.unit.Dp,
+    val rule: androidx.compose.ui.unit.Dp,
+    val heavy: androidx.compose.ui.unit.Dp,
 )
 
 /** The single metric set. Themes differ in colour and flags, not geometry. */
@@ -77,7 +90,7 @@ object TokenMetricsDefaults {
         radius = androidx.compose.ui.unit.Dp(2f),
         touchMin = androidx.compose.ui.unit.Dp(48f),
         gutter = androidx.compose.ui.unit.Dp(16f),
-        type = TypeMetrics(display = 40, body = 16, meta = 14, micro = 11),
+        type = TypeMetrics(display = 40, body = 16, meta = 14, micro = 11, key = 22),
         shadowNear = ShadowOffset(androidx.compose.ui.unit.Dp(2f), androidx.compose.ui.unit.Dp(2f)),
         shadowFar = ShadowOffset(androidx.compose.ui.unit.Dp(4f), androidx.compose.ui.unit.Dp(4f)),
         motion = MotionMetrics(press = 120, state = 160, transition = 180, tick = 1000, boot = 400, unlockHold = 1200L),
@@ -86,5 +99,14 @@ object TokenMetricsDefaults {
         bracketLen = androidx.compose.ui.unit.Dp(12f),
         bracketWidth = androidx.compose.ui.unit.Dp(2f),
         bloomCap = 0.12f,
+        space4 = androidx.compose.ui.unit.Dp(4f),
+        space8 = androidx.compose.ui.unit.Dp(8f),
+        space12 = androidx.compose.ui.unit.Dp(12f),
+        space24 = androidx.compose.ui.unit.Dp(24f),
+        space32 = androidx.compose.ui.unit.Dp(32f),
+        space48 = androidx.compose.ui.unit.Dp(48f),
+        hairline = androidx.compose.ui.unit.Dp(1f),
+        rule = androidx.compose.ui.unit.Dp(2f),
+        heavy = androidx.compose.ui.unit.Dp(3f),
     )
 }

@@ -25,13 +25,15 @@ fun Panel(
     val tokens = LocalCalistirTokens.current
     val radius = RoundedCornerShape(tokens.metrics.radius)
     val ground = if (state.isEnabled()) tokens.colors.surface else tokens.colors.surface.copy(alpha = DISABLED_ALPHA)
+    val weight = if (state == ControlState.Focus) tokens.metrics.rule else tokens.metrics.hairline
+    val ink = if (state == ControlState.Focus) tokens.colors.action else tokens.colors.bracket
     Box(
         modifier = modifier
             .clip(radius)
             .then(if (shadow) Modifier.hardShadow(color = tokens.colors.bracket) else Modifier)
             .background(ground)
-            .border(tokens.metrics.bracketWidth, tokens.colors.bracket, radius)
-            .padding(tokens.metrics.grid.dp),
+            .border(weight, ink, radius)
+            .padding(tokens.metrics.space8),
         content = content,
     )
 }

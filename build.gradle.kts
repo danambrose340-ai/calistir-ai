@@ -52,7 +52,7 @@ val allowedEdges: Map<String, Set<String>> = buildMap {
     put(":feature:map", core + setOf(":engine:route") + design)
     put(":feature:settings", core + storage + crypto + setOf(":relay:contract") + design)
     put(":feature:onboarding", core + setOf(":billing") + design)
-    put(":feature:leakreport", core + storage + design)
+    put(":feature:leakreport", core + storage + crypto + design)
     adapters.forEach { put(it, core) }
     put(":relay:contract", core)
     put(":billing", core + setOf(":relay:contract"))
@@ -123,6 +123,7 @@ val contrastLint = pythonTask("contrastLint", "contrast_lint.py")
 val secretScan = pythonTask("secretScan", "secret_scan.py")
 val materialLint = pythonTask("materialLint", "material_lint.py")
 val radiusLint = pythonTask("radiusLint", "radius_lint.py")
+val textOverflowLint = pythonTask("textOverflowLint", "text_overflow_lint.py")
 
 val rustTest by tasks.registering(Exec::class) {
     group = "verification"
