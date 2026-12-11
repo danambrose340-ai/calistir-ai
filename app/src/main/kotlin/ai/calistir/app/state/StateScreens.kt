@@ -42,7 +42,7 @@ fun StateOfflineScreen(onBack: () -> Unit = {}) {
 
 @Composable
 fun StatePermissionDeniedScreen(onBack: () -> Unit = {}) {
-    BaseScreen(title = "PERMISSION", status = "DENIED", onBack = onBack) {
+    BaseScreen(title = "PERMISSION", status = "DENIED", statusSeverity = ai.calistir.design.components.Severity.WARN, onBack = onBack) {
         PermissionState("OVERLAY", "The pill needs this to float over navigation.", request = {})
     }
 }

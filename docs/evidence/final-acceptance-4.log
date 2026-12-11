@@ -1,0 +1,22 @@
+=== phase 0
+PHASE 0 FAILED (log /tmp/acceptance-0.log)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+PASS  bash -c cd core/crypto/rust && cargo test --quiet
+
+== planted token violation fails
+PASS  (failed as planted) python3 scripts/detoken_lint.py
+
+== planted banned dependency fails
+PASS  (failed as planted) python3 scripts/dependency_allowlist.py
+
+== planted secret fails
+PASS  (failed as planted) python3 scripts/secret_scan.py
+
+== branch protection
+PASS  main is protected
+
+ACCEPTANCE FAIL
