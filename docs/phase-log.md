@@ -193,3 +193,8 @@ stripper, privacy check, 112 route snapshots, external-review and retention
 notes.
 
 Verified: 9 hardening tests, snapshots.
+
+## Phase 16 — ship
+
+Landed: tenant manual, claims matrix, burn drill, encrypted diagnostics export,
+known issues, release checklist, seed places.
