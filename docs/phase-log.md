@@ -225,3 +225,21 @@ Merged all phases to `main`; UI pass expanded the inventory to 36 components
 (MeterBar, MapField) and added real state routes. Inventory test updated 36/36.
 Device evidence: docs/evidence/device-runs.log (all instrumented suites green,
 sweep clean, COLD_START_MS=1403 emulator, FRAME_MS=0.137).
+## Phase 2 — finish pass
+
+Landed: filled primary with far shadow, painted/capped badge, one-line key
+hints with uniform 48 dp rows, content-sized segmented control with hairline
+dividers, centred chips/tags/states with single error copy, hairline/rule/
+heavy border ladder replacing grid math, surface tones (flat/surface/raised/
+sunken/action), bundled IBM Plex Mono/Sans with OFL + type specimen, centred
+and labelled gallery, runtime text-bounds test, decoy recomposition (header,
+right-aligned tnum readout, single error with alarm bloom, hold footnote,
+mono history bottom-anchored, 432 dp cap).
+
+Verified: `scripts/acceptance/phase-2.sh` ACCEPTANCE PASS, phase-1 and phase-0
+gates still PASS, full test/detekt/module-graph green, seven lints green,
+Roborazzi verify green over 306 gallery / 48 decoy / 6 specimen baselines.
+
+Deferred: TalkBack device pass still unavailable (no device); motion tokens
+exist but press/equals animation is a static-state pass only; a light theme
+remains an ADR.
