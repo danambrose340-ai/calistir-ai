@@ -7,6 +7,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":billing"))
