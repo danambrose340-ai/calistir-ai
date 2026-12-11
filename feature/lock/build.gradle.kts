@@ -16,6 +16,7 @@ dependencies {
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.kotlin.test.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:crypto"))

@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -356,20 +357,26 @@ fun DayStartScreen(
                     item { MicroLabel("COUNT WHAT IS PHYSICALLY HERE") }
                     itemsIndexed(draft.entries) { index, entry ->
                         Panel {
-                            Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4),
                                 ) {
                                     BodyText(entry.product)
                                     MicroLabel(entry.unit)
                                 }
                                 FieldText(
                                     value = entry.value,
-                                    placeholder = "UNITS",
-                                    modifier = Modifier.semantics {
-                                        contentDescription = "${entry.product.lowercase()} on hand in ${entry.unit.lowercase()}"
-                                    },
+                                    placeholder = "0",
+                                    modifier = Modifier
+                                        .width(tokens.metrics.space48 * FIELD_UNITS)
+                                        .semantics {
+                                            contentDescription = "${entry.product.lowercase()} on hand in ${entry.unit.lowercase()}"
+                                        },
                                     onValueChange = { typed -> draft = draft.update(index, typed) },
                                 )
                             }
