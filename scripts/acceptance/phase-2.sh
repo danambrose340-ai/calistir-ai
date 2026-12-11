@@ -32,9 +32,9 @@ step "fonts bundled"
 ls design/tokens/src/main/res/font/*.ttf >/dev/null 2>&1 && echo "PASS  ttf resources" || { echo "FAIL  no ttf"; FAIL=1; }
 
 step "planted overflow fails"
-printf 'package ai.feature.deck\n\nimport androidx.compose.material3.Text\n\nfun planted() { Text("x") }\n' > feature/deck/src/main/kotlin/ai/feature/deck/PlantedText.kt
+printf 'package ai.calistir.design.components\n\nfun plantedText() { androidx.compose.material3.Text("x") }\n' > design/components/src/main/kotlin/ai/calistir/design/components/PlantedText.kt
 expect_fail python3 scripts/text_overflow_lint.py
-rm feature/deck/src/main/kotlin/ai/feature/deck/PlantedText.kt
+rm design/components/src/main/kotlin/ai/calistir/design/components/PlantedText.kt
 
 step "clean tree"
 [ "$(git status --porcelain | wc -l)" -eq 0 ] && echo "PASS  clean" || { echo "FAIL  dirty"; FAIL=1; }
