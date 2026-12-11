@@ -17,11 +17,10 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun ScanlineLayer(
     modifier: Modifier = Modifier,
+    enabled: Boolean = LocalThemeSpec.current.scanlines && !LocalReduceMotion.current,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val spec = LocalThemeSpec.current
-    val reduce = LocalReduceMotion.current
-    val ink = if (spec.scanlines && !reduce) Modifier.scanlines() else Modifier
+    val ink = if (enabled) Modifier.scanlines() else Modifier
     Box(
         modifier = modifier
             .sizeIn(minWidth = ai.calistir.design.tokens.TokenMetricsDefaults.Default.touchMin)

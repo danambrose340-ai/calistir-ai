@@ -4,6 +4,8 @@
     <application
         android:name=".CalistirApp"
         android:label="CALISTIR AI"
+        android:importantForAutofill="noExcludeDescendants"
+        android:usesCleartextTraffic="false"
         android:supportsRtl="true"
         android:allowBackup="false"
         android:extractNativeLibs="false"

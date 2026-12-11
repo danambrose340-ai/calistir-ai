@@ -4,6 +4,6 @@ useDefault = true
 
 [[allowlists]]
 description = "documented placeholder credentials"
-paths = ['''docs/.*''', '''scripts/acceptance/.*''']
+paths = ['''docs/.*''', '''scripts/acceptance/.*''', '''\.omc/.*''']
 regexTarget = "match"
 regexes = ['''AKIAABCDEFGHIJKLMNOP''', '''sk_live_xxx''']

@@ -19,6 +19,7 @@ data class KeySpec(
     val accent: Boolean = false,
     val wide: Boolean = false,
     val onClick: (() -> Unit)? = null,
+    val onLongClick: (() -> Unit)? = null,
 )
 
 /**
@@ -46,6 +47,7 @@ fun KeypadGrid(
                             .semanticsTraversal(r * row.size + c)
                             .fillMaxWidth(),
                         onClick = { onKey(key); key.onClick?.invoke() },
+                        onLongClick = key.onLongClick,
                     )
                 }
             }

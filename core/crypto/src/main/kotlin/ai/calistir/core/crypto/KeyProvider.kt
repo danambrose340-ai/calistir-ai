@@ -1,14 +1,18 @@
 package ai.calistir.core.crypto
 
-/** Where the key-encryption key physically lives. */
+import ai.calistir.core.common.zeroize
+
+/** Where the key-encryption key physically lives. SOFTWARE is the fallback. */
 enum class KeyTier { STRONGBOX, TEE, SOFTWARE }
 
 data class KeyAvailability(val available: Boolean, val tier: KeyTier?, val reason: String? = null)
 
-/**
- * Alias-based handle. The alias is not secret; the key never leaves the
- * keystore.
- */
+data class KeyConfig(
+    val userAuthRequired: Boolean = true,
+    val invalidatedByEnrollment: Boolean = true,
+    val preferStrongBox: Boolean = true,
+)
+
 data class KeyHandle(
     val alias: String,
     val tier: KeyTier,
@@ -16,67 +20,92 @@ data class KeyHandle(
     val invalidatedByEnrollment: Boolean,
 )
 
-/** DER/PEM attestation chain, unparsed. */
 data class KeyAttestation(val chainPem: List<String>, val verifiedAtMillis: Long)
 
 /**
  * Owns the KEK. Contracts:
- * - provision() is idempotent per alias and never returns a SOFTWARE key
- *   silently when [KeyTier.STRONGBOX] was asked for unless told.
- * - wrap/unwrap use AES-GCM; the IV prepends the ciphertext.
- * - rotate() re-wraps the DEK and keeps the previous key importable until
- *   the caller confirms.
+ * - [provision] is idempotent per alias; a StrongBox request that cannot be
+ *   met downgrades to TEE and says so through the returned handle tier.
+ * - wrap/unwrap are authenticated (AES-GCM or XChaCha20-Poly1305) and bind
+ *   the caller's AAD.
+ * - [rotate] keeps the old key importable until the caller re-wraps.
  */
 interface KeyProvider {
-    val tier: KeyTier
     suspend fun availability(): KeyAvailability
-    suspend fun provision(userAuthRequired: Boolean, invalidatedByEnrollment: Boolean): KeyHandle
-    suspend fun wrapDek(dek: ByteArray): ByteArray
-    suspend fun unwrapDek(wrapped: ByteArray): ByteArray
+    suspend fun provision(config: KeyConfig): KeyHandle
+    suspend fun wrap(plain: ByteArray, aad: ByteArray): ByteArray
+    suspend fun unwrap(wrapped: ByteArray, aad: ByteArray): ByteArray
     suspend fun rotate(): KeyHandle
     suspend fun attestation(): KeyAttestation?
     suspend fun destroy()
 }
 
 /**
- * Phase-0 placeholder: XOR with a fixed pad, NOT authenticated. Replaced by
- * the Rust/keystore implementation in phase 1; the interface is what matters
- * here.
+ * Software KEK: Argon2id over the passphrase. Used on devices without a
+ * keystore and in JVM tests.
  */
-class PassThroughKeyProvider : KeyProvider {
-    override var tier: KeyTier = KeyTier.SOFTWARE
-        private set
+class SoftwareKeyProvider(
+    private val engine: CryptoEngine,
+    private val passphrase: CharArray,
+    private val params: KdfParams = KdfParams.Production,
+) : KeyProvider {
+    private var kek: ByteArray? = null
+    private val previous = mutableListOf<ByteArray>()
+    private var salt: ByteArray? = null
     private var handle: KeyHandle? = null
-    private var pad = ByteArray(32) { (it * 7 + 13).toByte() }
 
     override suspend fun availability(): KeyAvailability =
-        KeyAvailability(available = true, tier = tier, reason = "phase-0 placeholder")
+        KeyAvailability(available = true, tier = KeyTier.SOFTWARE, reason = "software KEK")
 
-    override suspend fun provision(userAuthRequired: Boolean, invalidatedByEnrollment: Boolean): KeyHandle {
-        val created = KeyHandle("kek_phase0", tier, userAuthRequired, invalidatedByEnrollment)
-        handle = created
-        return created
+    override suspend fun provision(config: KeyConfig): KeyHandle {
+        if (kek == null) {
+            val freshSalt = engine.salt()
+            salt = freshSalt
+            kek = engine.deriveKek(passphrase, freshSalt, params)
+        }
+        return KeyHandle(ALIAS, KeyTier.SOFTWARE, config.userAuthRequired, config.invalidatedByEnrollment)
+            .also { handle = it }
     }
 
-    override suspend fun wrapDek(dek: ByteArray): ByteArray =
-        ByteArray(dek.size) { i -> (dek[i].toInt() xor pad[i % pad.size].toInt()).toByte() }
+    override suspend fun wrap(plain: ByteArray, aad: ByteArray): ByteArray =
+        engine.seal(key(), aad, plain)
 
-    override suspend fun unwrapDek(wrapped: ByteArray): ByteArray =
-        ByteArray(wrapped.size) { i -> (wrapped[i].toInt() xor pad[i % pad.size].toInt()).toByte() }
+    override suspend fun unwrap(wrapped: ByteArray, aad: ByteArray): ByteArray {
+        val candidates = listOfNotNull(kek) + previous
+        var last: Exception? = null
+        candidates.forEach { candidate ->
+            try {
+                return engine.open(candidate, aad, wrapped)
+            } catch (failure: CryptoException) {
+                last = failure
+            }
+        }
+        throw CryptoException("unwrap failed", last)
+    }
 
     override suspend fun rotate(): KeyHandle {
-        pad = pad.reversedArray()
+        kek?.let { previous += it }
+        val freshSalt = engine.salt()
+        salt = freshSalt
+        kek = engine.deriveKek(passphrase, freshSalt, params)
         return checkNotNull(handle) { "provision() first" }
     }
 
     override suspend fun attestation(): KeyAttestation? = null
 
     override suspend fun destroy() {
-        fill(0)
+        kek?.zeroize()
+        previous.forEach { it.zeroize() }
+        previous.clear()
+        kek = null
+        salt?.zeroize()
+        salt = null
         handle = null
     }
 
-    private fun fill(value: Byte) {
-        java.util.Arrays.fill(pad, value)
+    private fun key(): ByteArray = checkNotNull(kek) { "provision() first" }
+
+    companion object {
+        const val ALIAS = "calistir.kek.software.v1"
     }
 }

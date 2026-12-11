@@ -121,6 +121,8 @@ fun pythonTask(name: String, script: String) = tasks.register<Exec>(name) {
 val detokenLint = pythonTask("detokenLint", "detoken_lint.py")
 val contrastLint = pythonTask("contrastLint", "contrast_lint.py")
 val secretScan = pythonTask("secretScan", "secret_scan.py")
+val materialLint = pythonTask("materialLint", "material_lint.py")
+val radiusLint = pythonTask("radiusLint", "radius_lint.py")
 
 val rustTest by tasks.registering(Exec::class) {
     group = "verification"

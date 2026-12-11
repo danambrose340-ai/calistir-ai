@@ -9,7 +9,7 @@ the build on any other edge. This table mirrors it for humans (ADR-006).
 | `core:model` | `core:common` |
 | `core:crypto` | `core:common`, `core:model` |
 | `core:storage` | `core:common`, `core:model`, `core:crypto` |
-| `design:tokens` | — (values only) |
+| `design:tokens` | `core:model` (theme ids only) |
 | `design:themes` | `design:tokens` |
 | `design:components` | `design:tokens`, `design:themes` |
 | `engine:mode` | `core:common`, `core:model` |

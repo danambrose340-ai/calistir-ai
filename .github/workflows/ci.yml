@@ -1,13 +1,15 @@
 name: ci
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Serialise across branches: Maven Central rate-limits parallel fan-out.
+  group: ci-global
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -27,18 +29,36 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
-      - uses: android-actions/setup-android@v3
+      - name: SDK licences + packages
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$SDK" ANDROID_HOME="$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo-ndk + NDK
+        run: |
+          cargo install cargo-ndk --locked
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$SDK" ANDROID_HOME="$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "ndk;28.2.13676358" > /dev/null
+          echo "ANDROID_NDK_HOME=$SDK/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: false
       - name: Build
-        run: ./gradlew --console=plain assembleDebug
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain assembleDebug && break || sleep 45; done
       - name: Unit tests
-        run: ./gradlew --console=plain test
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain test && break || sleep 45; done
       - name: Module graph
-        run: ./gradlew --console=plain checkModuleGraph
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain checkModuleGraph && break || sleep 45; done
       - name: Detekt
-        run: ./gradlew --console=plain detektAll
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain detektAll && break || sleep 45; done
       - name: Token lint
         run: python3 scripts/detoken_lint.py
       - name: Contrast lint
@@ -65,10 +85,25 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
-      - uses: android-actions/setup-android@v3
+      - name: SDK licences + packages
+        run: |
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$SDK" ANDROID_HOME="$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo-ndk + NDK
+        run: |
+          cargo install cargo-ndk --locked
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$SDK" ANDROID_HOME="$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "ndk;28.2.13676358" > /dev/null
+          echo "ANDROID_NDK_HOME=$SDK/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify six-theme matrix
-        run: ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug
+        run: |
+          for i in 1 2 3 4; do ./gradlew --console=plain :test:screenshot:verifyRoborazziDebug && break || sleep 45; done
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

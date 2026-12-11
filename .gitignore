@@ -24,3 +24,6 @@ Cargo.lock.bak
 keystore.properties
 google-services.json
 release/
+
+# tool runtime state
+.omc/
