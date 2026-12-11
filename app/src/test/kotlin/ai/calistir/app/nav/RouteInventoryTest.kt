@@ -48,11 +48,12 @@ class RouteInventoryTest {
             }
         }
         compose.waitForIdle()
-        allRoutes.forEach { route ->
+        val base = nav.currentBackStack.value.size
+        allRoutes.forEachIndexed { index, route ->
             compose.runOnUiThread { nav.navigate(route) }
             compose.waitForIdle()
+            assertEquals(base + index + 1, nav.currentBackStack.value.size, "after ${route.path}")
         }
-        assertEquals(57, nav.currentBackStack.value.size)
     }
 
     @Test
