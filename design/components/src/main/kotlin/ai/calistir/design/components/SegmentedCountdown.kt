@@ -1,6 +1,7 @@
 package ai.calistir.design.components
 
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.calistir.design.themes.LocalFreezeMotion
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,7 +53,9 @@ fun SegmentedCountdown(
     val inactive = active.copy(alpha = INACTIVE_ALPHA)
     var tick by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(tokens.metrics.motion.tick) {
+    val frozen = LocalFreezeMotion.current
+    LaunchedEffect(tokens.metrics.motion.tick, frozen) {
+        if (frozen) return@LaunchedEffect
         while (true) {
             kotlinx.coroutines.delay(tokens.metrics.motion.tick.milliseconds)
             tick++

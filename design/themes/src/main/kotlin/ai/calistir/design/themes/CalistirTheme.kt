@@ -24,6 +24,9 @@ val LocalThemeSpec = staticCompositionLocalOf<ThemeSpec> {
 /** Reduce-motion path: scanlines and boot animation stand down. */
 val LocalReduceMotion = compositionLocalOf { false }
 
+/** Screenshot mode: time-driven decoration stops advancing. */
+val LocalFreezeMotion = staticCompositionLocalOf { false }
+
 /**
  * The only theme provider. Swapping theme recomposes tokens; it never changes
  * layout or element order.
@@ -32,6 +35,7 @@ val LocalReduceMotion = compositionLocalOf { false }
 fun CalistirTheme(
     theme: Theme = Theme.default,
     reduceMotion: Boolean = false,
+    freezeMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val tokens = remember(theme) { tokensFor(theme) }
@@ -40,6 +44,7 @@ fun CalistirTheme(
         LocalCalistirTokens provides tokens,
         LocalThemeSpec provides spec,
         LocalReduceMotion provides reduceMotion,
+        LocalFreezeMotion provides freezeMotion,
         content = content,
     )
 }
