@@ -3,6 +3,8 @@
   "radiusPx": 2,
   "shadowOffsetPx": 4,
   "bodySp": 16,
+  "scanlineAlpha": 0.07,
+  "scanlineStepPx": 3,
   "bg": "#07090A",
   "surface": "#101516",
   "text": "#EDF1F2",

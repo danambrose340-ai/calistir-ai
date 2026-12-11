@@ -75,9 +75,9 @@ class PrimitivePixelsTest {
     }
 
     @Test
-    fun scanlineAlphaTokenIsFourPercent() {
+    fun scanlineAlphaTokenIsSevenPercent() {
         val tokens = ai.calistir.design.tokens.TokenMetricsDefaults.Default
-        check(tokens.scanlineAlpha == 0.04f) { "scanline alpha drifted: ${tokens.scanlineAlpha}" }
+        check(tokens.scanlineAlpha == 0.07f) { "scanline alpha drifted: ${tokens.scanlineAlpha}" }
     }
 
     @Test

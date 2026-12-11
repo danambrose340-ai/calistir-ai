@@ -5,24 +5,31 @@ import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import kotlinx.coroutines.flow.collect
 
 /**
  * Calculator key. Shape is the component's; action and label belong to the
@@ -39,19 +46,29 @@ fun KeyCell(
     state: ControlState = ControlState.Idle,
     hint: String? = null,
     accent: Boolean = false,
+    bracketed: Boolean = false,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
+    val haptics = LocalHapticFeedback.current
+    val interaction = remember { MutableInteractionSource() }
     val showHint = hint != null && androidx.compose.ui.platform.LocalDensity.current.fontScale < HINT_SCALE_LIMIT
     var heldDown by remember { mutableStateOf(false) }
     val effective = if (heldDown) ControlState.Press else state
+    LaunchedEffect(interaction) {
+        interaction.interactions.collect { event ->
+            if (event is PressInteraction.Press) {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            }
+        }
+    }
     val gesture = if (onLongClick == null) {
-        Modifier.controlFrame(tokens, effective, onClick)
+        Modifier.controlFrame(tokens, effective, onClick, source = interaction)
     } else {
         Modifier
-            .controlFrame(tokens, effective)
-            .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick) {
+            .controlFrame(tokens, effective, source = interaction)
+            .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick, haptics) {
                 heldDown = it
             }
     }
@@ -63,6 +80,7 @@ fun KeyCell(
     Column(
         modifier = modifier
             .then(gesture)
+            .then(if (bracketed) Modifier.cornerBrackets(tokens.colors.action) else Modifier)
             .semantics { contentDescription = hint ?: label }
             .padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -121,7 +139,9 @@ fun KeyCell(
 
 @Composable
 private fun KeyPreview(theme: Theme) {
-    ComponentPreview(theme) { state -> KeyCell("7", hint = "seven", accent = true, state = state) }
+    ComponentPreview(theme) { state ->
+        KeyCell("=", hint = "equals", accent = true, bracketed = true, state = state)
+    }
 }
 
 /** Above this font scale the hint yields its cell to the digit. */
@@ -133,6 +153,7 @@ private fun Modifier.longPressGesture(
     state: ControlState,
     onClick: (() -> Unit)?,
     onLongClick: () -> Unit,
+    haptics: HapticFeedback,
     onPressed: (Boolean) -> Unit,
 ): Modifier = pointerInput(state, holdMillis, onPressed) {
     if (!state.isEnabled()) return@pointerInput
@@ -142,6 +163,11 @@ private fun Modifier.longPressGesture(
         val up = waitForUpOrCancellation()
         onPressed(false)
         val held = up != null && up.uptimeMillis - down.uptimeMillis >= holdMillis
-        if (held) onLongClick() else onClick?.invoke()
+        if (held) {
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            onLongClick()
+        } else {
+            onClick?.invoke()
+        }
     }
 }

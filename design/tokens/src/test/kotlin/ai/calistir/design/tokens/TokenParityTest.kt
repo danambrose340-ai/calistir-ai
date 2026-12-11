@@ -76,6 +76,25 @@ class TokenParityTest {
     }
 
     @Test
+    fun `scanline alpha and step come from the files`() {
+        TokenThemes.all.forEach { theme ->
+            val source = json(theme)
+            assertEquals(
+                0.07f,
+                source.getValue("scanlineAlpha").jsonPrimitive.content.toFloat(),
+                "$theme/scanlineAlpha",
+            )
+            assertEquals(
+                3f,
+                source.getValue("scanlineStepPx").jsonPrimitive.content.toFloat(),
+                "$theme/scanlineStepPx",
+            )
+            assertEquals(0.07f, tokensFor(theme).metrics.scanlineAlpha, "$theme token alpha")
+            assertEquals(3f, tokensFor(theme).metrics.scanlineStep.value, "$theme token step")
+        }
+    }
+
+    @Test
     fun `every theme resolves and flags are total`() {
         assertEquals(6, ThemeCatalog.all().size)
         TokenThemes.all.forEach { assertColours(it) }

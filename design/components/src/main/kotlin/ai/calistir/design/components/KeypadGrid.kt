@@ -23,6 +23,7 @@ data class KeySpec(
     val hint: String? = null,
     val accent: Boolean = false,
     val wide: Boolean = false,
+    val bracketed: Boolean = false,
     val onClick: (() -> Unit)? = null,
     val onLongClick: (() -> Unit)? = null,
 )
@@ -50,6 +51,7 @@ fun KeypadGrid(
                         label = key.label,
                         hint = key.hint,
                         accent = key.accent,
+                        bracketed = key.bracketed,
                         state = state,
                         modifier = Modifier
                             .weight(if (key.wide) WIDE else 1f)
@@ -89,7 +91,7 @@ private fun Modifier.semanticsTraversal(index: Int): Modifier =
 
 private val demoRows = listOf(
     listOf(KeySpec("7", hint = "seven"), KeySpec("8"), KeySpec("9"), KeySpec("÷")),
-    listOf(KeySpec("4", hint = "four"), KeySpec("5"), KeySpec("6"), KeySpec("×", hint = "hold")),
+    listOf(KeySpec("4", hint = "four"), KeySpec("5"), KeySpec("6"), KeySpec("×", hint = "hold", bracketed = true)),
 )
 
 @Composable

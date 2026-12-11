@@ -45,6 +45,7 @@ class DecoyViewModel : ViewModel() {
                 DecoyKey.MEMORY_SUB -> memory(current, add = false)
                 else -> current
             }
+            if (key == DecoyKey.EQUALS) next else next.copy(announcement = null)
         }
         mutable.value.error?.let { message ->
             viewModelScope.launch { effects.send(DecoyEffect.Error(message)) }
@@ -90,10 +91,24 @@ class DecoyViewModel : ViewModel() {
                     tokens = emptyList(),
                     history = (listOf(tokens.joinToString(" ") + " = " + shown) + state.history).take(HISTORY_MAX),
                     error = null,
+                    announcement = shown,
+                    equalsPulse = state.equalsPulse + 1,
                 )
             }
-            MathResult.DivByZero -> state.copy(entry = "0", tokens = emptyList(), error = DIV_ZERO)
-            MathResult.Overflow -> state.copy(entry = "0", tokens = emptyList(), error = OVERFLOW)
+            MathResult.DivByZero -> state.copy(
+                entry = "0",
+                tokens = emptyList(),
+                error = DIV_ZERO,
+                announcement = DIV_ZERO,
+                equalsPulse = state.equalsPulse + 1,
+            )
+            MathResult.Overflow -> state.copy(
+                entry = "0",
+                tokens = emptyList(),
+                error = OVERFLOW,
+                announcement = OVERFLOW,
+                equalsPulse = state.equalsPulse + 1,
+            )
         }
     }
 

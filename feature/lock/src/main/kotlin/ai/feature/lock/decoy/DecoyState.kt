@@ -26,6 +26,10 @@ data class DecoyState(
     val memory: String? = null,
     val history: List<String> = SEED_HISTORY,
     val error: String? = null,
+    /** Semantic text for the result of the last equals; null on every other key. */
+    val announcement: String? = null,
+    /** Bumped once per evaluated equals so the display can flash. */
+    val equalsPulse: Int = 0,
 ) {
     /** Display line: live expression when one exists, entry otherwise. */
     val display: String get() = if (tokens.isEmpty()) entry else tokens.joinToString(" ") + " " + entry

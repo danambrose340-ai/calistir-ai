@@ -94,7 +94,7 @@ object TokenMetricsDefaults {
         shadowNear = ShadowOffset(androidx.compose.ui.unit.Dp(2f), androidx.compose.ui.unit.Dp(2f)),
         shadowFar = ShadowOffset(androidx.compose.ui.unit.Dp(4f), androidx.compose.ui.unit.Dp(4f)),
         motion = MotionMetrics(press = 120, state = 160, transition = 180, tick = 1000, boot = 400, unlockHold = 1200L),
-        scanlineAlpha = 0.04f,
+        scanlineAlpha = 0.07f,
         scanlineStep = androidx.compose.ui.unit.Dp(3f),
         bracketLen = androidx.compose.ui.unit.Dp(12f),
         bracketWidth = androidx.compose.ui.unit.Dp(2f),
