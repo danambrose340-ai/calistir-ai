@@ -8,17 +8,17 @@ import ai.calistir.design.components.hardShadow
 import ai.calistir.design.components.scanlines
 import ai.calistir.design.themes.CalistirTheme
 import ai.calistir.design.themes.LocalCalistirTokens
-import android.graphics.BitmapFactory
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.github.takahirom.roborazzi.captureRoboImage
-import java.io.File
 import kotlin.test.Test
 import org.junit.Rule
 import org.junit.runner.RunWith
@@ -35,17 +35,21 @@ import org.robolectric.annotation.GraphicsMode
 class PrimitivePixelsTest {
 
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun shot(name: String, content: @Composable () -> Unit): Int {
         compose.setContent { CalistirTheme(Theme.Wire, freezeMotion = true) { content() } }
         compose.waitForIdle()
-        val file = File("build/primitive-pixels/$name.png")
-        file.parentFile?.mkdirs()
-        compose.onRoot().captureRoboImage(file.path)
-        val bitmap = BitmapFactory.decodeFile(file.path) ?: error("no bitmap for $name")
+        val view = compose.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(
+            view.width.coerceAtLeast(1),
+            view.height.coerceAtLeast(1),
+            Bitmap.Config.ARGB_8888,
+        )
+        compose.runOnUiThread { view.draw(Canvas(bitmap)) }
         val pixels = IntArray(bitmap.width * bitmap.height)
         bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        check(pixels.isNotEmpty()) { "no bitmap for $name" }
         return pixels.toSet().size
     }
 

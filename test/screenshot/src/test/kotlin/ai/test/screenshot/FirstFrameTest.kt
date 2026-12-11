@@ -60,6 +60,10 @@ class FirstFrameTest {
         val file = File("build/first-frame.txt")
         file.parentFile?.mkdirs()
         file.writeText(report)
+        // Unit tests run from the module directory; also drop it in the root build.
+        val rootFile = File("../../build/first-frame.txt")
+        rootFile.parentFile?.mkdirs()
+        rootFile.writeText(report)
 
         val over = results.filter { it.second >= 400 }
         assertTrue(
