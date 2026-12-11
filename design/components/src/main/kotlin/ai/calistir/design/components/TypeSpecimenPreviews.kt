@@ -24,30 +24,30 @@ private const val H = 640
 
 @Preview(name = "type-specimen-wire", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenWire() = TypeSpecimenPreview(Theme.Wire)
+fun TypeSpecimenWire() = TypeSpecimenSheet(Theme.Wire)
 
 @Preview(name = "type-specimen-atlas", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenAtlas() = TypeSpecimenPreview(Theme.Atlas)
+fun TypeSpecimenAtlas() = TypeSpecimenSheet(Theme.Atlas)
 
 @Preview(name = "type-specimen-contrast", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenHighContrast() = TypeSpecimenPreview(Theme.HighContrast)
+fun TypeSpecimenHighContrast() = TypeSpecimenSheet(Theme.HighContrast)
 
 @Preview(name = "type-specimen-dim", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenDim() = TypeSpecimenPreview(Theme.Dim)
+fun TypeSpecimenDim() = TypeSpecimenSheet(Theme.Dim)
 
 @Preview(name = "type-specimen-miami", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenMiami() = TypeSpecimenPreview(Theme.Miami)
+fun TypeSpecimenMiami() = TypeSpecimenSheet(Theme.Miami)
 
 @Preview(name = "type-specimen-mono", widthDp = W, heightDp = H)
 @Composable
-fun TypeSpecimenMono() = TypeSpecimenPreview(Theme.Mono)
+fun TypeSpecimenMono() = TypeSpecimenSheet(Theme.Mono)
 
 @Composable
-private fun TypeSpecimenPreview(theme: Theme) {
+fun TypeSpecimenSheet(theme: Theme) {
     PreviewFrame(theme) {
         val tokens = LocalCalistirTokens.current
         Column(
