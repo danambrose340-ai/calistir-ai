@@ -134,3 +134,12 @@ cryptic levels, on-device voice bigrams/length habits, envelope gate before
 routing, tier routing, below-floor escalation, blind A/B check.
 
 Verified: 19 reply tests.
+
+## Phase 9 — arrival engine
+
+Landed: ETA ladder with unknown semantics, ack tracker (strong stop, soft
+pause), impatience tiers with 90 s floor and 10 min decay, escalation ladder
+on per-rung channels, board with slotting/collision/cap/auto-clear.
+
+Verified: 15 tests.
+Deferred: NotificationChannel wiring + full-screen intent are phase 11/15.
