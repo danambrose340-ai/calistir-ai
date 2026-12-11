@@ -52,7 +52,7 @@ private fun TypeSpecimenPreview(theme: Theme) {
         val tokens = LocalCalistirTokens.current
         Column(
             modifier = Modifier.fillMaxWidth().padding(tokens.metrics.gutter),
-            verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
             // Display 40
             Text(

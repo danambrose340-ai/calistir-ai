@@ -20,7 +20,7 @@ fun ComponentGallery(modifier: Modifier = Modifier, live: (() -> Unit)? = {}) {
     val tokens = LocalCalistirTokens.current
     Column(
         modifier = modifier.padding(tokens.metrics.gutter),
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
     ) {
         ControlState.entries.forEach { state ->
             SectionRule("STATE ${state.name.uppercase()}")
@@ -33,7 +33,7 @@ fun ComponentGallery(modifier: Modifier = Modifier, live: (() -> Unit)? = {}) {
             SecondaryAction("COUNTER", state = state, onClick = live)
             GhostAction("SKIP", state = state, onClick = live)
             DangerAction("BURN", state = state, onClick = live)
-            Row(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
                 IconAction("←", "back", state = state, onClick = live)
                 Chip("BLUES", selected = true, state = state, onClick = live)
                 Chip("BARS", selected = false, state = state, onClick = live)
@@ -49,7 +49,7 @@ fun ComponentGallery(modifier: Modifier = Modifier, live: (() -> Unit)? = {}) {
             SheetFrame("SHEET", state = state) { BodyText("SHEET BODY") }
             DialogFrame("CONFIRM BURN", state = state) { BodyText("All keys are shredded first.") }
             ListRow("AYSE", "2 BLUES / 400 m", state = state, onClick = live)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
                 ChromeRail(RailVariant.TOP)
                 ChromeRail(RailVariant.BOTTOM)
             }

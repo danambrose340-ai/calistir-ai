@@ -45,7 +45,7 @@ fun SliderRow(
             .fillMaxWidth()
             .controlFrame(tokens, state)
             .padding(horizontal = tokens.metrics.gutter),
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
     ) {
         Text(
             text = label,

@@ -27,7 +27,7 @@ fun SheetFrame(
     Panel(modifier.fillMaxWidth(), state = state, shadow = true) {
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
             Canvas(
                 Modifier

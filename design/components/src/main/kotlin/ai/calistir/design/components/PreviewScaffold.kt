@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 fun ComponentPreview(theme: Theme, content: @Composable (ControlState) -> Unit) {
     PreviewFrame(theme) {
         val tokens = ai.calistir.design.themes.LocalCalistirTokens.current
-        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
             ControlState.entries.forEach { state -> content(state) }
         }
     }

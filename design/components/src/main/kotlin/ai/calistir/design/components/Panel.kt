@@ -33,7 +33,7 @@ fun Panel(
             .then(if (shadow) Modifier.hardShadow(color = tokens.colors.bracket) else Modifier)
             .background(ground)
             .border(weight, ink, radius)
-            .padding(tokens.metrics.grid.dp),
+            .padding(tokens.metrics.space8),
         content = content,
     )
 }

@@ -25,7 +25,7 @@ fun DialogFrame(
 ) {
     val tokens = LocalCalistirTokens.current
     Panel(modifier.fillMaxWidth(), state = state, shadow = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
             MicroLabel(title, state = state)
             content()
             if (actions != null) {
