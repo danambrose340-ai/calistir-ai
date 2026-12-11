@@ -143,3 +143,11 @@ on per-rung channels, board with slotting/collision/cap/auto-clear.
 
 Verified: 15 tests.
 Deferred: NotificationChannel wiring + full-screen intent are phase 11/15.
+
+## Phase 10 — place resolver and corridor
+
+Landed: weighted scorer with closed/cap/wrong-side gates, 14-day memory decay,
+corridor brief, T-10 soft-hold promotion, tier caps, over-cap prompt, reorder,
+end-trip release, brief header.
+
+Verified: 14 tests.
