@@ -21,8 +21,9 @@ class SqlCipherStore(
         System.loadLibrary("sqlcipher")
         paths.ensureRoot()
         db = SQLiteDatabase.openOrCreateDatabase(paths.database, passphrase, null, null, null)
-        VaultPragmas.open.drop(1).forEach(db::execSQL)
-        db.execSQL(VaultPragmas.open.first().replace("?", "\"$passphrase\""))
+        // openOrCreateDatabase already applied the key; only row-returning
+        // pragmas remain, which need rawQuery.
+        VaultPragmas.open.drop(1).forEach(::pragma)
         context.cacheDir.mkdirs()
         ai.calistir.core.storage.db.Migrator(this).migrate()
     }
@@ -34,18 +35,25 @@ class SqlCipherStore(
     override fun execute(sql: String, args: Array<Any?>) = db.execSQL(sql, args)
 
     override fun long(sql: String, args: Array<Any?>): Long =
-        db.rawQuery(sql, args).use { cursor -> cursor.moveToFirst(); cursor.getLong(0) }
+        db.rawQuery(sql, args.map { it?.toString() }.toTypedArray()).use { cursor -> cursor.moveToFirst(); cursor.getLong(0) }
 
     override fun string(sql: String, args: Array<Any?>): String? =
-        db.rawQuery(sql, args).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+        db.rawQuery(sql, args.map { it?.toString() }.toTypedArray()).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+
+    /** PRAGMA statements return rows; rawQuery is the only safe executor. */
+    private fun pragma(statement: String) {
+        db.rawQuery(statement, null).use { it.moveToFirst() }
+    }
 
     override fun <T> query(sql: String, args: Array<Any?>, map: (android.database.Cursor) -> T): List<T> =
-        db.rawQuery(sql, args).use { cursor ->
+        db.rawQuery(sql, args.map { it?.toString() }.toTypedArray()).use { cursor ->
             buildList { while (cursor.moveToNext()) add(map(cursor)) }
         }
 
     override fun burn() {
-        VaultPragmas.burn.forEach(db::execSQL)
+        VaultPragmas.burn.forEach { statement ->
+            if (statement.startsWith("PRAGMA")) pragma(statement) else db.execSQL(statement)
+        }
         db.close()
         paths.all().forEach { it.delete() }
         paths.rotate()
