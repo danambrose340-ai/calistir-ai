@@ -136,11 +136,14 @@ class ComponentGalleryTest {
             }
         }
         val failures = mutableListOf<String>()
+        var inspected = 0
         entries.forEach { candidate ->
             ControlState.entries.forEach { s ->
                 compose.runOnUiThread { entry = candidate; state = s }
                 compose.waitForIdle()
-                compose.onAllNodes(hasText(text = "", substring = true)).fetchSemanticsNodes().forEach { node ->
+                val nodes = compose.onAllNodes(hasText(text = "", substring = true)).fetchSemanticsNodes()
+                inspected += nodes.size
+                nodes.forEach { node ->
                     val parent = node.parent ?: return@forEach
                     val inner = node.boundsInRoot
                     val outer = parent.boundsInRoot
@@ -157,6 +160,7 @@ class ComponentGalleryTest {
                 }
             }
         }
+        assertTrue("no text nodes were inspected", inspected > 0)
         assertTrue(
             "${failures.size} text node(s) overflow their parent:\n" + failures.joinToString("\n"),
             failures.isEmpty(),
