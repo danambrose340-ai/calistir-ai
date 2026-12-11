@@ -69,23 +69,3 @@ escalation test.
 
 Verified: LockMachineTest (13 cases), PinCredentialStoreTest, security tests.
 Instrumented escalation run pending emulator boot.
-
-## Phase 3 — design system
-
-Landed: 34 components with four states and six previews each, typed token
-sets for all six themes, gallery composable, 322 screenshot goldens (component
-matrix + six-theme gallery at 320/480), contrast matrix, inventory + a11y tests.
-
-Verified: inventory 34/34, previews 6/6, a11y targets green, gallery verified.
-Deferred: theme picker wiring (phase 4).
-
-## Phase 4 — shell, decoy, boot
-
-Landed: lock interstitial over the shell, 400 ms boot gate (skipped on
-reduce-motion), foreground service skeletons with typed channels, permission
-intents with Settings fallbacks, status banner, predictive back, per-route deep
-link stubs, window surface applied at activity creation.
-
-Verified: 56-route inventory navigation test, 600-poke decoy test, boot test,
-permission tests, gallery snapshots.
-Deferred: cold-start number needs the emulator run.
