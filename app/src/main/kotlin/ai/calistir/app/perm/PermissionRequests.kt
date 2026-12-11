@@ -22,8 +22,12 @@ object PermissionRequests {
         Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
 
     fun fullScreenIntentAllowed(context: Context): Boolean =
-        context.getSystemService(android.app.NotificationManager::class.java)
-            ?.canUseFullScreenIntent() ?: true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            context.getSystemService(android.app.NotificationManager::class.java)
+                ?.canUseFullScreenIntent() ?: true
+        } else {
+            true
+        }
 
     fun fullScreenIntentSettings(context: Context): Intent =
         Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:${context.packageName}"))
