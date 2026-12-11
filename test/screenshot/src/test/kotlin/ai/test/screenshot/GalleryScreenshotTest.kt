@@ -26,7 +26,7 @@ class GalleryScreenshotTest {
 
     private fun shoot(theme: Theme) {
         compose.setContent {
-            CalistirTheme(theme) {
+            CalistirTheme(theme, freezeMotion = true) {
                 Box(Modifier.fillMaxSize().background(ai.calistir.design.tokens.tokensFor(theme).colors.bg)) {
                     ComponentGallery(Modifier.fillMaxSize())
                 }

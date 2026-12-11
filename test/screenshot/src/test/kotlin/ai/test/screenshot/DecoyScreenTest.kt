@@ -63,7 +63,7 @@ abstract class DecoyMatrix(private val width: String) {
         var theme by mutableStateOf<Theme>(Theme.Wire)
         var shot by mutableStateOf(states.first())
         compose.setContent {
-            CalistirTheme(theme) {
+            CalistirTheme(theme, freezeMotion = true) {
                 Surface(shot)
             }
         }

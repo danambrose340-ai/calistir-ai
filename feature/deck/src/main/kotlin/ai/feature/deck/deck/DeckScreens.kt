@@ -429,7 +429,7 @@ internal fun BaseScreen(
                 Column(content = content)
             }
             if (action != null) {
-                Box(modifier = Modifier.fillMaxWidth()) { action() }
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) { action() }
             }
         }
     }

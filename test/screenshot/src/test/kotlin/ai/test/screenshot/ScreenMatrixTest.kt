@@ -28,7 +28,7 @@ class ScreenMatrixTest {
 
     private fun shoot(route: Route) {
         compose.setContent {
-            CalistirTheme(Theme.Wire) {
+            CalistirTheme(Theme.Wire, freezeMotion = true) {
                 Box(Modifier.fillMaxSize().background(ai.calistir.design.tokens.tokensFor(Theme.Wire).colors.bg)) {
                     RouteContent(route)
                 }

@@ -28,14 +28,14 @@ fun StateLoadingScreen(onBack: () -> Unit = {}) {
 
 @Composable
 fun StateErrorScreen(onBack: () -> Unit = {}) {
-    BaseScreen(title = "ERROR STATE", status = "FAILED", onBack = onBack) {
+    BaseScreen(title = "ERROR STATE", status = "FAILED", statusSeverity = ai.calistir.design.components.Severity.ALARM, onBack = onBack) {
         ErrorState("DECRYPT FAILED", retry = {})
     }
 }
 
 @Composable
 fun StateOfflineScreen(onBack: () -> Unit = {}) {
-    BaseScreen(title = "OFFLINE STATE", status = "LOCAL", onBack = onBack) {
+    BaseScreen(title = "OFFLINE STATE", status = "LOCAL", statusSeverity = ai.calistir.design.components.Severity.WARN, onBack = onBack) {
         OfflineState("Relay unreachable. Local data only.", retry = {})
     }
 }

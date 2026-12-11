@@ -123,7 +123,7 @@ private val CARD_SAMPLE = ArrivalCardData(
     live = "2 MIN",
     stated = "4 MIN",
     ring400 = "REACHED",
-    ring120 = "REACHED",
+    ring120 = "PENDING",
     impatience = 2,
     interval = "90 S",
 )
@@ -218,7 +218,7 @@ private fun QueueRow(entry: ArrivalEntry, onClick: () -> Unit) {
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4),
         ) {
-            SeverityTag(entry.ackSeverity, "${entry.ack} ${entry.ackSeverity.name}")
+            SeverityTag(entry.ackSeverity, entry.ack)
             NumeralText(entry.countdown, color = if (alarm) tokens.colors.alarm else tokens.colors.motion)
         }
     }
@@ -285,6 +285,7 @@ fun ArrivalCardScreen(
                                     value = data.confirmBy,
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .padding(horizontal = tokens.metrics.space8)
                                         .height(tokens.metrics.space48 * COUNTDOWN_HEIGHT),
                                     description = "confirm in ${data.confirmBy}",
                                 )

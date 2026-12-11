@@ -98,7 +98,7 @@ class ComponentGalleryTest {
         var entry by mutableStateOf(entries.first())
         var state by mutableStateOf(ControlState.Idle)
         compose.setContent {
-            CalistirTheme(theme) {
+            CalistirTheme(theme, freezeMotion = true) {
                 val tokens = LocalCalistirTokens.current
                 Box(Modifier.fillMaxSize().background(tokens.colors.bg)) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { entry.content(state) }
@@ -128,7 +128,7 @@ class ComponentGalleryTest {
         var entry by mutableStateOf(entries.first())
         var state by mutableStateOf(ControlState.Idle)
         compose.setContent {
-            CalistirTheme(Theme.Wire) {
+            CalistirTheme(Theme.Wire, freezeMotion = true) {
                 val tokens = LocalCalistirTokens.current
                 Box(Modifier.fillMaxSize().background(tokens.colors.bg)) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { entry.content(state) }

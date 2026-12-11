@@ -278,6 +278,7 @@ private fun BackoffWindow() {
     BracketFrame(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = tokens.metrics.space8)
             .height(tokens.metrics.space48 * 2f),
         state = ControlState.Focus,
     ) {
@@ -290,6 +291,7 @@ private fun BackoffWindow() {
                 value = "00:30",
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = tokens.metrics.space8)
                     .height(tokens.metrics.space48),
                 description = "THIRTY SECONDS",
             )
@@ -452,7 +454,7 @@ fun BurnConfirmScreen(onBack: () -> Unit = {}, onBurn: () -> Unit = {}) {
         status = "ARMED",
         statusSeverity = Severity.ALARM,
         onBack = onBack,
-        action = { DangerAction("BURN REAL VOLUME", onClick = onBurn) },
+        action = { DangerAction("BURN REAL VOLUME", modifier = Modifier.fillMaxWidth(), onClick = onBurn) },
     ) {
         ScreenColumn {
             item { BurnWindow() }
@@ -471,6 +473,7 @@ private fun BurnWindow() {
     BracketFrame(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = tokens.metrics.space8)
             .height(tokens.metrics.space48 * 1.5f),
         state = ControlState.Focus,
     ) {
@@ -483,6 +486,7 @@ private fun BurnWindow() {
                 value = "00:10",
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = tokens.metrics.space8)
                     .height(tokens.metrics.space48),
                 description = "TEN SECONDS",
             )

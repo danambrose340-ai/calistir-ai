@@ -38,7 +38,7 @@ class PrimitivePixelsTest {
     val compose = createComposeRule()
 
     private fun shot(name: String, content: @Composable () -> Unit): Int {
-        compose.setContent { CalistirTheme(Theme.Wire) { content() } }
+        compose.setContent { CalistirTheme(Theme.Wire, freezeMotion = true) { content() } }
         compose.waitForIdle()
         val file = File("build/primitive-pixels/$name.png")
         file.parentFile?.mkdirs()
