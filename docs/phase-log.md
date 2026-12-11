@@ -126,3 +126,11 @@ with clamp/refuse and mode×promise fuzz.
 
 Verified: 17 engine tests. Fixed a genuine cross-module init bug: sealed-type
 `all` lists are now lazy, so companion init cannot observe null objects.
+
+## Phase 8 — reply engine
+
+Landed: ordered intent classifier with unknown-to-deck, codebook with three
+cryptic levels, on-device voice bigrams/length habits, envelope gate before
+routing, tier routing, below-floor escalation, blind A/B check.
+
+Verified: 19 reply tests.
