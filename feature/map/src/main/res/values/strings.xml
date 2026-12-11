@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder; restricted to package + SHA-1 in the Play console. -->
+    <string name="google_maps_key" translatable="false"></string>
+    <string name="atlas_notice">ATLAS uses Google Maps · needs network · no offline</string>
+</resources>
