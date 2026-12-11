@@ -25,7 +25,7 @@ class DecoyViewModel : ViewModel() {
 
     fun onKey(key: DecoyKey) {
         mutable.update { current ->
-            when (key) {
+            val next = when (key) {
                 in digits -> entry(current, key)
                 DecoyKey.DOT -> dot(current)
                 DecoyKey.ADD -> operator(current, "+")

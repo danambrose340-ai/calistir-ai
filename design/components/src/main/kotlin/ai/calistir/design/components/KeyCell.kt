@@ -56,7 +56,7 @@ fun KeyCell(
     val showHint = hint != null && androidx.compose.ui.platform.LocalDensity.current.fontScale < HINT_SCALE_LIMIT
     var heldDown by remember { mutableStateOf(false) }
     val effective = if (heldDown) ControlState.Press else state
-    LaunchedEffect(interaction) {
+    LaunchedEffect(interaction, haptics) {
         interaction.interactions.collect { event ->
             if (event is PressInteraction.Press) {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
