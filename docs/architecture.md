@@ -17,7 +17,7 @@ the build on any other edge. This table mirrors it for humans (ADR-006).
 | `engine:place` | core, `engine:mode` |
 | `engine:route` | core, `engine:place`, `engine:mode` |
 | `engine:arrival` | core |
-| `feature:lock` | core, `core:crypto`, `core:storage`, design |
+| `feature:lock` | core, `core:crypto`, `core:storage`, `relay:contract`, design |
 | `feature:deck` | core, `engine:reply`, design |
 | `feature:ledger` | core, `core:storage`, design |
 | `feature:arrival` | core, `engine:arrival`, design |

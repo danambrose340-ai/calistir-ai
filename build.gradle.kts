@@ -44,7 +44,7 @@ val allowedEdges: Map<String, Set<String>> = buildMap {
                 if (engine == ":engine:route") setOf(":engine:place") else emptySet(),
         )
     }
-    put(":feature:lock", core + crypto + storage + design)
+    put(":feature:lock", core + crypto + storage + design + setOf(":relay:contract"))
     put(":feature:deck", core + setOf(":engine:reply") + design)
     put(":feature:ledger", core + storage + design)
     put(":feature:arrival", core + setOf(":engine:arrival") + design)
