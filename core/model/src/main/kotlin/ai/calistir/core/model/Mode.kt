@@ -18,9 +18,11 @@ sealed interface Mode {
         get() = this != MobileEnRoute && this != Dark
 
     companion object {
-        val all: List<Mode> = listOf(
+        val all: List<Mode> by lazy {
+            listOf(
             Dark, StationaryHold, StationaryOpen, MobileEnRoute, ParkedBrief, WindDown,
-        )
+            )
+        }
         fun fromId(id: String): Mode? = all.firstOrNull { it.id == id }
     }
 }

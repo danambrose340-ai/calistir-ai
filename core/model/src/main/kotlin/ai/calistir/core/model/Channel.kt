@@ -46,7 +46,7 @@ sealed interface Channel {
     }
 
     companion object {
-        val all: List<Channel> = listOf(Sms, WhatsApp, Messenger, Signal, Telegram)
+        val all: List<Channel> by lazy { listOf(Sms, WhatsApp, Messenger, Signal, Telegram) }
         fun fromId(id: String): Channel? = all.firstOrNull { it.id == id }
     }
 }

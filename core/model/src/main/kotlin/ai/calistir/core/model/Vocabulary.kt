@@ -47,8 +47,11 @@ sealed interface Theme {
     }
 
     companion object {
-        val all: List<Theme> = listOf(Wire, Atlas, HighContrast, Dim, Miami, Mono)
-        val default: Theme = Wire
+        val all: List<Theme> by lazy {
+            listOf(Wire, Atlas, HighContrast, Dim, Miami, Mono)
+        }
+
+        val default: Theme get() = Wire
         fun fromId(id: String): Theme? = all.firstOrNull { it.id == id }
     }
 }
@@ -60,7 +63,7 @@ sealed interface Tier {
     data object BList : Tier { override val id = "b_list" }
     data object Unknown : Tier { override val id = "unknown" }
     companion object {
-        val all: List<Tier> = listOf(AList, BList, Unknown)
+        val all: List<Tier> by lazy { listOf(AList, BList, Unknown) }
     }
 }
 
@@ -89,7 +92,7 @@ sealed interface UrgencyProfile {
         override val fullScreenAllowed = true
     }
     companion object {
-        val all: List<UrgencyProfile> = listOf(Chill, Standard, Pushy)
+        val all: List<UrgencyProfile> by lazy { listOf(Chill, Standard, Pushy) }
     }
 }
 
@@ -114,7 +117,7 @@ sealed interface CrypticLevel {
         override val allowsTime = false
     }
     companion object {
-        val all: List<CrypticLevel> = listOf(Clear, Street, Paranoid)
+        val all: List<CrypticLevel> by lazy { listOf(Clear, Street, Paranoid) }
     }
 }
 
@@ -125,7 +128,7 @@ sealed interface LedgerBucket {
     data object Reserved : LedgerBucket { override val id = "reserved" }
     data object Free : LedgerBucket { override val id = "free" }
     companion object {
-        val all: List<LedgerBucket> = listOf(OnHand, Reserved, Free)
+        val all: List<LedgerBucket> by lazy { listOf(OnHand, Reserved, Free) }
     }
 }
 
@@ -166,7 +169,7 @@ sealed interface OfferState {
         override val isTerminal = true
     }
     companion object {
-        val all: List<OfferState> = listOf(Draft, Sent, Countered, Accepted, Declined, Expired)
+        val all: List<OfferState> by lazy { listOf(Draft, Sent, Countered, Accepted, Declined, Expired) }
     }
 }
 
@@ -187,7 +190,7 @@ sealed interface AckGrade {
         override val stopsEscalation = false
     }
     companion object {
-        val all: List<AckGrade> = listOf(Strong, Soft, None)
+        val all: List<AckGrade> by lazy { listOf(Strong, Soft, None) }
     }
 }
 
@@ -214,9 +217,11 @@ sealed interface MessageIntent {
     }
     data object Unknown : MessageIntent { override val id = "unknown" }
     companion object {
-        val all: List<MessageIntent> = listOf(
-            Greeting, Price, Quantity, Proximity, Distance, Haggling, Flake, Confirm, Unknown,
-        )
+        val all: List<MessageIntent> by lazy {
+            listOf(
+                Greeting, Price, Quantity, Proximity, Distance, Haggling, Flake, Confirm, Unknown,
+            )
+        }
     }
 }
 
