@@ -160,3 +160,12 @@ in-app primary policy.
 
 Verified: 7 tests.
 Deferred: the 30-minute battery soak needs a device.
+
+## Phase 12 — anti-forensics
+
+Landed: ordered burn sequence (keys first, fresh DB last, resilient to partial
+failure), two-factor arming window, dead-man, MAC'd remote kill with replay
+window, tamper classifier + signature pin, six-key drift hash, leak report
+card.
+
+Verified: 14 tests.
