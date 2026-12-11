@@ -117,3 +117,12 @@ Landed: Google renderer behind the contract, muted style, attribution plate,
 key/notice documentation, factory swap test both directions.
 
 Verified: factory + state replay tests.
+
+## Phase 7 — mode engine
+
+Landed: hysteresis inference (fast vehicle, asleep rule, dwell ladder), manual
+hold with expiry, capped transition log, thread-reopen events, promise gate
+with clamp/refuse and mode×promise fuzz.
+
+Verified: 17 engine tests. Fixed a genuine cross-module init bug: sealed-type
+`all` lists are now lazy, so companion init cannot observe null objects.
