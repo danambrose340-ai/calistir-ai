@@ -24,6 +24,7 @@ class SqlCipherStore(
         VaultPragmas.open.drop(1).forEach(db::execSQL)
         db.execSQL(VaultPragmas.open.first().replace("?", "\"$passphrase\""))
         context.cacheDir.mkdirs()
+        ai.calistir.core.storage.db.Migrator(this).migrate()
     }
 
     override val file: File get() = paths.database
@@ -37,6 +38,11 @@ class SqlCipherStore(
 
     override fun string(sql: String, args: Array<Any?>): String? =
         db.rawQuery(sql, args).use { cursor -> if (cursor.moveToFirst()) cursor.getString(0) else null }
+
+    override fun <T> query(sql: String, args: Array<Any?>, map: (android.database.Cursor) -> T): List<T> =
+        db.rawQuery(sql, args).use { cursor ->
+            buildList { while (cursor.moveToNext()) add(map(cursor)) }
+        }
 
     override fun burn() {
         VaultPragmas.burn.forEach(db::execSQL)
