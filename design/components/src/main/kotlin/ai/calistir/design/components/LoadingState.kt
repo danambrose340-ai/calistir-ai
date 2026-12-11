@@ -2,6 +2,7 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.design.components.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -61,7 +63,7 @@ fun LoadingState(modifier: Modifier = Modifier, state: ControlState = ControlSta
                     strokeWidth = tokens.metrics.hairline.toPx(),
                 )
             }
-            MicroLabel("WORKING", state = state)
+            MicroLabel(stringResource(R.string.state_loading_title), state = state)
         }
     }
 }

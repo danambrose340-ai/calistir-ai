@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_empty_mark" translatable="false">--</string>
+
+    <string name="state_empty_title">NO CARDS</string>
+    <string name="state_empty_body">The deck is quiet.</string>
+    <string name="action_refresh">REFRESH</string>
+
+    <string name="state_loading_title">WORKING</string>
+
+    <string name="state_error_title">ERROR</string>
+    <string name="state_error_body">Ledger write refused.</string>
+    <string name="action_retry">RETRY</string>
+
+    <string name="state_offline_title">OFFLINE / LOCAL ONLY</string>
+    <string name="state_offline_body">Last sync 14 min ago.</string>
+    <string name="action_retry_sync">RETRY SYNC</string>
+
+    <string name="offline_banner_label">OFFLINE</string>
+    <string name="offline_banner_detail">Local data only until the relay returns.</string>
+
+    <string name="state_permission_title">NOTIFICATIONS</string>
+    <string name="state_permission_reason">Arrival reminders need them.</string>
+    <string name="action_allow">ALLOW</string>
+</resources>

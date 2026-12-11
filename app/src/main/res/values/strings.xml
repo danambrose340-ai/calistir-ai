@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CALISTIR AI</string>
+
+    <string name="stub_kind_empty">empty</string>
+    <string name="stub_kind_loading">loading</string>
+    <string name="stub_kind_error">error</string>
+    <string name="stub_kind_content">content</string>
+    <string name="stub_action">STUB / %1$s</string>
+</resources>

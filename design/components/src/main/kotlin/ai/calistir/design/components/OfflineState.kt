@@ -2,6 +2,7 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.design.components.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -20,7 +22,7 @@ import androidx.compose.ui.unit.sp
 /** Fourth state: local data only until the relay returns. */
 @Composable
 fun OfflineState(
-    detail: String,
+    detail: String = stringResource(R.string.state_offline_body),
     modifier: Modifier = Modifier,
     state: ControlState = ControlState.Idle,
     retry: (() -> Unit)? = null,
@@ -36,7 +38,7 @@ fun OfflineState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
-            MicroLabel("OFFLINE / LOCAL ONLY", state = state)
+            MicroLabel(stringResource(R.string.state_offline_title), state = state)
             Text(
                 text = detail,
                 style = TextStyle(
@@ -49,7 +51,7 @@ fun OfflineState(
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
             )
-            if (retry != null) GhostAction("RETRY SYNC", state = state, onClick = retry)
+            if (retry != null) GhostAction(stringResource(R.string.action_retry_sync), state = state, onClick = retry)
         }
     }
 }
@@ -74,5 +76,5 @@ fun OfflineState(
 
 @Composable
 private fun OfflinePreview(theme: Theme) {
-    ComponentPreview(theme) { state -> OfflineState("Last sync 14 min ago.", state = state) }
+    ComponentPreview(theme) { state -> OfflineState(state = state) }
 }

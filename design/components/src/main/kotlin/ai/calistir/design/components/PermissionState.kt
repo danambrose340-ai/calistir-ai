@@ -2,6 +2,7 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.design.components.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -20,8 +22,8 @@ import androidx.compose.ui.unit.sp
 /** Permission wall with the reason stated before the request. */
 @Composable
 fun PermissionState(
-    title: String,
-    reason: String,
+    title: String = stringResource(R.string.state_permission_title),
+    reason: String = stringResource(R.string.state_permission_reason),
     modifier: Modifier = Modifier,
     state: ControlState = ControlState.Idle,
     request: (() -> Unit)? = null,
@@ -50,7 +52,7 @@ fun PermissionState(
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
             )
-            PrimaryAction("ALLOW", modifier = Modifier.fillMaxWidth(), state = state, onClick = request)
+            PrimaryAction(stringResource(R.string.action_allow), modifier = Modifier.fillMaxWidth(), state = state, onClick = request)
         }
     }
 }
@@ -76,6 +78,6 @@ fun PermissionState(
 @Composable
 private fun PermissionPreview(theme: Theme) {
     ComponentPreview(theme) { state ->
-        PermissionState("NOTIFICATIONS", "Arrival reminders need them.", state = state)
+        PermissionState(state = state)
     }
 }

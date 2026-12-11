@@ -1,5 +1,6 @@
 package ai.calistir.app.scaffold
 
+import ai.calistir.app.R
 import ai.calistir.app.state.stubState
 import ai.calistir.design.components.ControlState
 import ai.calistir.design.components.PrimaryAction
@@ -10,8 +11,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
 
 private val KINDS = listOf("empty", "loading", "error", "content")
+private val KIND_LABELS = listOf(
+    R.string.stub_kind_empty,
+    R.string.stub_kind_loading,
+    R.string.stub_kind_error,
+    R.string.stub_kind_content,
+)
 
 /**
  * Every route is this until its phase lands. All four states, switchable, so
@@ -24,11 +32,16 @@ fun StubScreen(title: String) {
     BaseScreen(
         title = title,
         action = {
-            PrimaryAction("STUB / ${KINDS[kind].uppercase()}", state = ControlState.Idle, onClick = { kind = (kind + 1) % KINDS.size })
+            val label = stringResource(KIND_LABELS[kind])
+            PrimaryAction(
+                stringResource(R.string.stub_action, label.uppercase()),
+                state = ControlState.Idle,
+                onClick = { kind = (kind + 1) % KINDS.size },
+            )
         },
     ) {
         SegmentedControl(
-            options = KINDS,
+            options = KINDS.mapIndexed { index, _ -> stringResource(KIND_LABELS[index]) },
             selectedIndex = kind,
             onSelect = { kind = it },
         )

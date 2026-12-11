@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_empty_mark" translatable="false">--</string>
+
+    <string name="state_empty_title">SIN TARJETAS</string>
+    <string name="state_empty_body">La baraja está tranquila.</string>
+    <string name="action_refresh">ACTUALIZAR</string>
+
+    <string name="state_loading_title">TRABAJANDO</string>
+
+    <string name="state_error_title">ERROR</string>
+    <string name="state_error_body">El libro rechazó la escritura.</string>
+    <string name="action_retry">REINTENTAR</string>
+
+    <string name="state_offline_title">SIN CONEXIÓN / SOLO LOCAL</string>
+    <string name="state_offline_body">Última sincronización hace 14 min.</string>
+    <string name="action_retry_sync">REINTENTAR SINCR.</string>
+
+    <string name="offline_banner_label">SIN CONEXIÓN</string>
+    <string name="offline_banner_detail">Solo datos locales hasta que vuelva el relé.</string>
+
+    <string name="state_permission_title">NOTIFICACIONES</string>
+    <string name="state_permission_reason">Los avisos de llegada los necesitan.</string>
+    <string name="action_allow">PERMITIR</string>
+</resources>

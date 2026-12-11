@@ -2,6 +2,7 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.design.components.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -21,8 +23,8 @@ import androidx.compose.ui.unit.sp
 /** First of the four states: nothing to show yet, with a way forward. */
 @Composable
 fun EmptyState(
-    title: String,
-    body: String,
+    title: String = stringResource(R.string.state_empty_title),
+    body: String = stringResource(R.string.state_empty_body),
     modifier: Modifier = Modifier,
     state: ControlState = ControlState.Idle,
     action: @Composable (() -> Unit)? = null,
@@ -39,7 +41,7 @@ fun EmptyState(
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
             Text(
-                text = EMPTY_MARK,
+                text = stringResource(R.string.state_empty_mark),
                 style = TextStyle(
                     fontFamily = tokens.fontDisplay,
                     fontSize = tokens.metrics.type.display.sp,
@@ -67,8 +69,6 @@ fun EmptyState(
     }
 }
 
-private const val EMPTY_MARK = "--"
-
 @Preview(name = "empty-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
 @Composable fun EmptyWire() = EmptyPreview(Theme.Wire)
 
@@ -90,6 +90,6 @@ private const val EMPTY_MARK = "--"
 @Composable
 private fun EmptyPreview(theme: Theme) {
     ComponentPreview(theme) { state ->
-        EmptyState("NO CARDS", "The deck is quiet.", state = state, action = { GhostAction("REFRESH") })
+        EmptyState(state = state, action = { GhostAction(stringResource(R.string.action_refresh)) })
     }
 }

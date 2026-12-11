@@ -2,6 +2,7 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import ai.design.components.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -23,7 +25,7 @@ import androidx.compose.ui.unit.sp
 /** Third state: the call failed and says why. Announced to TalkBack. */
 @Composable
 fun ErrorState(
-    message: String,
+    message: String = stringResource(R.string.state_error_body),
     modifier: Modifier = Modifier,
     state: ControlState = ControlState.Idle,
     retry: (() -> Unit)? = null,
@@ -42,7 +44,7 @@ fun ErrorState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
-            SeverityTag(Severity.ALARM, "ERROR", state = state)
+            SeverityTag(Severity.ALARM, stringResource(R.string.state_error_title), state = state)
             Text(
                 text = message,
                 style = TextStyle(
@@ -55,7 +57,7 @@ fun ErrorState(
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
             )
-            if (retry != null) GhostAction("RETRY", state = state, onClick = retry)
+            if (retry != null) GhostAction(stringResource(R.string.action_retry), state = state, onClick = retry)
         }
     }
 }
@@ -80,5 +82,5 @@ fun ErrorState(
 
 @Composable
 private fun ErrorPreview(theme: Theme) {
-    ComponentPreview(theme) { state -> ErrorState("Ledger write refused.", state = state, retry = {}) }
+    ComponentPreview(theme) { state -> ErrorState(state = state, retry = {}) }
 }
