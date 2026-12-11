@@ -69,7 +69,7 @@ class RouteInventoryTest {
         compose.setContent {
             CalistirTheme(Theme.Wire) {
                 androidx.navigation.compose.NavHost(nav, startDestination = Route.LockCalculator) {
-                    routeTable(Theme.Wire) {}
+                    routeTable(nav, Theme.Wire) {}
                 }
             }
         }

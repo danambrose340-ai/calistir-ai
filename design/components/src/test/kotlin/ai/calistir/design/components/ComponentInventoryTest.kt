@@ -14,7 +14,7 @@ class ComponentInventoryTest {
         "IconAction", "KeyCell", "KeypadGrid", "KeyValueRow", "ListRow", "LoadingState",
         "MetaText", "MicroLabel", "NumeralText", "OfflineState", "Panel", "PermissionState",
         "PrimaryAction", "SecondaryAction", "SectionRule", "SegmentedControl",
-        "SegmentedCountdown", "SeverityTag", "SheetFrame", "SliderRow", "ToggleRow", "MapField", "MeterBar",
+        "SegmentedCountdown", "SeverityTag", "SheetFrame", "SliderRow", "ToggleRow", "OfflineBanner", "MapField", "MeterBar",
         "MapField", "MeterBar",
     )
 
@@ -22,12 +22,12 @@ class ComponentInventoryTest {
         .orEmpty().map { it.name.removeSuffix(".kt") }.toSet()
 
     @Test
-    fun `exactly thirty-six components exist`() {
-        assertEquals(36, expected.size)
+    fun `exactly thirty-seven components exist`() {
+        assertEquals(37, expected.size)
         val previewOnly = setOf(
             "BloomPreviews", "BracketsPreviews", "CountdownPreviews", "PreviewFrame",
             "PreviewScaffold", "ScanlinesPreviews", "ShadowPreviews", "Modifiers", "ControlModifiers",
-            "ControlFrame", "ControlState", "DpExt", "ScanlineLayer", "TypeSpecimenPreviews", "ComponentGallery",
+            "ControlFrame", "ControlState", "DpExt", "ScanlineLayer", "TypeSpecimenPreviews", "ComponentGallery", "SoundFx",
         )
         val real = sources - previewOnly
         assertTrue(real.containsAll(expected), "missing: ${expected - real}")

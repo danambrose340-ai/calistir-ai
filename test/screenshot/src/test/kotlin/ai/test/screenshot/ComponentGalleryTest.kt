@@ -76,6 +76,13 @@ class ComponentGalleryTest {
         Entry("error-state") { state -> ErrorState("Ledger write refused.", state = state) },
         Entry("offline-state") { state -> OfflineState("Last sync 14 min ago.", state = state) },
         Entry("offline-banner") { state -> OfflineBanner(state = state, retry = {}) },
+        Entry("meter-bar") { state ->
+            MeterBar(
+                segments = listOf(MeterSegment(MeterTone.FREE, 6), MeterSegment(MeterTone.RESERVED, 2)),
+                state = state,
+            )
+        },
+        Entry("map-field") { state -> MapField(Modifier.fillMaxSize(), state = state) },
         Entry("permission-state") { state -> PermissionState("NOTIFICATIONS", "Arrival reminders need them.", state = state) },
         Entry("dialog-frame") { state ->
             DialogFrame("BURN VOLUME", state = state, actions = { PrimaryAction("BURN", state = state) }) {
