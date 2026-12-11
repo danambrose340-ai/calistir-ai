@@ -79,15 +79,13 @@ fun HomeDeckScreen(
     ) {
         DeckBody {
             item {
-                Panel(Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
-                    ) {
-                        SeverityTag(Severity.WARN, "QUEUED")
-                        MicroLabel("RELAY QUEUED / 2 MIN")
-                    }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+                ) {
+                    NumeralText("QUEUED", color = tokens.colors.action)
+                    MicroLabel("RELAY / 2 MIN")
                 }
             }
             item {
@@ -212,23 +210,6 @@ private fun OfferCard(onOpen: () -> Unit) {
                 }
             }
             MicroLabel("KADIKÖY / 400 M / WHITE FIESTA 34 ABC 123")
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
-            ) {
-                GhostAction(
-                    "HOLD",
-                    modifier = Modifier.semantics { contentDescription = "hold offer" },
-                    onClick = onOpen,
-                )
-                SecondaryAction(
-                    "COUNTER",
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = "counter offer" },
-                    onClick = onOpen,
-                )
-            }
         }
     }
 }
@@ -348,7 +329,17 @@ private fun SummaryPanel() {
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
         ) {
-            DisplayValue("€ 1 280", "TODAY / 14 SALES")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
+                    MicroLabel("TODAY")
+                    MicroLabel("14 SALES", state = ControlState.Disabled)
+                }
+                NumeralText("€ 1 280", display = true)
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

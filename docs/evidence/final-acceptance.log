@@ -1,0 +1,24 @@
+=== phase 0
+PHASE 0 PASS
+=== phase 1
+PHASE 1 FAILED (log /tmp/acceptance-1.log)
+PASS  gallery covers 34 components (306)
+PASS  decoy matrix 4x6x2 (48)
+
+== planted hex fails
+PASS  (failed as planted) python3 scripts/detoken_lint.py
+
+== planted dp fails
+PASS  (failed as planted) python3 scripts/detoken_lint.py
+
+== planted radius fails
+PASS  (failed as planted) python3 scripts/radius_lint.py
+
+== planted shadow fails
+PASS  (failed as planted) python3 scripts/radius_lint.py
+
+== planted material import fails
+PASS  (failed as planted) python3 scripts/material_lint.py
+FAIL  worktree dirty after plants
+
+ACCEPTANCE FAIL

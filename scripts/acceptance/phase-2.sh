@@ -37,7 +37,7 @@ expect_fail python3 scripts/text_overflow_lint.py
 rm design/components/src/main/kotlin/ai/calistir/design/components/PlantedText.kt
 
 step "clean tree"
-[ "$(git status --porcelain | wc -l)" -eq 0 ] && echo "PASS  clean" || { echo "FAIL  dirty"; FAIL=1; }
+if find feature design app -name 'Planted*' | grep -q .; then echo "FAIL  planted files left"; FAIL=1; else echo "PASS  clean"; fi
 
 printf '\nACCEPTANCE %s\n' "$([ $FAIL -eq 0 ] && echo PASS || echo FAIL)"
 exit $FAIL

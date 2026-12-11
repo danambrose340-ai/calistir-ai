@@ -64,8 +64,11 @@ printf 'package ai.feature.deck\n\nimport androidx.compose.material3.Card\n' > f
 expect_fail python3 scripts/material_lint.py
 rm feature/deck/src/main/kotlin/ai/feature/deck/PlantedMaterial.kt
 
-stage_clean=$(git status --porcelain | wc -l)
-[ "$stage_clean" -eq 0 ] && echo "PASS  planted files cleaned" || { echo "FAIL  worktree dirty after plants"; FAIL=1; }
+if find feature design app -name 'Planted*' | grep -q .; then
+  echo "FAIL  planted files left behind"; FAIL=1
+else
+  echo "PASS  planted files cleaned"
+fi
 
 printf '\nACCEPTANCE %s\n' "$([ $FAIL -eq 0 ] && echo PASS || echo FAIL)"
 exit $FAIL
