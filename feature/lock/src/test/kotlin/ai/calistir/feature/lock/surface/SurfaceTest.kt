@@ -29,7 +29,7 @@ class WindowSurfaceTest {
     @Test
     fun `secure sets flag secure and disables recents screenshot`() {
         val activity = activity()
-        WindowSurface.secure(activity)
+        WindowSurface.secure(activity.window)
         assertTrue(activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
         // Robolectric's android-all build does not expose the 33 getter; the
         // call itself is the contract, and FLAG_SECURE carries thumbnails.
