@@ -249,3 +249,27 @@ hints stand down above 1.3x, history sheds lines), contrast lint now validates
 textMuted/hud/ink-on-action, reduce-motion freezes loading/countdown, slider
 gains setProgress and tap-to-seek, stub action cycles states, nav back stack
 save/restore proven, MONO is now truly greyscale with severity glyphs.
+
+
+## AAA wave (on top of phase 16)
+
+Rebased onto main after the orchestrator advanced to phase 16; phase-16 design
+conflicts resolved to this branch's newer state, play-maps deduped, inventory
+reconciled at 37 (OfflineBanner + phase-16 MapField/MeterBar).
+
+Landed: live press/focus from interaction with press-paint and focus-ring
+tests; 2.0 font-scale and RTL matrix with layout fixes (growing rows, hint
+stand-down, history shedding); contrast lint now checks textMuted/hud/ink on
+action; reduce-motion freezes loading and countdown; slider setProgress and
+tap-to-seek; decoy announcements/haptics/equals flash/error shift/brackets/rail
+and a wide memory column; IBM Plex SemiBold + tracking/leading tokens; localised
+state copy with a Spanish set; landscape shell rail; skeleton loading and
+OfflineBanner; bitmap-contrast and layout-centring gates; first-frame budget;
+400 ms hard-cut boot splash, adaptive icon, WindowSurface consolidation;
+full-screen-intent API guard and location permissions.
+
+Verified: scripts/acceptance/phase-2.sh ACCEPTANCE PASS, full test/detekt/
+module-graph green, nine lints green (incl. bitmap contrast and layout), 333
+gallery + 48 decoy + 6 specimen + screen-matrix baselines verified.
+
+Unproven: TalkBack and predictive back still have no hardware run.
