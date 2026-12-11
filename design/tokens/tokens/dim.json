@@ -14,5 +14,8 @@
   "textMuted": "#6F7476",
   "scanline": "#050505",
   "bloom": "#59C7D6",
-  "hud": "#D5D8D9"
+  "hud": "#D5D8D9",
+  "sunken": "#0D0E0F",
+  "raised": "#1D2022",
+  "overlay": "#0B0C0D"
 }
