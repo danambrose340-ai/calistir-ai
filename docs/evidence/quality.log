@@ -1,5 +1,6 @@
+> Task :test:screenshot:test
 > Task :testAll
 > Task :quality
 
-BUILD SUCCESSFUL in 17s
-1729 actionable tasks: 46 executed, 1683 up-to-date
+BUILD SUCCESSFUL in 23s
+1729 actionable tasks: 97 executed, 1632 up-to-date

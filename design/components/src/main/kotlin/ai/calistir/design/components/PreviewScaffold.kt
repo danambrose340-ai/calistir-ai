@@ -4,7 +4,7 @@ import ai.calistir.core.model.Theme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 /** One component in all four control states, on the active theme. */
 @Composable
@@ -21,4 +21,4 @@ fun ComponentPreview(theme: Theme, content: @Composable (ControlState) -> Unit) 
 internal const val PREVIEW_W = 320
 internal const val PREVIEW_H = 640
 
-internal fun Theme.themePreviewName(): String = name.lowercase()
+internal fun Theme.themePreviewName(): String = id

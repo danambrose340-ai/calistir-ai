@@ -1,0 +1,68 @@
+package ai.calistir.design.components
+
+import ai.calistir.core.model.Theme
+import ai.calistir.design.themes.LocalCalistirTokens
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.tooling.preview.Preview
+
+/** Compact selectable tag. */
+@Composable
+fun Chip(
+    label: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    state: ControlState = ControlState.Idle,
+    onClick: (() -> Unit)? = null,
+) {
+    val tokens = LocalCalistirTokens.current
+    val ink = when {
+        !state.isEnabled() -> tokens.colors.textMuted
+        selected -> tokens.colors.bg
+        else -> tokens.colors.textDim
+    }
+    Text(
+        text = label.uppercase(),
+        modifier = modifier
+            .controlFrame(tokens, state, onClick)
+            .semantics { this.selected = selected }
+            .then(if (selected) Modifier.painted(tokens.colors.action) else Modifier)
+            .padding(horizontal = tokens.metrics.gutter),
+        style = TextStyle(
+            fontFamily = tokens.fontDisplay,
+            fontSize = tokens.metrics.type.micro.sp,
+            letterSpacing = 0.12f.em(),
+        ),
+        color = ink,
+    )
+}
+
+@Preview(name = "chip-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipWire() = ChipPreview(Theme.Wire)
+
+@Preview(name = "chip-atlas", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipAtlas() = ChipPreview(Theme.Atlas)
+
+@Preview(name = "chip-contrast", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipContrast() = ChipPreview(Theme.HighContrast)
+
+@Preview(name = "chip-dim", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipDim() = ChipPreview(Theme.Dim)
+
+@Preview(name = "chip-miami", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipMiami() = ChipPreview(Theme.Miami)
+
+@Preview(name = "chip-mono", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun ChipMono() = ChipPreview(Theme.Mono)
+
+@Composable
+private fun ChipPreview(theme: Theme) {
+    ComponentPreview(theme) { state -> Chip("SOFT", selected = state == ControlState.Focus, state = state) }
+}

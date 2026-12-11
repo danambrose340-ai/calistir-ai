@@ -1,0 +1,87 @@
+package ai.calistir.design.components
+
+import ai.calistir.core.model.Theme
+import ai.calistir.design.themes.LocalCalistirTokens
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.tooling.preview.Preview
+
+/** One key definition for [KeypadGrid]. */
+data class KeySpec(
+    val label: String,
+    val hint: String? = null,
+    val accent: Boolean = false,
+    val wide: Boolean = false,
+    val onClick: (() -> Unit)? = null,
+)
+
+/**
+ * Key matrix. Rows own traversal order; the caller owns the key tree.
+ */
+@Composable
+fun KeypadGrid(
+    rows: List<List<KeySpec>>,
+    modifier: Modifier = Modifier,
+    state: ControlState = ControlState.Idle,
+    onKey: (KeySpec) -> Unit = {},
+) {
+    val tokens = LocalCalistirTokens.current
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+        rows.forEachIndexed { r, row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+                row.forEachIndexed { c, key ->
+                    KeyCell(
+                        label = key.label,
+                        hint = key.hint,
+                        accent = key.accent,
+                        state = state,
+                        modifier = Modifier
+                            .weight(if (key.wide) WIDE else 1f)
+                            .semanticsTraversal(r * row.size + c)
+                            .fillMaxWidth(),
+                        onClick = { onKey(key); key.onClick?.invoke() },
+                    )
+                }
+            }
+        }
+    }
+}
+
+private const val WIDE = 2f
+
+private fun Modifier.semanticsTraversal(index: Int): Modifier =
+    semantics { traversalIndex = index.toFloat() }
+
+@Preview(name = "keypad-wire", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadWire() = KeypadPreview(Theme.Wire)
+
+@Preview(name = "keypad-atlas", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadAtlas() = KeypadPreview(Theme.Atlas)
+
+@Preview(name = "keypad-contrast", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadContrast() = KeypadPreview(Theme.HighContrast)
+
+@Preview(name = "keypad-dim", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadDim() = KeypadPreview(Theme.Dim)
+
+@Preview(name = "keypad-miami", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadMiami() = KeypadPreview(Theme.Miami)
+
+@Preview(name = "keypad-mono", widthDp = PREVIEW_W, heightDp = PREVIEW_H)
+@Composable fun KeypadMono() = KeypadPreview(Theme.Mono)
+
+private val demoRows = listOf(
+    listOf(KeySpec("7"), KeySpec("8"), KeySpec("9"), KeySpec("÷")),
+    listOf(KeySpec("4"), KeySpec("5"), KeySpec("6"), KeySpec("×")),
+)
+
+@Composable
+private fun KeypadPreview(theme: Theme) {
+    ComponentPreview(theme) { state -> KeypadGrid(demoRows, state = state) }
+}
