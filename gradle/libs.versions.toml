@@ -17,6 +17,7 @@ robolectric = "4.18.1"
 roborazzi = "1.81.0"
 detekt = "1.23.8"
 serialization = "1.9.0"
+savedstate = "1.2.1"
 maplibre = "13.8.0"
 playIntegrity = "1.6.0"
 navigationCompose = "2.9.8"
@@ -58,6 +59,8 @@ roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose"
 roborazzi-junit-rule = { module = "io.github.takahirom.roborazzi:roborazzi-junit-rule", version.ref = "roborazzi" }
 maplibre = { module = "org.maplibre.gl:android-sdk", version.ref = "maplibre" }
 play-integrity = { module = "com.google.android.play:integrity", version.ref = "playIntegrity" }
+play-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playMaps" }
+androidx-savedstate = { module = "androidx.savedstate:savedstate", version.ref = "savedstate" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 androidx-navigation-testing = { module = "androidx.navigation:navigation-testing", version.ref = "navigationCompose" }

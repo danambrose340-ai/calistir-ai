@@ -151,3 +151,12 @@ corridor brief, T-10 soft-hold promotion, tier caps, over-cap prompt, reorder,
 end-trip release, brief header.
 
 Verified: 14 tests.
+
+## Phase 11 — overlay and handoff
+
+Landed: overlay service with lifecycle owners, drag clamp, collapsed/expanded
+pill, redaction default-on, accept/counter/done, waypoint handoff URI with
+in-app primary policy.
+
+Verified: 7 tests.
+Deferred: the 30-minute battery soak needs a device.
