@@ -177,3 +177,11 @@ adapters with injected transports, SMS role gate, registry with automatic SMS
 fallback.
 
 Verified: watchdog + fallback + role tests.
+
+## Phase 14 — tenancy, licensing, admin
+
+Landed: tenant schema with three presets, onboarding prerequisite gate, billing
+client seam, offline grace gate (read-only lapse), signed config push, update
+channel policy.
+
+Verified: 10 tests.
