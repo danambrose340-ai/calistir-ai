@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 /**
@@ -21,6 +22,7 @@ fun PreviewFrame(theme: Theme, content: @Composable BoxScope.() -> Unit) {
         val tokens = LocalCalistirTokens.current
         Box(
             modifier = Modifier.fillMaxSize().background(tokens.colors.bg).padding(tokens.metrics.gutter),
+            contentAlignment = Alignment.Center,
             content = content,
         )
     }

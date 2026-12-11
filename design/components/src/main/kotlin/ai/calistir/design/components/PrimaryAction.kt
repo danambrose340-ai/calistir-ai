@@ -4,6 +4,7 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** The single filled action of a screen. One per screen, bottom third. */
@@ -25,7 +27,9 @@ fun PrimaryAction(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .controlFrame(tokens, state, onClick)
+            .height(tokens.metrics.space48)
+            .hardShadow(color = tokens.colors.bracket)
+            .controlFrame(tokens, state, onClick, tone = SurfaceTone.ACTION)
             .padding(horizontal = tokens.metrics.gutter),
         contentAlignment = Alignment.Center,
     ) {
@@ -37,7 +41,9 @@ fun PrimaryAction(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.12f.em(),
             ),
-            color = if (state.isEnabled()) tokens.colors.bg else tokens.colors.textMuted,
+            color = tokens.colors.bg,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

@@ -6,13 +6,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.tooling.preview.Preview
 
-/** One key definition for [KeypadGrid]. */
+/**
+ * One key definition for [KeypadGrid]. Hints are short by convention: past
+ * roughly ten characters the cell ellipsizes rather than grows the row.
+ */
 data class KeySpec(
     val label: String,
     val hint: String? = null,
@@ -23,7 +27,8 @@ data class KeySpec(
 )
 
 /**
- * Key matrix. Rows own traversal order; the caller owns the key tree.
+ * Key matrix. Rows own traversal order; the caller owns the key tree. Every
+ * row is exactly one touch target tall, so uneven hints cannot stagger it.
  */
 @Composable
 fun KeypadGrid(
@@ -33,9 +38,12 @@ fun KeypadGrid(
     onKey: (KeySpec) -> Unit = {},
 ) {
     val tokens = LocalCalistirTokens.current
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8)) {
         rows.forEachIndexed { r, row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
+            Row(
+                modifier = Modifier.height(tokens.metrics.touchMin),
+                horizontalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+            ) {
                 row.forEachIndexed { c, key ->
                     KeyCell(
                         label = key.label,
@@ -79,8 +87,8 @@ private fun Modifier.semanticsTraversal(index: Int): Modifier =
 @Composable fun KeypadMono() = KeypadPreview(Theme.Mono)
 
 private val demoRows = listOf(
-    listOf(KeySpec("7"), KeySpec("8"), KeySpec("9"), KeySpec("÷")),
-    listOf(KeySpec("4"), KeySpec("5"), KeySpec("6"), KeySpec("×")),
+    listOf(KeySpec("7", hint = "seven"), KeySpec("8"), KeySpec("9"), KeySpec("÷")),
+    listOf(KeySpec("4", hint = "four"), KeySpec("5"), KeySpec("6"), KeySpec("×", hint = "hold")),
 )
 
 @Composable

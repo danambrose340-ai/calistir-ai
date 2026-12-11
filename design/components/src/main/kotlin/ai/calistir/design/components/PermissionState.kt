@@ -4,12 +4,18 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /** Permission wall with the reason stated before the request. */
 @Composable
@@ -22,13 +28,30 @@ fun PermissionState(
 ) {
     val tokens = LocalCalistirTokens.current
     Column(
-        modifier = modifier.fillMaxWidth().padding(tokens.metrics.gutter),
+        modifier = modifier.fillMaxSize().padding(tokens.metrics.gutter),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
-        MicroLabel(title, state = state)
-        BodyText(reason, state = state)
-        PrimaryAction("ALLOW", state = state, onClick = request)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+        ) {
+            MicroLabel(title, state = state)
+            Text(
+                text = reason,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.body.sp,
+                    lineHeight = (tokens.metrics.type.body * BODY_LINE).sp,
+                ),
+                color = if (state.isEnabled()) tokens.colors.text else tokens.colors.textMuted,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            PrimaryAction("ALLOW", modifier = Modifier.fillMaxWidth(), state = state, onClick = request)
+        }
     }
 }
 

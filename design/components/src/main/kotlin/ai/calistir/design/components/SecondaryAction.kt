@@ -2,21 +2,17 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Outlined action for the second decision on a screen. */
@@ -28,15 +24,11 @@ fun SecondaryAction(
     onClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
-    val radius = RoundedCornerShape(tokens.metrics.radius)
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .sizeTarget(tokens)
-            .clip(radius)
-            .border(tokens.metrics.bracketWidth, tokens.colors.action, radius)
-            .then(if (state == ControlState.Disabled) Modifier.alpha(DISABLED_ALPHA) else Modifier)
-            .clickableControl(state, onClick)
+            .sizeIn(minHeight = tokens.metrics.space48)
+            .controlFrame(tokens, state, onClick, tone = SurfaceTone.SURFACE)
             .padding(horizontal = tokens.metrics.gutter),
         contentAlignment = Alignment.Center,
     ) {
@@ -49,6 +41,8 @@ fun SecondaryAction(
                 letterSpacing = 0.12f.em(),
             ),
             color = tokens.colors.action,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

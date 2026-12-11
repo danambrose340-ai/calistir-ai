@@ -4,16 +4,21 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /** Third state: the call failed and says why. Announced to TalkBack. */
 @Composable
@@ -26,16 +31,31 @@ fun ErrorState(
     val tokens = LocalCalistirTokens.current
     Column(
         modifier = modifier
-            .fillMaxWidth()
+            .fillMaxSize()
             .padding(tokens.metrics.gutter)
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
-        SeverityTag(Severity.ALARM, "ERROR", state = state)
-        MetaText(message, state = state)
-        Row(horizontalArrangement = Arrangement.Center) {
-            if (retry != null) SecondaryAction("RETRY", state = state, onClick = retry)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+        ) {
+            SeverityTag(Severity.ALARM, "ERROR", state = state)
+            Text(
+                text = message,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.meta.sp,
+                    lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
+                ),
+                color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            if (retry != null) GhostAction("RETRY", state = state, onClick = retry)
         }
     }
 }

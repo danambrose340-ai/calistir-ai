@@ -4,7 +4,7 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -13,7 +13,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.sp
 
 /** First of the four states: nothing to show yet, with a way forward. */
 @Composable
@@ -26,22 +29,41 @@ fun EmptyState(
 ) {
     val tokens = LocalCalistirTokens.current
     Column(
-        modifier = modifier.fillMaxWidth().padding(tokens.metrics.gutter),
+        modifier = modifier.fillMaxSize().padding(tokens.metrics.gutter),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        verticalArrangement = Arrangement.Center,
     ) {
-        Text(
-            text = EMPTY_MARK,
-            style = TextStyle(
-                fontFamily = tokens.fontDisplay,
-                fontSize = tokens.metrics.type.display.sp,
-                fontWeight = FontWeight.Bold,
-            ),
-            color = tokens.colors.bracket,
-        )
-        MicroLabel(title, state = state)
-        MetaText(body, state = state)
-        Row(horizontalArrangement = Arrangement.Center) { action?.invoke() }
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.space8),
+        ) {
+            Text(
+                text = EMPTY_MARK,
+                style = TextStyle(
+                    fontFamily = tokens.fontDisplay,
+                    fontSize = tokens.metrics.type.display.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+                color = tokens.colors.bracket,
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
+            MicroLabel(title, state = state)
+            Text(
+                text = body,
+                style = TextStyle(
+                    fontFamily = tokens.fontBody,
+                    fontSize = tokens.metrics.type.meta.sp,
+                    lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
+                ),
+                color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            action?.invoke()
+        }
     }
 }
 

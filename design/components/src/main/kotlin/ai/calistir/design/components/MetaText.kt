@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Secondary metadata line. */
@@ -22,6 +23,8 @@ fun MetaText(text: String, modifier: Modifier = Modifier, state: ControlState = 
             lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
         ),
         color = if (state.isEnabled()) tokens.colors.textDim else tokens.colors.textMuted,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 

@@ -2,14 +2,16 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Bottom sheet frame: grab rule, title, body slot. */
@@ -21,10 +23,23 @@ fun SheetFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val tokens = LocalCalistirTokens.current
+    val grabInk = if (state.isEnabled()) tokens.colors.bracket else tokens.colors.bracket.copy(alpha = DISABLED_ALPHA)
     Panel(modifier.fillMaxWidth(), state = state, shadow = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp)) {
-            androidx.compose.foundation.Canvas(Modifier.fillMaxWidth()) {
-                drawLine(tokens.colors.bracket, center.copy(y = 0f), center.copy(y = 0f, x = size.width / 3f), strokeWidth = 3f)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+        ) {
+            Canvas(
+                Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .size(width = tokens.metrics.space32, height = tokens.metrics.rule),
+            ) {
+                drawLine(
+                    grabInk,
+                    Offset(0f, center.y),
+                    Offset(size.width, center.y),
+                    strokeWidth = size.height,
+                )
             }
             MicroLabel(title, state = state)
             content()

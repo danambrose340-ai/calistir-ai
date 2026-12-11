@@ -1,20 +1,17 @@
-# Phase 2 checklist
+# Phase 2 checklist — finish pass
 
 | ID | Requirement | Evidence |
 |---|---|---|
-| C-01 | States: LOCKED, BIOMETRIC_PROMPT, PIN_PAD, BACKOFF, REAL, DECOY, STEP_UP, BURN | UnlockState, LockMachineTest |
-| C-02 | Screen-off always locks from every state | LockMachineTest |
-| C-03 | Background > 15 s locks, grace keeps redacted session | LockMachineTest |
-| C-04 | Manual lock control | LockMachine.ManualLock |
-| C-05 | BIOMETRIC_STRONG only, weak falls to PIN | BiometricGateTest |
-| C-06 | Optional biometric+pin step-up | LockMachineTest step-up |
-| C-07 | 5 wrong -> 30 s doubling backoff | LockMachineTest |
-| C-08 | 10 wrong -> burn offer | LockMachineTest |
-| C-09 | Dismissing locks | LockMachineTest |
-| C-10 | Three credentials: real, decoy, duress | PinCredentialStoreTest |
-| C-11 | Biometric opens last volume | LockMachineTest |
-| C-12 | Dismissing locks | LockMachineTest |
-| C-13 | Attestation + Play Integrity reported, never blocking | AttestationReporterTest, ADR-012 |
-| C-14 | TalkBack labels and failure announcement | PinPadSemanticsTest |
-| C-15 | Enrollment invalidation forces PIN | Keystore `setInvalidatedByBiometricEnrollment(true)`, ADR-011 |
-| C-16 | Escalation verified on device | LockMachineInstrumentedTest |
+| F-01 | PrimaryAction is a filled action with dark ink and far shadow | `PrimaryAction.kt`, gallery shot, pixel sample |
+| F-02 | Badge paints, centres and caps at 99+ | `Badge.kt`, shot |
+| F-03 | No text may exceed its container: overflow lint + runtime bounds test | `text_overflow_lint.py`, `textFitsItsParent` |
+| F-04 | Segmented control cells size to content, centred, divided, never wrap | `SegmentedControl.kt`, shot |
+| F-05 | Chips, tags and keys vertically centre; memory chips are 32 dp | shots |
+| F-06 | Error copy appears once per state screen | `ErrorState.kt`, decoy shot |
+| F-07 | All four state screens centre in their slot | shots |
+| F-08 | Space ladder (4/8/12/24/32/48) and border ladder (1/2/3) used; no grid math in call sites | detoken, grep |
+| F-09 | Surface ladder: raised panels shadowed, sunken wells, flat actions borderless | `ControlFrame.kt`, shots |
+| F-10 | Bundled mono + sans families with OFL licence, specimen committed | `CalistirFonts.kt`, `res/font`, `OFL.txt`, `TypeSpecimenPreviews.kt` |
+| F-11 | Gallery is centred and labelled per shot | `ComponentGalleryTest.kt` |
+| F-12 | Decoy: header, DEG/MEM caption, single error source, bloom on error, hold footnote, max width cap | `DecoyScreen.kt`, `DecoyScreenTest` 4x6x2 |
+| F-13 | Every component shot re-recorded at 320 and 480 | screenshots tree |

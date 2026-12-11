@@ -10,9 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /** Alarm-bordered destructive action. */
@@ -24,14 +24,10 @@ fun DangerAction(
     onClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
-    val radius = RoundedCornerShape(tokens.metrics.radius)
     Box(
         modifier = modifier
-            .sizeTarget(tokens)
-            .clip(radius)
-            .border(tokens.metrics.bracketWidth, tokens.colors.alarm, radius)
-            .disabledDim(state)
-            .clickableControl(state, onClick)
+            .controlFrame(tokens, state, onClick, tone = SurfaceTone.SURFACE)
+            .border(tokens.metrics.rule, tokens.colors.alarm, RoundedCornerShape(tokens.metrics.radius))
             .padding(horizontal = tokens.metrics.gutter),
         contentAlignment = Alignment.Center,
     ) {
@@ -44,6 +40,8 @@ fun DangerAction(
                 letterSpacing = 0.12f.em(),
             ),
             color = tokens.colors.alarm,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

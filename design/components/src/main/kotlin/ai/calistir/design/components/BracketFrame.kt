@@ -18,11 +18,15 @@ fun BracketFrame(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val tokens = LocalCalistirTokens.current
-    val ink = if (state.isEnabled()) tokens.colors.bracket else tokens.colors.bracket.copy(alpha = DISABLED_ALPHA)
+    val ink = when (state) {
+        ControlState.Focus, ControlState.Press -> tokens.colors.action
+        ControlState.Disabled -> tokens.colors.textMuted.copy(alpha = DISABLED_ALPHA)
+        ControlState.Idle -> tokens.colors.textMuted
+    }
     Box(
         modifier = modifier
             .cornerBrackets(ink)
-            .padding(tokens.metrics.grid.dp),
+            .padding(tokens.metrics.space8),
         content = content,
     )
 }

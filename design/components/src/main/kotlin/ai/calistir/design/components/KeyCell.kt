@@ -2,22 +2,31 @@ package ai.calistir.design.components
 
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * Calculator key. Shape is the component's; action and label belong to the
  * caller. Minimum target is enforced in controlFrame.
+ *
+ * Digit and hint are single-line by contract: the hint ellipsizes instead of
+ * wrapping, so every row keeps the 48 dp touch height. Keep hints to roughly
+ * ten characters; longer ones stay legible but truncate.
  */
 @Composable
 fun KeyCell(
@@ -37,15 +46,49 @@ fun KeyCell(
             .controlFrame(tokens, state)
             .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick)
     }
+    val ink = when {
+        accent -> tokens.colors.action
+        state.isEnabled() -> tokens.colors.text
+        else -> tokens.colors.textMuted
+    }
     Column(
         modifier = modifier
             .then(gesture)
-            .semantics { contentDescription = hint ?: label },
+            .semantics { contentDescription = hint ?: label }
+            .padding(vertical = tokens.metrics.space4),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        NumeralText(label, state = state, color = if (accent) tokens.colors.action else null)
-        if (hint != null) MicroLabel(hint, state = state)
+        Text(
+            text = label,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = TextStyle(
+                fontFamily = tokens.fontDisplay,
+                fontSize = tokens.metrics.type.key.sp,
+                lineHeight = tokens.metrics.type.key.sp,
+                fontFeatureSettings = "tnum",
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 0.02f.em(),
+            ),
+            color = ink,
+        )
+        if (hint != null) {
+            Text(
+                text = hint.uppercase(),
+                modifier = Modifier.padding(horizontal = tokens.metrics.space4),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = TextStyle(
+                    fontFamily = tokens.fontDisplay,
+                    fontSize = tokens.metrics.type.micro.sp,
+                    lineHeight = tokens.metrics.type.micro.sp,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.06f.em(),
+                ),
+                color = tokens.colors.textMuted,
+            )
+        }
     }
 }
 

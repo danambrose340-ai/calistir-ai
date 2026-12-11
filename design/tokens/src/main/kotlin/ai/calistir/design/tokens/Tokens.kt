@@ -2,7 +2,6 @@ package ai.calistir.design.tokens
 
 import ai.calistir.core.model.Theme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
 
 private fun colors(
     bg: Long, surface: Long, text: Long, dim: Long, muted: Long,
@@ -23,8 +22,8 @@ object WireTokens : CalistirTokens {
         0xFF0B0E12, 0xFF1A212A, 0xFF0A0C10,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 object AtlasTokens : CalistirTokens {
@@ -35,8 +34,8 @@ object AtlasTokens : CalistirTokens {
         0xFF101314, 0xFF1C2023, 0xFF0A0C0D,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 object HighContrastTokens : CalistirTokens {
@@ -47,8 +46,8 @@ object HighContrastTokens : CalistirTokens {
         0xFF000000, 0xFF141414, 0xFF000000,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 object DimTokens : CalistirTokens {
@@ -59,8 +58,8 @@ object DimTokens : CalistirTokens {
         0xFF0D0E0F, 0xFF1D2022, 0xFF0B0C0D,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 object MiamiTokens : CalistirTokens {
@@ -71,8 +70,8 @@ object MiamiTokens : CalistirTokens {
         0xFF0E131F, 0xFF1B2537, 0xFF090C14,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 object MonoTokens : CalistirTokens {
@@ -83,8 +82,8 @@ object MonoTokens : CalistirTokens {
         0xFF0D0D0D, 0xFF1A1A1A, 0xFF080808,
     )
     override val metrics = TokenMetricsDefaults.Default
-    override val fontDisplay = FontFamily.Monospace
-    override val fontBody = FontFamily.SansSerif
+    override val fontDisplay = CalistirFonts.display
+    override val fontBody = CalistirFonts.body
 }
 
 /** Theme-to-token resolution. The only switch in the design system. */

@@ -18,10 +18,15 @@ import androidx.compose.ui.unit.dp
 fun SectionRule(label: String, modifier: Modifier = Modifier, state: ControlState = ControlState.Idle) {
     val tokens = LocalCalistirTokens.current
     val ink = if (state.isEnabled()) tokens.colors.bracket else tokens.colors.bracket.copy(alpha = DISABLED_ALPHA)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp / 2)) {
-        MicroLabel(label)
-        Canvas(Modifier.fillMaxWidth().height(tokens.metrics.bracketWidth)) {
-            drawLine(ink, Offset(0f, size.height / 2f), Offset(size.width, size.height / 2f), strokeWidth = 2f)
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
+        MicroLabel(label, state = state)
+        Canvas(Modifier.fillMaxWidth().height(tokens.metrics.hairline)) {
+            drawLine(
+                ink,
+                Offset(0f, size.height / 2f),
+                Offset(size.width, size.height / 2f),
+                strokeWidth = tokens.metrics.hairline.toPx(),
+            )
         }
     }
 }
