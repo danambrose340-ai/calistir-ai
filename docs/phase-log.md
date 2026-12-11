@@ -58,3 +58,14 @@ key-loss, rotation and burn drills green; sweep on device (see E-05).
 
 Deferred: real chart rendering of the leak report, which lands with
 `feature:leakreport` in a later phase.
+
+## Phase 2 — lock, credentials, attestation
+
+Landed: sealed unlock machine (8 states) with screen-off/grace/backoff/burn
+laws, three Argon2id credentials with constant-time compare and collision
+precedence, biometric capability gate (STRONG only), attestation + Play
+Integrity reporting that never blocks (ADR-012), TalkBack labels, device
+escalation test.
+
+Verified: LockMachineTest (13 cases), PinCredentialStoreTest, security tests.
+Instrumented escalation run pending emulator boot.
