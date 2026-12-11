@@ -185,3 +185,11 @@ client seam, offline grace gate (read-only lapse), signed config push, update
 channel policy.
 
 Verified: 10 tests.
+
+## Phase 15 — hardening
+
+Landed: failure-mode messages, battery budget + thermal guard, cert pins, EXIF
+stripper, privacy check, 112 route snapshots, external-review and retention
+notes.
+
+Verified: 9 hardening tests, snapshots.
