@@ -126,3 +126,20 @@ with clamp/refuse and mode×promise fuzz.
 
 Verified: 17 engine tests. Fixed a genuine cross-module init bug: sealed-type
 `all` lists are now lazy, so companion init cannot observe null objects.
+
+## Phase 8 — reply engine
+
+Landed: ordered intent classifier with unknown-to-deck, codebook with three
+cryptic levels, on-device voice bigrams/length habits, envelope gate before
+routing, tier routing, below-floor escalation, blind A/B check.
+
+Verified: 19 reply tests.
+
+## Phase 9 — arrival engine
+
+Landed: ETA ladder with unknown semantics, ack tracker (strong stop, soft
+pause), impatience tiers with 90 s floor and 10 min decay, escalation ladder
+on per-rung channels, board with slotting/collision/cap/auto-clear.
+
+Verified: 15 tests.
+Deferred: NotificationChannel wiring + full-screen intent are phase 11/15.
