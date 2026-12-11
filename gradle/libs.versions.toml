@@ -64,7 +64,6 @@ roborazzi-junit-rule = { module = "io.github.takahirom.roborazzi:roborazzi-junit
 maplibre = { module = "org.maplibre.gl:android-sdk", version.ref = "maplibre" }
 play-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playMaps" }
 play-integrity = { module = "com.google.android.play:integrity", version.ref = "playIntegrity" }
-play-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "playMaps" }
 androidx-savedstate = { module = "androidx.savedstate:savedstate", version.ref = "savedstate" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
