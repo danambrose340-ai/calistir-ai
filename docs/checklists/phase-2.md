@@ -23,3 +23,12 @@
 | F-19 | Slider exposes setProgress and tap-to-seek | `SliderRow.kt` |
 | F-20 | Nav back stack survives save/restore; stub action cycles | `RouteInventoryTest`, `StubScreen` |
 | F-21 | MONO is greyscale with shape cues; stale ThemeMatrix removed | `mono.json`, `SeverityTag`, screenshots tree |
+| F-22 | Recents/task consolidated through WindowSurface, adapted icon, 400 ms hard-cut boot | `WindowSurface.kt`, `BootSplash.kt`, mipmap |
+| F-23 | Bundled SemiBold weights and token tracking/leading ladder | `res/font`, `CalistirFonts`, `TokenValues` |
+| F-24 | Fixed copy localised with a Spanish set | `strings.xml`, `values-es` |
+| F-25 | Landscape shell with left rail; action in the content column | `BaseScreen.kt`, `LandscapeShellTest` |
+| F-26 | Skeleton loading and OfflineBanner (component 35) | `LoadingState.kt`, `OfflineBanner.kt`, inventory 35 |
+| F-27 | Bitmap contrast and layout-centre gates wired into quality and acceptance | `bitmap_contrast.py`, `layout_metrics.py` |
+| F-28 | Theme laws execute: borderless/fillInk, hatch styles, 7 % scanlines | `ThemeSpec`, `controlFrame`, `ChromeRail` |
+| F-29 | Sound feedback through AudioManager, silent-safe | `SoundFx.kt` |
+| F-30 | Decoy: announcement discipline, haptics, equals flash, error shift, brackets/rail, wide column | `DecoyScreen.kt`, `DecoyAnnouncementTest` |
