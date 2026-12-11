@@ -25,8 +25,10 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun LoadingState(modifier: Modifier = Modifier, state: ControlState = ControlState.Idle) {
     val tokens = LocalCalistirTokens.current
-    var phase by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    val reduce = ai.calistir.design.themes.LocalReduceMotion.current
+    var phase by remember { mutableFloatStateOf(0.5f) }
+    LaunchedEffect(reduce) {
+        if (reduce) return@LaunchedEffect
         while (true) {
             kotlinx.coroutines.delay(tokens.metrics.motion.transition.milliseconds)
             phase = (phase + 0.1f) % 1f

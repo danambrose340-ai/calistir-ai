@@ -15,3 +15,11 @@
 | F-11 | Gallery is centred and labelled per shot | `ComponentGalleryTest.kt` |
 | F-12 | Decoy: header, DEG/MEM caption, single error source, bloom on error, hold footnote, max width cap | `DecoyScreen.kt`, `DecoyScreenTest` 4x6x2 |
 | F-13 | Every component shot re-recorded at 320 and 480 | screenshots tree |
+| F-14 | Press and focus paint from real interaction, caller state still wins | `ControlFrame.kt`, `PressStateTest` |
+| F-15 | Controls are focusable with a visible focus ring | `ControlFrame.kt`, focus border |
+| F-16 | Decoy survives 1.3 and 2.0 font scale and RTL with zero overflow | `DecoyScaleMatrixTest`, `decoy-scale` shots |
+| F-17 | textMuted/hud/ink-on-action validated per theme | `contrast_lint.py` |
+| F-18 | Loading and countdown freeze under reduce-motion | `LoadingState`, `SegmentedCountdown` |
+| F-19 | Slider exposes setProgress and tap-to-seek | `SliderRow.kt` |
+| F-20 | Nav back stack survives save/restore; stub action cycles | `RouteInventoryTest`, `StubScreen` |
+| F-21 | MONO is greyscale with shape cues; stale ThemeMatrix removed | `mono.json`, `SeverityTag`, screenshots tree |

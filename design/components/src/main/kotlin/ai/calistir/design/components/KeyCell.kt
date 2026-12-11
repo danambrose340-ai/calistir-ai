@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
@@ -39,12 +43,17 @@ fun KeyCell(
     onLongClick: (() -> Unit)? = null,
 ) {
     val tokens = LocalCalistirTokens.current
+    val showHint = hint != null && androidx.compose.ui.platform.LocalDensity.current.fontScale < HINT_SCALE_LIMIT
+    var heldDown by remember { mutableStateOf(false) }
+    val effective = if (heldDown) ControlState.Press else state
     val gesture = if (onLongClick == null) {
-        Modifier.controlFrame(tokens, state, onClick)
+        Modifier.controlFrame(tokens, effective, onClick)
     } else {
         Modifier
-            .controlFrame(tokens, state)
-            .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick)
+            .controlFrame(tokens, effective)
+            .longPressGesture(tokens.metrics.motion.unlockHold, state, onClick, onLongClick) {
+                heldDown = it
+            }
     }
     val ink = when {
         accent -> tokens.colors.action
@@ -73,9 +82,9 @@ fun KeyCell(
             ),
             color = ink,
         )
-        if (hint != null) {
+        if (showHint) {
             Text(
-                text = hint.uppercase(),
+                text = hint.orEmpty().uppercase(),
                 modifier = Modifier.padding(horizontal = tokens.metrics.space4),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -115,17 +124,23 @@ private fun KeyPreview(theme: Theme) {
     ComponentPreview(theme) { state -> KeyCell("7", hint = "seven", accent = true, state = state) }
 }
 
+/** Above this font scale the hint yields its cell to the digit. */
+private const val HINT_SCALE_LIMIT = 1.3f
+
 /** Press-or-hold gesture. Hold threshold comes from tokens, not the platform. */
 private fun Modifier.longPressGesture(
     holdMillis: Long,
     state: ControlState,
     onClick: (() -> Unit)?,
     onLongClick: () -> Unit,
-): Modifier = pointerInput(state, holdMillis) {
+    onPressed: (Boolean) -> Unit,
+): Modifier = pointerInput(state, holdMillis, onPressed) {
     if (!state.isEnabled()) return@pointerInput
     awaitEachGesture {
         val down = awaitFirstDown()
+        onPressed(true)
         val up = waitForUpOrCancellation()
+        onPressed(false)
         val held = up != null && up.uptimeMillis - down.uptimeMillis >= holdMillis
         if (held) onLongClick() else onClick?.invoke()
     }

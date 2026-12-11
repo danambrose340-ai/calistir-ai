@@ -240,6 +240,12 @@ Verified: `scripts/acceptance/phase-2.sh` ACCEPTANCE PASS, phase-1 and phase-0
 gates still PASS, full test/detekt/module-graph green, seven lints green,
 Roborazzi verify green over 306 gallery / 48 decoy / 6 specimen baselines.
 
-Deferred: TalkBack device pass still unavailable (no device); motion tokens
-exist but press/equals animation is a static-state pass only; a light theme
-remains an ADR.
+Deferred: TalkBack device pass still unavailable (no device); equals-flash
+motion is still a static-state pass; strings are inline (no localisation).
+
+Post-merge hardening: interaction-driven press/focus with a press-paint test,
+2.0 font-scale and RTL matrix (and the layout fixes they exposed: rows grow,
+hints stand down above 1.3x, history sheds lines), contrast lint now validates
+textMuted/hud/ink-on-action, reduce-motion freezes loading/countdown, slider
+gains setProgress and tap-to-seek, stub action cycles states, nav back stack
+save/restore proven, MONO is now truly greyscale with severity glyphs.

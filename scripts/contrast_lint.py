@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "design/tokens/tokens"
-REQUIRED = {"bg", "surface", "text", "textDim", "action", "alarm", "motion"}
+REQUIRED = {"bg", "surface", "text", "textDim", "textMuted", "hud", "action", "alarm", "motion"}
 
 
 def channel(value: int) -> float:
@@ -51,6 +51,15 @@ def main() -> int:
             errors.append(f"{path.name}: textDim {dim:.2f} < 4.5")
         if max(action, alarm) < 3.0:
             errors.append(f"{path.name}: action/alarm below 3.0")
+        muted = ratio(theme["textMuted"], theme["bg"])
+        hud = ratio(theme["hud"], theme["bg"])
+        ink = ratio(theme["bg"], theme["action"])
+        if muted < 4.5:
+            errors.append(f"{path.name}: textMuted {muted:.2f} < 4.5")
+        if hud < 3.0:
+            errors.append(f"{path.name}: hud {hud:.2f} < 3.0")
+        if ink < 4.5:
+            errors.append(f"{path.name}: ink on action {ink:.2f} < 4.5")
         if theme["bg"].lower() == theme["text"].lower():
             errors.append(f"{path.name}: text equals bg")
     print("\n".join(report))

@@ -16,6 +16,13 @@ import androidx.compose.ui.tooling.preview.Preview
 /** Finding severity marker. */
 enum class Severity { INFO, WARN, ALARM }
 
+/** Shape cue so severity survives greyscale and colour blindness. */
+private fun Severity.mark(): String = when (this) {
+    Severity.INFO -> "·"
+    Severity.WARN -> "▲"
+    Severity.ALARM -> "!"
+}
+
 /** Bordered severity label. */
 @Composable
 fun SeverityTag(
@@ -38,7 +45,7 @@ fun SeverityTag(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = label.uppercase(),
+            text = "${severity.mark()} ${label.uppercase()}",
             style = TextStyle(
                 fontFamily = tokens.fontDisplay,
                 fontSize = tokens.metrics.type.micro.sp,

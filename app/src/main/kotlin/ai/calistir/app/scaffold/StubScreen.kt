@@ -24,7 +24,7 @@ fun StubScreen(title: String) {
     BaseScreen(
         title = title,
         action = {
-            PrimaryAction("STUB / ${KINDS[kind].uppercase()}", state = ControlState.Idle)
+            PrimaryAction("STUB / ${KINDS[kind].uppercase()}", state = ControlState.Idle, onClick = { kind = (kind + 1) % KINDS.size })
         },
     ) {
         SegmentedControl(

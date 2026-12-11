@@ -4,6 +4,7 @@ import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -63,7 +65,19 @@ fun SliderRow(
             Modifier
                 .fillMaxWidth()
                 .height(tokens.metrics.space24)
-                .semantics { progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f) }
+                .semantics {
+                    progressBarRangeInfo = ProgressBarRangeInfo(fraction, 0f..1f)
+                    setProgress { target ->
+                        onFraction?.invoke(target.coerceIn(0f, 1f))
+                        true
+                    }
+                }
+                .pointerInput(state) {
+                    if (!state.isEnabled()) return@pointerInput
+                    detectTapGestures { offset ->
+                        onFraction?.invoke((offset.x / size.width.toFloat()).coerceIn(0f, 1f))
+                    }
+                }
                 .pointerInput(state) {
                     if (!state.isEnabled()) return@pointerInput
                     detectHorizontalDragGestures { change, _ ->

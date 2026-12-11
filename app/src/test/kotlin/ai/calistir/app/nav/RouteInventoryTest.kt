@@ -5,6 +5,9 @@ import ai.calistir.design.themes.CalistirTheme
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.test.core.app.ApplicationProvider
 import androidx.navigation.testing.TestNavHostController
 import androidx.compose.ui.platform.LocalContext
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -54,6 +57,32 @@ class RouteInventoryTest {
             compose.waitForIdle()
             assertEquals(base + index + 1, nav.currentBackStack.value.size, "after ${route.path}")
         }
+    }
+
+    @Test
+    fun `back stack restores after process death`() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        fun fresh() = TestNavHostController(context).also {
+            it.navigatorProvider.addNavigator(androidx.navigation.compose.ComposeNavigator())
+        }
+        var nav by androidx.compose.runtime.mutableStateOf(fresh())
+        compose.setContent {
+            CalistirTheme(Theme.Wire) {
+                androidx.navigation.compose.NavHost(nav, startDestination = Route.LockCalculator) {
+                    routeTable(Theme.Wire) {}
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.runOnUiThread { nav.navigate(Route.HomeDeck) }
+        compose.waitForIdle()
+        check(nav.currentBackStack.value.size > 1) { "nothing to save" }
+        val saved = nav.saveState()
+        val resurrected = fresh().also { it.restoreState(saved) }
+        compose.runOnUiThread { nav = resurrected }
+        compose.waitForIdle()
+        val route = nav.currentBackStackEntry?.destination?.route.orEmpty()
+        kotlin.test.assertTrue(route.endsWith("HomeDeck"), "restored to $route")
     }
 
     @Test
