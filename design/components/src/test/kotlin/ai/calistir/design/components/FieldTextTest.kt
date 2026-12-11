@@ -3,6 +3,9 @@ package ai.calistir.design.components
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.CalistirTheme
 import ai.calistir.design.tokens.WirePalette
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,23 +14,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
@@ -49,12 +48,13 @@ import org.robolectric.annotation.GraphicsMode
 class FieldTextTest {
 
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun mount(content: @Composable () -> Unit) {
         compose.setContent { CalistirTheme(Theme.Wire) { content() } }
         compose.waitForIdle()
     }
+
 
     @Test
     fun `typing reports every edit`() {
@@ -142,9 +142,20 @@ class FieldTextTest {
     fun `disabled keeps the target and hides clear`() {
         mount { FieldText("34 ABC 123", "PLATE", state = ControlState.Disabled, onValueChange = {}) }
         compose.onNodeWithTag(FIELD_TEXT_TAG).assertHeightIsAtLeast(48.dp)
-        compose.onNode(hasSetTextAction()).assertIsNotEnabled()
+        compose.onNodeWithText("34 ABC 123").assertIsNotEnabled()
         compose.onAllNodesWithContentDescription("Clear", useUnmergedTree = true).assertCountEquals(0)
     }
 
-    private fun CapturePixels(): PixelMap = compose.onRoot().captureToImage().toPixelMap()
+    private fun CapturePixels(): Shot {
+        compose.waitForIdle()
+        val view = compose.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { view.draw(Canvas(bitmap)) }
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        bitmap.recycle()
+        return Shot(bitmap.width, pixels)
+    }
+
+    private class Shot(val width: Int, val buffer: IntArray)
 }

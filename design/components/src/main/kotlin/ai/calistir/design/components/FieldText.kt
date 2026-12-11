@@ -104,7 +104,7 @@ fun FieldText(
                 style = TextStyle(
                     fontFamily = tokens.fontBody,
                     fontSize = tokens.metrics.type.meta.sp,
-                    lineHeight = (tokens.metrics.type.meta * BODY_LINE).sp,
+                    lineHeight = (tokens.metrics.type.meta * tokens.metrics.leadingTight).sp,
                 ),
                 color = tokens.colors.alarm,
                 maxLines = 2,
