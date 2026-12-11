@@ -1,13 +1,17 @@
 package ai.calistir.app
 
+import ai.calistir.app.boot.BootGate
 import ai.calistir.app.nav.CalistirNavHost
+import ai.calistir.app.security.LockGate
+import ai.calistir.app.service.createChannels
+import ai.calistir.feature.lock.surface.Logs
+import ai.calistir.feature.lock.surface.WindowSurface
 import ai.calistir.app.theme.ThemeStore
 import ai.calistir.core.model.Theme
 import ai.calistir.design.themes.CalistirTheme
 import ai.calistir.design.themes.LocalCalistirTokens
 import android.os.Bundle
 import android.provider.Settings
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -28,15 +32,23 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        WindowSurface.secure(this)
+        WindowSurface.neutralRecents(this)
+        Logs.install(this)
+        createChannels(this)
         val store = ThemeStore(applicationContext)
         setContent {
             val scope = rememberCoroutineScope()
             val theme by store.theme.collectAsStateWithLifecycle(initialValue = Theme.default)
-            CalistirTheme(theme = theme, reduceMotion = reduceMotion()) {
+            val reduce = reduceMotion()
+            CalistirTheme(theme = theme, reduceMotion = reduce) {
                 SystemBars()
-                CalistirNavHost(currentTheme = theme) { picked ->
-                    scope.launch { store.select(picked) }
+                BootGate(reduceMotion = reduce) {
+                    LockGate {
+                        CalistirNavHost(currentTheme = theme) { picked ->
+                            scope.launch { store.select(picked) }
+                        }
+                    }
                 }
             }
         }

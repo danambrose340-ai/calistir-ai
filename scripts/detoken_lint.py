@@ -15,7 +15,7 @@ PATTERNS = [
     (re.compile(r"\b\d+\.milliseconds\b"), "raw duration"),
     (re.compile(r"RoundedCornerShape\(\s*\d"), "raw radius"),
 ]
-ALLOW_DP = {"2.dp"}  # the one permitted radius
+ALLOW_DP = {"2.dp", "4.dp"}  # the one permitted radius, the one permitted shadow offset
 violations = []
 
 for base in SCANNED:
