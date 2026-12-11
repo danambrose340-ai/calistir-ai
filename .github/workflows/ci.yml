@@ -6,11 +6,6 @@ on:
   push:
     branches: [main]
 
-concurrency:
-  # Serialise across branches: Maven Central rate-limits parallel fan-out.
-  group: ci-global
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
