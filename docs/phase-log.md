@@ -243,3 +243,7 @@ Deferred: per-screen empty/loading/error branches are wired on ledger and
 arrival only; the five state routes demonstrate the four state components for
 the rest. TalkBack device pass still unavailable. `scripts/acceptance/all.sh`
 now knows about the split 6a/6b sequence.
+
+Final: `scripts/acceptance/all.sh` — ALL PHASES PASS (log:
+docs/evidence/final-acceptance-FINAL.log). Release prep remains: real channel
+bridges, city tiles, live Stripe keys, external crypto review sign-off.
