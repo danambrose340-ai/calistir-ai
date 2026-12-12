@@ -14,12 +14,12 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.setViewTreeLifecycleOwner
-import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
 
 /**
  * SYSTEM_ALERT_WINDOW pill. Draggable, redacted by default, never grabs focus.
@@ -28,10 +28,10 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
     private lateinit var registry: LifecycleRegistry
-    private lateinit var savedState: SavedStateRegistryController
     private val store = ViewModelStore()
     private var view: ComposeView? = null
     private lateinit var windowManager: WindowManager
+    private lateinit var savedState: SavedStateRegistryController
 
     private val controller by lazy {
         val metrics = resources.displayMetrics
@@ -43,10 +43,10 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     override val savedStateRegistry: SavedStateRegistry get() = savedState.savedStateRegistry
 
     override fun onCreate() {
-        super.onCreate()
         registry = LifecycleRegistry(this)
         savedState = SavedStateRegistryController.create(this)
-        savedState.performAttach()
+        savedState.performRestore(null)
+        super.onCreate()
         registry.currentState = Lifecycle.State.CREATED
         windowManager = getSystemService(WindowManager::class.java)
     }
@@ -56,12 +56,17 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         return START_STICKY
     }
 
+    override fun onStart(intent: Intent?, startId: Int) {
+        super.onStart(intent, startId)
+        if (view == null) show()
+    }
+
     private fun show() {
         registry.currentState = Lifecycle.State.RESUMED
         val compose = ComposeView(this).apply {
             setViewTreeLifecycleOwner(this@OverlayService)
-            setViewTreeViewModelStoreOwner(this@OverlayService)
             setViewTreeSavedStateRegistryOwner(this@OverlayService)
+            setViewTreeViewModelStoreOwner(this@OverlayService)
             setContent {
                 CalistirTheme {
                     OverlayContent(

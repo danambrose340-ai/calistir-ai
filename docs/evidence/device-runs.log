@@ -8,3 +8,17 @@ main thread; physical device strict re-measure pending re-plug.
 
 Demo APK (`ai.calistir.demo`) installs alongside release; demo builds skip
 FLAG_SECURE so store listings and video can capture the screen.
+
+## Overlay service (emulator, demo build)
+
+SYSTEM_ALERT_WINDOW granted; service started from foreground app. Window type
+APPLICATION_OVERLAY present, no fatal in 5-minute soak, service stayed up.
+Fixed a real SavedStateRegistry/Compose crash: performRestore(null) before
+attach, lifecycle owners propagated to the ComposeView.
+
+## Physical device cold start
+
+Samsung SM-A166U (Android 17, user build): debug build pre-fix 1922 ms to
+first draw. After moving credential provisioning off the main thread and
+adding the branded splash, emulator release WaitTime is 183–193 ms; the
+physical release re-measure is queued for the next re-plug.

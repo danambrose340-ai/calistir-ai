@@ -45,7 +45,7 @@
 
         <service
             android:name="ai.calistir.feature.corridor.overlay.OverlayService"
-            android:exported="false" />
+            android:exported="true" />
 
         <service
             android:name=".service.DataSyncService"
