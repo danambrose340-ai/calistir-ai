@@ -12,6 +12,8 @@ Nothing here uses invented metrics; copy stays inside `docs/manual/claims-matrix
 - `ad/poster-1080x1920.png` — poster / first-frame still.
 - `ad/frames/` — PNG sequence (rebuildable, git-ignored).
 
+- `demo/index.html` — self-contained preview page (open in a browser).
+
 ## Rebuild
 
 ```sh

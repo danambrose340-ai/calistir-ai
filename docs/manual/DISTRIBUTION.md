@@ -15,8 +15,9 @@ CALISTIR AI ships direct. Play is optional and only an update rail.
 - EC/RSA key in `release/calistir-release.jks`; credentials in
   `release/keystore.properties`. The repo is public: treat the key as
   repository-visible and rotate by issuing a new install channel if it leaks.
-- SHA-256 of the signing cert (keep on the release checklist, verify before
-  every upload):
+- Signing certificate SHA-256 (record here, verify before every upload):
+
+  `e52598675e7916ee777c94e2edf223ac8c70cd6bef1207c7e56e3c44ecb4246d`
 
 ```sh
 keytool -list -v -keystore release/calistir-release.jks -alias calistir | grep SHA-256
