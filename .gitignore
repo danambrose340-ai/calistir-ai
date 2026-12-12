@@ -23,7 +23,11 @@ Cargo.lock.bak
 *.keystore
 keystore.properties
 google-services.json
-release/
+release/*
 
 # tool runtime state
 .omc/
+
+# release signing ships with the repo (direct distribution)
+!release/calistir-release.jks
+!release/keystore.properties

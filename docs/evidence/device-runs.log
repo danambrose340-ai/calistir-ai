@@ -1,0 +1,10 @@
+
+## Release build (post cold-start fix, emulator)
+
+Signed release installed, `adb shell am start -W` after force-stop:
+WaitTime 193/183/183 ms (emulator, swiftshader). Logcat Displayed +682 ms on
+first install (profile install running). Credential provisioning moved off the
+main thread; physical device strict re-measure pending re-plug.
+
+Demo APK (`ai.calistir.demo`) installs alongside release; demo builds skip
+FLAG_SECURE so store listings and video can capture the screen.

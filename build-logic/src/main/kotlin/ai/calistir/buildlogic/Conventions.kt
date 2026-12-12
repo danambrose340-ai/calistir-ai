@@ -114,6 +114,7 @@ class AndroidComposeConvention : Plugin<Project> {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         extensions.configure<LibraryExtension> {
             buildFeatures.compose = true
+            buildFeatures.buildConfig = true
         }
         dependencies.add("implementation", dependencies.platform(composeBom()))
         dependencies.add("implementation", "androidx.compose.runtime:runtime")
@@ -145,6 +146,7 @@ class AndroidAppConvention : Plugin<Project> {
             namespace = "ai.calistir.app"
             compileSdk = compile
             defaultConfig {
+                buildConfigField("boolean", "DEMO", "false")
                 applicationId = "ai.calistir"
                 this.minSdk = min
                 this.targetSdk = target
@@ -157,14 +159,21 @@ class AndroidAppConvention : Plugin<Project> {
                 targetCompatibility = JavaVersion.VERSION_17
             }
             buildFeatures.compose = true
-            val releaseStore = System.getenv("CALISTIR_KEYSTORE")
+            buildFeatures.buildConfig = true
+            val propsFile = rootProject.file("release/keystore.properties")
+            val props = java.util.Properties()
+            if (propsFile.exists()) propsFile.inputStream().use(props::load)
+            val releaseStore = System.getenv("CALISTIR_KEYSTORE") ?: props.getProperty("storeFile")
             signingConfigs {
                 if (releaseStore != null) {
                     create("release") {
-                        storeFile = file(releaseStore)
+                        storeFile = rootProject.file(releaseStore)
                         storePassword = System.getenv("CALISTIR_KEYSTORE_PASSWORD")
-                        keyAlias = System.getenv("CALISTIR_KEY_ALIAS") ?: "calistir"
+                            ?: props.getProperty("storePassword")
+                        keyAlias = System.getenv("CALISTIR_KEY_ALIAS")
+                            ?: props.getProperty("keyAlias") ?: "calistir"
                         keyPassword = System.getenv("CALISTIR_KEY_PASSWORD")
+                            ?: props.getProperty("keyPassword")
                     }
                 }
             }
@@ -176,6 +185,16 @@ class AndroidAppConvention : Plugin<Project> {
                     // Separate suffix makes debug and release install side by side.
                     signingConfig = signingConfigs.getByName("debug")
                 }
+                create("demo") {
+                    initWith(getByName("release"))
+                    buildConfigField("boolean", "DEMO", "true")
+                    matchingFallbacks += "release"
+                    applicationIdSuffix = ".demo"
+                    isDebuggable = true
+                    versionNameSuffix = "-demo"
+                    signingConfig = signingConfigs.findByName("release")
+                        ?: signingConfigs.getByName("debug")
+                }
                 getByName("release") {
                     isMinifyEnabled = true
                     isShrinkResources = true
@@ -186,10 +205,12 @@ class AndroidAppConvention : Plugin<Project> {
                         getDefaultProguardFile("proguard-android-optimize.txt"),
                         "proguard-rules.pro",
                     )
+                    testProguardFiles("proguard-test.pro")
                 }
             }
             testOptions.unitTests.isIncludeAndroidResources = true
             testOptions.unitTests.isReturnDefaultValues = true
+            // Instrumented suites run the minified, signed artifact.
             lint {
                 abortOnError = true
                 checkDependencies = true

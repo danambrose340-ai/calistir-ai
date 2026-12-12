@@ -1,14 +1,20 @@
 package ai.calistir.app.security
 
-import ai.calistir.core.crypto.CryptoEngine
-import ai.calistir.core.crypto.KdfParams
-import ai.calistir.feature.lock.credential.PinCredentialStore
 import ai.calistir.feature.lock.state.LockEffect
 import ai.calistir.feature.lock.state.LockMachine
-import ai.calistir.feature.lock.state.PinRole
 import ai.calistir.feature.lock.state.UnlockEvent
 import ai.calistir.feature.lock.state.UnlockState
 import ai.calistir.feature.lock.ui.PinPadOverlay
+import ai.calistir.design.components.MicroLabel
+import ai.calistir.design.components.NumeralText
+import ai.calistir.design.components.dp
+import ai.calistir.design.themes.LocalCalistirTokens
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,15 +32,13 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun LockGate(content: @Composable () -> Unit) {
-    val engine = remember { CryptoEngine() }
-    val store = remember {
-        PinCredentialStore(engine, KdfParams.Test).apply {
-            set(PinRole.Real, "1111")
-            set(PinRole.Decoy, "2222")
-            set(PinRole.Duress, "9999")
-        }
+    val ready = SecurityCore.ready.value
+    if (!ready) {
+        content()
+        Securing()
+        return
     }
-    val machine = remember { LockMachine(verifier = store.verifier(), lastVolume = { "real" }) }
+    val machine = remember { SecurityCore.machine() }
     var state by remember { mutableStateOf<UnlockState>(UnlockState.Locked) }
     var entry by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
@@ -81,3 +85,16 @@ fun LockGate(content: @Composable () -> Unit) {
 }
 
 private const val MAX_PIN = 12
+
+
+@Composable
+private fun Securing() {
+    val tokens = LocalCalistirTokens.current
+    Column(
+        Modifier.fillMaxSize().background(tokens.colors.bg).padding(tokens.metrics.gutter),
+        verticalArrangement = Arrangement.spacedBy(tokens.metrics.grid.dp),
+    ) {
+        NumeralText("CALISTIR", display = true)
+        MicroLabel("SECURING VAULT")
+    }
+}
