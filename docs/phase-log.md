@@ -225,3 +225,21 @@ Merged all phases to `main`; UI pass expanded the inventory to 36 components
 (MeterBar, MapField) and added real state routes. Inventory test updated 36/36.
 Device evidence: docs/evidence/device-runs.log (all instrumented suites green,
 sweep clean, COLD_START_MS=1403 emulator, FRAME_MS=0.137).
+
+## Phase 2 — screen finish
+
+Landed: every inventory route now renders real content. Nine feature modules
+carry lock, deck, thread, contact, ledger, arrival, corridor, map, security,
+settings, onboarding and state screens. Shared `MapField` (ink blocks, road
+ramp, rail, corridor buffer, rings, candidates, target brackets) and `MeterBar`
+(bucket split) were added to the component inventory; inventory is 36.
+
+Verified: 427 Roborazzi goldens (WIRE 320/480 over 56 routes, five other
+themes at 480, 36 gallery components, decoy matrix, theme sheets), detoken,
+material, radius, overflow and contrast lints green, `test`, `detektAll`,
+`checkModuleGraph` green, `scripts/acceptance/phase-2.sh` PASS.
+
+Deferred: per-screen empty/loading/error branches are wired on ledger and
+arrival only; the five state routes demonstrate the four state components for
+the rest. TalkBack device pass still unavailable. `scripts/acceptance/all.sh`
+now knows about the split 6a/6b sequence.

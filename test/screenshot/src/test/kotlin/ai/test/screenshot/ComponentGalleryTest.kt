@@ -7,6 +7,8 @@ import ai.calistir.design.themes.LocalCalistirTokens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,6 +21,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.io.File
@@ -49,6 +52,13 @@ class ComponentGalleryTest {
         Entry("scanline-layer") { state -> ScanlineLayer { Panel(state = state) { BodyText("GROUND") } } },
         Entry("panel") { state -> Panel(state = state) { BodyText("PANEL") } },
         Entry("section-rule") { state -> SectionRule("SECTION", state = state) },
+        Entry("meter-bar") { state ->
+            MeterBar(
+                segments = listOf(MeterSegment(MeterTone.ON_HAND, 12), MeterSegment(MeterTone.RESERVED, 3), MeterSegment(MeterTone.FREE, 5)),
+                state = state,
+            )
+        },
+        Entry("map-field") { state -> MapField(Modifier.fillMaxWidth().height(220.dp), state = state) },
         Entry("display-value") { state -> DisplayValue("42.00", "DEG", state = state) },
         Entry("numeral") { state -> NumeralText("1 204.50", state = state) },
         Entry("micro-label") { state -> MicroLabel("STOCK / UNIT", state = state) },

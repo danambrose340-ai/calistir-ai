@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The inventory is law: exactly 34 components, each with states + previews. */
+/** The inventory is law: exactly 36 components, each with states + previews. */
 class ComponentInventoryTest {
 
     private val expected = setOf(

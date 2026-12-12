@@ -1,0 +1,13 @@
+=== phase 0
+PHASE 0 PASS
+=== phase 1
+PHASE 1 PASS
+=== phase 2
+PHASE 2 PASS
+=== phase 3
+PHASE 3 PASS
+=== phase 4
+PHASE 4 PASS
+=== phase 5
+PHASE 5 PASS
+missing scripts/acceptance/phase-6.sh

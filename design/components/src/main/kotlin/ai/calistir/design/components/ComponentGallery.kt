@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import ai.calistir.design.themes.LocalCalistirTokens
 
 /**
- * All 34 components, every state, one scrollable page. Screenshot sources live
+ * All 36 components, every state, one scrollable page. Screenshot sources live
  * in :test:screenshot; this composable is the single gallery definition.
  */
 @Composable

@@ -7,6 +7,8 @@ import ai.calistir.design.components.Chip
 import ai.calistir.design.components.ControlState
 import ai.calistir.design.components.FieldText
 import ai.calistir.design.components.KeyValueRow
+import ai.calistir.design.components.GhostAction
+import ai.calistir.design.components.ListRow
 import ai.calistir.design.components.MicroLabel
 import ai.calistir.design.components.Panel
 import ai.calistir.design.components.PrimaryAction
@@ -192,6 +194,28 @@ fun LicenseAccountScreen(onBack: () -> Unit = {}) {
                 Panel(Modifier.fillMaxWidth()) {
                     BodyText("LAPSE IS READ-ONLY / DATA INTACT", state = ControlState.Disabled)
                 }
+            }
+            item { SectionRule("BOUND DEVICES") }
+            item {
+                ListRow(
+                    title = "PIXEL 9 PRO",
+                    subtitle = "current / hardware backed",
+                    trailing = { SeverityTag(Severity.INFO, "THIS") },
+                )
+            }
+            item {
+                ListRow(
+                    title = "ALIENWARE X15 R2",
+                    subtitle = "last seen 6 d ago",
+                    trailing = { GhostAction("REVOKE") },
+                )
+            }
+            item {
+                ListRow(
+                    title = "EMULATOR",
+                    subtitle = "debug build only",
+                    trailing = { GhostAction("REVOKE") },
+                )
             }
         }
     }

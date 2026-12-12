@@ -462,7 +462,7 @@ fun SettingsRetentionScreen(onBack: () -> Unit = {}) {
 }
 
 @Immutable
-private data class MapSettingsState(val renderer: Int = 0)
+private data class MapSettingsState(val renderer: Int = 0, val preCache: Boolean = true, val sketch: Boolean = true)
 
 @Composable
 fun SettingsMapScreen(onBack: () -> Unit = {}) {
@@ -503,7 +503,25 @@ fun SettingsMapScreen(onBack: () -> Unit = {}) {
                     trailing = { SeverityTag(Severity.INFO, "READY") },
                 )
             }
+            item { SectionRule("CACHE") }
+            item {
+                ToggleRow(
+                    label = "PRE-CACHE ON GO",
+                    checked = state.preCache,
+                    modifier = Modifier.semantics { contentDescription = "Pre-cache tiles on GO" },
+                    onCheckedChange = { state = state.copy(preCache = it) },
+                )
+            }
+            item {
+                ToggleRow(
+                    label = "SKETCH ON MISS",
+                    checked = state.sketch,
+                    modifier = Modifier.semantics { contentDescription = "Draw sketch when a tile is missing" },
+                    onCheckedChange = { state = state.copy(sketch = it) },
+                )
+            }
             item { NotePanel("QUARTERLY REFRESH / MAP MAY LAG") }
+            item { KeyValueLine("BASEMAP", "ODbL / 2026-11") }
         }
     }
 }

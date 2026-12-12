@@ -124,7 +124,7 @@ fun OnboardingWizardScreen(
             item { ProgressTrack(safeStep) }
             when (safeStep) {
                 1 -> welcomeStep(tokens)
-                2 -> brandStep(brand) { brand = it }
+                2 -> brandStep(tokens, brand) { brand = it }
                 3 -> productsStep(tokens, products) { label, on ->
                     products = products.copy(
                         enabled = if (on) products.enabled + label else products.enabled - label,
@@ -193,6 +193,7 @@ private fun LazyListScope.welcomeStep(tokens: ai.calistir.design.tokens.Calistir
 }
 
 private fun LazyListScope.brandStep(
+    tokens: ai.calistir.design.tokens.CalistirTokens,
     state: OnboardingBrandState,
     onChange: (OnboardingBrandState) -> Unit,
 ) {
@@ -217,6 +218,17 @@ private fun LazyListScope.brandStep(
         )
     }
     item { NotePanel("CURRENCY SETS FLOOR DISPLAY / EDITABLE LATER") }
+    item { SectionRule("PREVIEW") }
+    item {
+        Panel(Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
+                MicroLabel("DECK HEADER")
+                BodyText(state.brand.ifBlank { "BRAND" })
+                KeyValueRow("SAMPLE", "€ 120")
+            }
+        }
+    }
+    item { NotePanel("THE NAME SITS ON EVERY DECK CARD") }
 }
 
 private fun LazyListScope.productsStep(
@@ -294,6 +306,15 @@ private fun LazyListScope.capsStep(
         )
     }
     item { NotePanel("CAPS BOUND THE BRIEF / NEVER THE CORRIDOR") }
+    item {
+        Panel(Modifier.fillMaxWidth()) {
+            Column(verticalArrangement = Arrangement.spacedBy(tokens.metrics.space4)) {
+                KeyValueRow("A LIST DETOUR", "${(state.detour * 40f).roundToInt()} MIN")
+                KeyValueRow("UNKNOWN DETOUR", "5 MIN")
+                KeyValueRow("ARRIVAL CAP", state.arrivalCap.toString())
+            }
+        }
+    }
 }
 
 private fun LazyListScope.readyStep(
